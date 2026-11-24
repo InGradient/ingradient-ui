@@ -28,40 +28,6 @@ export const FilterButtonWrap = styled.div`
   position: relative;
 `;
 
-const FilterPopoverBase = styled.div`
-  position: absolute;
-  top: 100%;
-  right: 0;
-  margin-top: var(--ig-spacing-8);
-  min-width: var(--ig-popup-xs-tight);
-  padding: calc(var(--ig-spacing-12) - var(--ig-border-1px));
-  background: var(--ig-color-surface-raised);
-  border: var(--ig-border-1px) solid var(--ig-color-border-strong);
-  border-radius: var(--ig-radius-sm);
-  box-shadow: var(--ig-shadow-panel);
-  z-index: var(--ig-z-dropdown);
-  font-size: var(--ig-text-caption);
-  line-height: var(--ig-text-caption-leading);
-  font-weight: normal;
-  color: var(--ig-color-text-secondary);
-`;
-export const FilterPopover = withSurfaceDepth(FilterPopoverBase, { floating: true, displayName: 'FilterPopover' })
-
-export const FilterSection = styled.div`
-  margin-bottom: var(--ig-spacing-12);
-  &:last-child { margin-bottom: 0; }
-`;
-
-export const FilterSectionTitle = styled.div`
-  font-weight: var(--ig-font-weight-semibold);
-  color: var(--ig-color-text-muted);
-  margin-bottom: var(--ig-spacing-8);
-  font-size: var(--ig-text-micro);
-  line-height: var(--ig-text-micro-leading);
-  text-transform: uppercase;
-  letter-spacing: var(--ig-letter-spacing-wider);
-`;
-
 export const FilterRow = styled.div`
   display: flex;
   align-items: center;

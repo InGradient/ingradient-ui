@@ -1,12 +1,15 @@
 import { useCallback, useId, useRef } from 'react'
 import ReactDOM from 'react-dom'
-import { DialogShell, IconButton, Switch, useClickOutside, iconSizeNumbers } from '@ingradient/ui'
-import { Button, DatePickerField, DropdownSelect, AlertCircleIcon, CheckCircleIcon, FilterIcon, ImageIcon, InfoIcon, PanelLeftCloseIcon } from '@ingradient/ui/components'
-import { Container, Header, FilterButtonWrap, FilterPopover, FilterSection, FilterSectionTitle, FilterRow, DateRow, DateLabel, FilterButtonLabel, LogList, LogItem, LogTime, LogMessage, DetailPanel, DetailImageClickable, ImageModalImg, DetailContent, DetailPlaceholder, LogPlaceholder } from './LogPanelView.styles'
+import { DialogShell, IconButton, Switch, useClickOutside, iconSizeNumbers, popupSizeNumbers } from '@ingradient/ui'
+import { Button, DatePickerField, DropdownSelect, FilterPopover, FilterPopoverSection, AlertCircleIcon, CheckCircleIcon, FilterIcon, ImageIcon, InfoIcon, PanelLeftCloseIcon } from '@ingradient/ui/components'
+import { Container, Header, FilterButtonWrap, FilterRow, DateRow, DateLabel, FilterButtonLabel, LogList, LogItem, LogTime, LogMessage, DetailPanel, DetailImageClickable, ImageModalImg, DetailContent, DetailPlaceholder, LogPlaceholder } from './LogPanelView.styles'
 import { getTimeFromMsg, type DatePreset } from './log-filters'
 import { LogDetailTableView } from './LogDetailTableView'
 import type { LogPanelViewProps } from './types'
 import { Inline } from '@ingradient/ui/primitives'
+
+/** Same placement as the Images filter: under the trigger, right edges aligned. */
+const FILTER_POPOVER_POSITION = { position: 'absolute', top: 'calc(100% + var(--ig-spacing-8))', right: 0 } as const
 
 export function LogPanelView(props: LogPanelViewProps): JSX.Element {
   const {
@@ -68,9 +71,8 @@ export function LogPanelView(props: LogPanelViewProps): JSX.Element {
             <FilterIcon size={iconSizeNumbers.sm} /><FilterButtonLabel>{labels.filterButton}</FilterButtonLabel>
           </Button>
           {showFilterPopover && (
-            <FilterPopover ref={filterPopoverRef}>
-              <FilterSection>
-                <FilterSectionTitle id={`${filterId}-preset-label`}>{labels.filterByDate}</FilterSectionTitle>
+            <FilterPopover ref={filterPopoverRef} width={popupSizeNumbers.smNarrow} style={FILTER_POPOVER_POSITION}>
+              <FilterPopoverSection title={labels.filterByDate}>
                 <DropdownSelect
                   aria-label={labels.filterByDate}
                   value={datePreset}
@@ -95,9 +97,8 @@ export function LogPanelView(props: LogPanelViewProps): JSX.Element {
                     </DateRow>
                   </>
                 )}
-              </FilterSection>
-              <FilterSection>
-                <FilterSectionTitle>{labels.filterLogType}</FilterSectionTitle>
+              </FilterPopoverSection>
+              <FilterPopoverSection title={labels.filterLogType}>
                 <FilterRow>
                   <Switch id={`${filterId}-progress`} checked={showProgress} onChange={(e) => onSetShowProgress(e.target.checked)} />
                   <label htmlFor={`${filterId}-progress`}>{labels.filterProgress}</label>
@@ -110,7 +111,7 @@ export function LogPanelView(props: LogPanelViewProps): JSX.Element {
                   <Switch id={`${filterId}-debug`} checked={showDebug} onChange={(e) => onSetShowDebug(e.target.checked)} />
                   <label htmlFor={`${filterId}-debug`}>{labels.filterDebug}</label>
                 </FilterRow>
-              </FilterSection>
+              </FilterPopoverSection>
             </FilterPopover>
           )}
         </FilterButtonWrap>
