@@ -1,5 +1,6 @@
 import { rotations } from '@ingradient/ui'
 import { Button } from '@ingradient/ui/components'
+import { PanelHeader } from '@ingradient/ui/patterns'
 import styled from 'styled-components';
 
 export const SetupPanel = styled.div`
@@ -9,14 +10,8 @@ export const SetupPanel = styled.div`
   min-height: 0;
 `;
 
-export const SetupPanelHeader = styled.div`
-  padding: var(--ig-spacing-16) var(--ig-spacing-16) var(--ig-spacing-12);
-  box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-white-08);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ig-spacing-12);
-`;
+// Same header as Platform side panels.
+export { PanelHeader as SetupPanelHeader }
 
 // SetupResetButton / SetupSaveButton: ui Button (variant secondary/accent, size sm) (PR-B1, 2026-05-09)
 
