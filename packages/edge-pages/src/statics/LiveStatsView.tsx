@@ -34,7 +34,7 @@ function LiveCard({ label, value, sub, warn }: { label: string; value: string; s
       data-live-warn={warn ? 'true' : undefined}>
       <SummaryLabel>{label}</SummaryLabel>
       <Text as="div" size="var(--ig-text-title)" weight="bold" tabularNums>{value}</Text>
-      {sub && <Text as="div" size="var(--ig-text-micro)" tone="soft" tabularNums>{sub}</Text>}
+      {sub && <Text as="div" size="var(--ig-text-caption)" tone="soft" tabularNums>{sub}</Text>}
     </Card>
   )
 }
@@ -46,7 +46,7 @@ function LiveCard({ label, value, sub, warn }: { label: string; value: string; s
 export function LiveStatsView({ stats: s, range, labels: l, onRangeChange, formatTime = defaultTime, formatAxis = axisLabel }: LiveStatsViewProps): JSX.Element {
   const head = (
     <LiveHead>
-      <Text as="div" size="var(--ig-text-micro)" tone="soft">{s ? l.note(formatTime(s.generated_at)) : l.loading}</Text>
+      <Text as="div" size="var(--ig-text-caption)" tone="soft">{s ? l.note(formatTime(s.generated_at)) : l.loading}</Text>
       <Inline gap="var(--ig-spacing-8)" wrap="nowrap" role="group" aria-label={l.rangeAriaLabel}>
         <SegmentedControl size="sm" value={range} onChange={(v) => onRangeChange(v as LiveRange)}
           options={RANGES.map((r) => ({ value: r, label: l.range[r] }))} />

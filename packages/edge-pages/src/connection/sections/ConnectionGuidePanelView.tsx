@@ -37,8 +37,8 @@ const SummaryGrid = styled.div`
 `
 
 const SummaryLabel = styled.div`
-  font-size: var(--ig-text-micro);
-  line-height: var(--ig-text-micro-leading);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   text-transform: uppercase;
   letter-spacing: var(--ig-letter-spacing-wide);
   color: var(--ig-color-text-muted);
@@ -64,9 +64,9 @@ const Warnings = styled.div`
 `
 
 const Warning = styled.div`
-  font-size: var(--ig-text-micro);
+  font-size: var(--ig-text-caption);
   color: var(--ig-color-warning);
-  line-height: var(--ig-text-micro-leading);
+  line-height: var(--ig-text-caption-leading);
 `
 
 function toneColor(tone: GuideTone): string {

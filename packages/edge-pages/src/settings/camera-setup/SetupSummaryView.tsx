@@ -81,7 +81,7 @@ export function SetupSummaryView(props: SetupSummaryViewProps): JSX.Element {
         <Text tone="secondary" size="var(--ig-text-caption)">{description}</Text>
 
         <Inline gap="var(--ig-spacing-8)" align="center" justify="space-between" wrap="wrap">
-          <Text tone="muted" size="var(--ig-text-micro)">
+          <Text tone="muted" size="var(--ig-text-caption)">
             {labels.nextStage ?? labels.allDone}
           </Text>
           <GuidedActions {...props} />

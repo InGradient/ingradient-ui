@@ -12,10 +12,10 @@ export const Container = styled.div`
 export const Header = styled.div`
   padding: var(--ig-spacing-12);
   box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle);
-  font-size: var(--ig-text-body-sm);
-  line-height: var(--ig-text-body-sm-leading);
-  font-weight: var(--ig-font-weight-semibold);
-  color: var(--ig-color-text-muted);
+  font-size: var(--ig-text-body);
+  line-height: var(--ig-text-body-leading);
+  font-weight: var(--ig-font-weight-bold);
+  color: var(--ig-color-text-primary);
   display: flex;
   justify-content: space-between;
   align-items: center;
