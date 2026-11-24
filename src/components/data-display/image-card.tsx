@@ -69,11 +69,11 @@ const PrimaryAction = styled.button`
 
 const TopRightControls = styled.div`
   position: absolute;
-  top: var(--ig-space-2);
-  right: var(--ig-space-2);
+  top: var(--ig-spacing-8);
+  right: var(--ig-spacing-8);
   z-index: var(--ig-z-raised);
   display: inline-flex;
-  gap: var(--ig-space-1);
+  gap: var(--ig-spacing-4);
   pointer-events: none;
 
   & :is(button, a, input, select, textarea, [role='button'], [tabindex]) {
@@ -90,8 +90,8 @@ const THUMB_STYLE = {
 
 const GROUP_SLOT_STYLE = {
   position: 'absolute' as const,
-  top: 'var(--ig-space-2)',
-  left: 'var(--ig-space-2)',
+  top: 'var(--ig-spacing-8)',
+  left: 'var(--ig-spacing-8)',
   display: 'flex' as const,
   alignItems: 'center' as const,
   pointerEvents: 'none' as const,
@@ -103,7 +103,7 @@ const FOOTER_STYLE = {
   left: 0,
   right: 0,
   bottom: 0,
-  padding: 'var(--ig-space-3)',
+  padding: 'var(--ig-spacing-8)',
   background: 'linear-gradient(to top, var(--ig-color-overlay-strong), transparent)',
   color: 'var(--ig-color-on-accent)',
   overflow: 'hidden' as const,
@@ -189,7 +189,7 @@ export function ImageCard({
         ) : null}
       </TopRightControls>
       {groupCount > 1 ? <div style={GROUP_SLOT_STYLE}><GroupCountBadge count={groupCount} /></div> : null}
-      {showName ? <Text as="div" size="var(--ig-font-size-xs)" title={image.name} style={FOOTER_STYLE}>{image.name}</Text> : null}
+      {showName ? <Text as="div" size="var(--ig-text-caption)" title={image.name} style={FOOTER_STYLE}>{image.name}</Text> : null}
       {image.archived ? <MediaOverlay variant="archived" /> : null}
       {image.processing ? <MediaOverlay variant="processing" /> : null}
     </Card>

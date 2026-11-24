@@ -8,8 +8,8 @@ export const Wrap = styled.div`
 
 export const Textarea = styled.textarea`
   ${controlField}
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   resize: vertical;
   min-height: var(--ig-control-height-mid-plus-tall);
 `
@@ -32,7 +32,7 @@ export const Option = styled.button<{ $active: boolean }>`
   display: flex;
   flex-direction: column;
   width: 100%;
-  padding: var(--ig-space-3) var(--ig-space-4);
+  padding: var(--ig-spacing-8) var(--ig-spacing-8);
   border: none;
   background: ${(p) => (p.$active ? 'var(--ig-color-surface-interactive)' : 'transparent')};
   color: var(--ig-color-text-primary);
@@ -42,13 +42,13 @@ export const Option = styled.button<{ $active: boolean }>`
 `
 
 export const Primary = styled.span`
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   font-weight: var(--ig-font-weight-medium);
 `
 
 export const Secondary = styled.span`
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   color: var(--ig-color-text-muted);
 `

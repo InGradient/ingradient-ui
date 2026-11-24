@@ -8,7 +8,7 @@ const rowBase = css`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ig-space-4);
+  gap: var(--ig-spacing-8);
   padding: 0;
   color: var(--ig-color-text-primary);
   font-size: var(--ig-text-body);
@@ -20,7 +20,7 @@ const rowBase = css`
 
 /** 구분선형. 항목 사이를 선으로 끊는다. 글자 크기는 촘촘한 형태와 같다. */
 const rowDivider = css`
-  padding: var(--ig-space-4) 0;
+  padding: var(--ig-spacing-8) 0;
   box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-strong);
 `
 
@@ -39,7 +39,7 @@ const PlainRow = styled.div<{ $divider: boolean }>`
 const TextBlock = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-1);
+  gap: var(--ig-spacing-4);
   min-width: 0;
 `
 

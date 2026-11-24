@@ -8,13 +8,13 @@ const Wrap = styled.div`
 
 const SearchInput = styled.input`
   width: 100%;
-  padding: calc(var(--ig-space-3) - var(--ig-border-1px)) calc(var(--ig-space-4) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px)) calc(var(--ig-spacing-8) - var(--ig-border-1px));
   border: var(--ig-border-1px) solid var(--ig-color-border-subtle);
   border-radius: var(--ig-radius-sm);
   background: var(--ig-color-surface-muted);
   color: var(--ig-color-text-primary);
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   &::placeholder { color: var(--ig-color-text-soft); }
   &:focus-visible { border-color: var(--ig-color-accent-ring); box-shadow: var(--ig-shadow-focus-ring); }
 `
@@ -31,27 +31,27 @@ const Dropdown = styled.div`
   border: var(--ig-border-1px) solid var(--ig-color-border-subtle);
   border-radius: var(--ig-radius-sm);
   box-shadow: var(--ig-shadow-menu);
-  margin-top: var(--ig-space-1);
+  margin-top: var(--ig-spacing-4);
 `
 
 const EmptyMsg = styled.div`
-  padding: var(--ig-space-4);
+  padding: var(--ig-spacing-8);
   text-align: center;
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   color: var(--ig-color-text-soft);
 `
 
 const ActionLink = styled.button`
   display: block;
-  margin: var(--ig-space-2) auto var(--ig-space-3);
+  margin: var(--ig-spacing-8) auto var(--ig-spacing-8);
   border: var(--ig-border-1px) solid var(--ig-color-border-strong);
   border-radius: var(--ig-radius-sm);
   background: transparent;
   color: var(--ig-color-accent-soft);
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
-  padding: calc(var(--ig-space-2) - var(--ig-border-1px)) calc(var(--ig-space-4) - var(--ig-border-1px));
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px)) calc(var(--ig-spacing-8) - var(--ig-border-1px));
   cursor: pointer;
   &:hover { background: var(--ig-color-surface-interactive); }
 `

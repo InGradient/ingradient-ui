@@ -16,7 +16,7 @@ const containerStyle: React.CSSProperties = {
   borderRadius: 12,
   boxShadow: 'var(--ig-shadow-floating)',
   fontFamily: 'var(--ig-font-sans)',
-  fontSize: 'var(--ig-font-size-xs)',
+  fontSize: 'var(--ig-text-caption)',
   width: 280,
 }
 
@@ -24,7 +24,7 @@ const headerStyle: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  padding: 'var(--ig-space-2) var(--ig-space-4)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-8)',
   cursor: 'pointer',
   borderBottom: '1px solid var(--ig-color-border-subtle)',
 }
@@ -41,22 +41,22 @@ const countBadge: React.CSSProperties = {
   color: 'var(--ig-color-accent-soft)',
   borderRadius: 999,
   padding: '0 6px',
-  fontSize: 'var(--ig-font-size-2xs)',
+  fontSize: 'var(--ig-text-micro)',
   fontWeight: 700,
 }
 
 const bodyStyle: React.CSSProperties = {
-  padding: 'var(--ig-space-3) var(--ig-space-4)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-8)',
   display: 'flex',
   flexDirection: 'column',
-  gap: 'var(--ig-space-3)',
+  gap: 'var(--ig-spacing-8)',
   maxHeight: 360,
   overflowY: 'auto',
 }
 
 const commentRowStyle: React.CSSProperties = {
   borderLeft: '2px solid var(--ig-color-accent-soft)',
-  paddingLeft: 'var(--ig-space-3)',
+  paddingLeft: 'var(--ig-spacing-8)',
   display: 'flex',
   flexDirection: 'column',
   gap: 2,
@@ -66,16 +66,16 @@ const commentMeta: React.CSSProperties = {
   display: 'flex',
   justifyContent: 'space-between',
   color: 'var(--ig-color-text-muted)',
-  fontSize: 'var(--ig-font-size-2xs)',
+  fontSize: 'var(--ig-text-micro)',
 }
 
 const inputStyle: React.CSSProperties = {
   background: 'var(--ig-color-surface-muted)',
   border: '1px solid var(--ig-color-border-subtle)',
   borderRadius: 6,
-  padding: 'var(--ig-space-2) var(--ig-space-3)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-8)',
   color: 'var(--ig-color-text-primary)',
-  fontSize: 'var(--ig-font-size-xs)',
+  fontSize: 'var(--ig-text-caption)',
   fontFamily: 'inherit',
   resize: 'vertical',
   minHeight: 60,
@@ -86,8 +86,8 @@ const btnPrimary: React.CSSProperties = {
   color: 'var(--ig-color-bg-canvas)',
   border: 'none',
   borderRadius: 6,
-  padding: 'var(--ig-space-1) var(--ig-space-3)',
-  fontSize: 'var(--ig-font-size-xs)',
+  padding: 'var(--ig-spacing-4) var(--ig-spacing-8)',
+  fontSize: 'var(--ig-text-caption)',
   fontWeight: 600,
   cursor: 'pointer',
 }
@@ -96,7 +96,7 @@ const btnGhost: React.CSSProperties = {
   background: 'transparent',
   color: 'var(--ig-color-text-muted)',
   border: 'none',
-  fontSize: 'var(--ig-font-size-2xs)',
+  fontSize: 'var(--ig-text-micro)',
   cursor: 'pointer',
   padding: 0,
 }
@@ -147,7 +147,7 @@ export function CommentPanel({ storyId }: Props) {
                   <button type="button" style={btnGhost} onClick={() => handleDelete(c.id)}>Delete</button>
                 </div>
                 <span style={{ color: 'var(--ig-color-text-primary)' }}>{c.body}</span>
-                <span style={{ color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-font-size-2xs)' }}>
+                <span style={{ color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-text-micro)' }}>
                   {new Date(c.createdAt).toLocaleString()}
                 </span>
               </div>

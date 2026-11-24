@@ -13,7 +13,7 @@ export function Pagination({
 }) {
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1)
   return (
-    <nav aria-label={ariaLabel} style={{ display: 'flex', gap: 'var(--ig-space-2)', flexWrap: 'wrap' }}>
+    <nav aria-label={ariaLabel} style={{ display: 'flex', gap: 'var(--ig-spacing-8)', flexWrap: 'wrap' }}>
       {pages.map((item) => (
         <Button
           key={item}

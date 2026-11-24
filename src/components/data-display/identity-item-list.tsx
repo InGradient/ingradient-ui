@@ -57,11 +57,11 @@ export function IdentityItemList({ items, onRemove, onHover, removeIcon, classNa
         ),
         content: (
           <Stack gap="var(--ig-space-0)" style={TEXT_BLOCK_STYLE}>
-            <Text size="var(--ig-font-size-sm)" title={item.label} style={LABEL_STYLE}>
+            <Text size="var(--ig-text-body-sm)" title={item.label} style={LABEL_STYLE}>
               {item.label}
             </Text>
             {item.meta ? (
-              <Text size="var(--ig-font-size-2xs)" tone="muted" uppercase letterSpacing="wide">
+              <Text size="var(--ig-text-micro)" tone="muted" uppercase letterSpacing="wide">
                 {item.meta}
               </Text>
             ) : null}

@@ -23,7 +23,7 @@ const HOST_STYLE = {
   overflow: 'hidden',
 } as const
 
-const BODY_TEXT_STYLE = { color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-font-size-sm)' } as const
+const BODY_TEXT_STYLE = { color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-text-body-sm)' } as const
 
 export const Review: Story = {
   render: () => (
@@ -60,7 +60,7 @@ export const Review: Story = {
                   <PanelTitle>Overview</PanelTitle>
                   <PanelHint>최근 7일</PanelHint>
                 </PanelHeader>
-                <div style={{ padding: 'var(--ig-space-7) var(--ig-space-8)', ...BODY_TEXT_STYLE }}>
+                <div style={{ padding: 'var(--ig-spacing-16) var(--ig-spacing-16)', ...BODY_TEXT_STYLE }}>
                   <SectionTitle>Section</SectionTitle>
                   Panel 본문 — surfacePanel 표면 + 둥근 모서리. 내부 스크롤은 overflow:hidden + 자식이 담당.
                 </div>

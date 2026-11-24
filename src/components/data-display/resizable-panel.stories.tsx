@@ -23,9 +23,9 @@ const placeholderStyle = (label: string, bg: string): React.CSSProperties => ({
   justifyContent: 'center',
   background: bg,
   borderRadius: 'var(--ig-radius-md)',
-  padding: 'var(--ig-space-5)',
+  padding: 'var(--ig-spacing-12)',
   color: 'var(--ig-color-text-muted)',
-  fontSize: 'var(--ig-font-size-sm)',
+  fontSize: 'var(--ig-text-body-sm)',
 })
 
 export const Review: Story = {

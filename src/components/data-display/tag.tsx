@@ -9,10 +9,10 @@ import styled from 'styled-components'
 export const Tag = styled.span<{ $bg: string; $color: string }>`
   display: inline-flex;
   align-items: center;
-  padding: var(--ig-space-1px) var(--ig-space-2);
+  padding: var(--ig-space-1px) var(--ig-spacing-8);
   border-radius: var(--ig-radius-xs);
-  font-size: var(--ig-font-size-3xs);
-  line-height: var(--ig-leading-3xs);
+  font-size: var(--ig-text-micro);
+  line-height: var(--ig-text-micro-leading);
   font-weight: var(--ig-font-weight-semibold);
   letter-spacing: var(--ig-letter-spacing-tight);
   white-space: nowrap;

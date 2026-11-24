@@ -30,7 +30,7 @@ export const Overview: Story = {
       >
         <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-sm-narrow), 1fr))">
           <StorybookCard title="Inline loading" subtitle="compact waiting state">
-            <div style={{ display: 'flex', gap: 'var(--ig-space-5)', alignItems: 'center', color: 'var(--ig-color-text-secondary)' }}>
+            <div style={{ display: 'flex', gap: 'var(--ig-spacing-12)', alignItems: 'center', color: 'var(--ig-color-text-secondary)' }}>
               <Spinner aria-label="Loading review data" />
               Loading review data...
             </div>
@@ -39,8 +39,8 @@ export const Overview: Story = {
           <StorybookCard title="Skeleton loading" subtitle="structured placeholder">
             <StorybookStack gap={10}>
               <Skeleton $height="var(--ig-font-size-3xl-plus)" />
-              <Skeleton $height="var(--ig-font-size-xl)" />
-              <Skeleton $height="var(--ig-font-size-xl)" />
+              <Skeleton $height="var(--ig-text-title-sm)" />
+              <Skeleton $height="var(--ig-text-title-sm)" />
               <Skeleton $height="var(--ig-control-height-3xl-plus)" />
             </StorybookStack>
           </StorybookCard>

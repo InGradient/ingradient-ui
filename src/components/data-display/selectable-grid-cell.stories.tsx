@@ -22,7 +22,7 @@ const THUMB_STYLE = {
   justifyContent: 'center',
   background: 'var(--ig-color-surface-muted)',
   color: 'var(--ig-color-text-soft)',
-  fontSize: 'var(--ig-font-size-xs)',
+  fontSize: 'var(--ig-text-caption)',
 }
 
 export const Review: Story = {

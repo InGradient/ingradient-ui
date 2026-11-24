@@ -14,12 +14,12 @@ const containerStyle: React.CSSProperties = {
   background: 'var(--ig-color-surface-raised)',
   border: '1px solid var(--ig-color-border-subtle)',
   borderRadius: 12,
-  padding: 'var(--ig-space-3) var(--ig-space-4)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-8)',
   boxShadow: 'var(--ig-shadow-floating)',
   display: 'flex',
   flexDirection: 'column',
-  gap: 'var(--ig-space-2)',
-  fontSize: 'var(--ig-font-size-xs)',
+  gap: 'var(--ig-spacing-8)',
+  fontSize: 'var(--ig-text-caption)',
   fontFamily: 'var(--ig-font-sans)',
   minWidth: 220,
 }
@@ -33,15 +33,15 @@ const labelStyle: React.CSSProperties = {
 
 const rowStyle: React.CSSProperties = {
   display: 'flex',
-  gap: 'var(--ig-space-1)',
+  gap: 'var(--ig-spacing-4)',
 }
 
 const btnBase: React.CSSProperties = {
   flex: 1,
-  padding: 'var(--ig-space-1) var(--ig-space-2)',
+  padding: 'var(--ig-spacing-4) var(--ig-spacing-8)',
   border: '1px solid var(--ig-color-border-subtle)',
   borderRadius: 6,
-  fontSize: 'var(--ig-font-size-xs)',
+  fontSize: 'var(--ig-text-caption)',
   fontWeight: 600,
   cursor: 'pointer',
   background: 'transparent',

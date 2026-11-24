@@ -5,7 +5,7 @@ import { media } from '../../tokens/core/breakpoints'
 const RowWrap = styled.div`
   display: grid;
   grid-template-columns: var(--ig-form-label-col) 1fr;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   align-items: start;
   ${media.sm} {
     grid-template-columns: 1fr;
@@ -13,10 +13,10 @@ const RowWrap = styled.div`
 `
 
 const RowLabel = styled.label`
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   color: var(--ig-color-text-muted);
-  padding-top: var(--ig-space-3);
+  padding-top: var(--ig-spacing-8);
 `
 
 const RowContent = styled.div`
@@ -24,10 +24,10 @@ const RowContent = styled.div`
 `
 
 const Hint = styled.div`
-  font-size: var(--ig-font-size-2xs);
-  line-height: var(--ig-leading-2xs);
+  font-size: var(--ig-text-micro);
+  line-height: var(--ig-text-micro-leading);
   color: var(--ig-color-text-soft);
-  margin-top: var(--ig-space-1);
+  margin-top: var(--ig-spacing-4);
 `
 
 // ── FieldRow ───────────────────────────────────────────────────────
@@ -56,12 +56,12 @@ export function FieldRow({ label, htmlFor, hint, children }: FieldRowProps) {
 const FieldWrap = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
 `
 
 const FieldLabelText = styled.label`
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   font-weight: var(--ig-font-weight-semibold);
   color: var(--ig-color-text-muted);
   text-transform: uppercase;

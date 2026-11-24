@@ -27,15 +27,15 @@ const DEMO_WRAPPER_STYLE: React.CSSProperties = {
 export const Basic: Story = {
   render: () => (
     <div style={DEMO_WRAPPER_STYLE}>
-      <Inline gap="var(--ig-space-1)">
+      <Inline gap="var(--ig-spacing-4)">
         <HoverPreview preview={<div style={{ width: 200, height: 200, background: 'var(--ig-color-accent-soft-surface)', borderRadius: 'var(--ig-radius-md)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Preview content</div>}>
           <Card>
-            <div style={{ padding: 'var(--ig-space-5)' }}>Hover me (right)</div>
+            <div style={{ padding: 'var(--ig-spacing-12)' }}>Hover me (right)</div>
           </Card>
         </HoverPreview>
-        <HoverPreview placement="bottom" preview={<div style={{ padding: 'var(--ig-space-4)', background: 'var(--ig-color-accent-soft-surface)', borderRadius: 'var(--ig-radius-md)' }}>Bottom preview</div>}>
+        <HoverPreview placement="bottom" preview={<div style={{ padding: 'var(--ig-spacing-8)', background: 'var(--ig-color-accent-soft-surface)', borderRadius: 'var(--ig-radius-md)' }}>Bottom preview</div>}>
           <Card>
-            <div style={{ padding: 'var(--ig-space-5)' }}>Hover me (bottom)</div>
+            <div style={{ padding: 'var(--ig-spacing-12)' }}>Hover me (bottom)</div>
           </Card>
         </HoverPreview>
       </Inline>
@@ -46,9 +46,9 @@ export const Basic: Story = {
 export const NoDelay: Story = {
   render: () => (
     <div style={DEMO_WRAPPER_STYLE}>
-      <HoverPreview delay={0} preview={<div style={{ padding: 'var(--ig-space-4)', background: 'var(--ig-color-accent-soft-surface)', borderRadius: 'var(--ig-radius-md)' }}>Instant preview</div>}>
+      <HoverPreview delay={0} preview={<div style={{ padding: 'var(--ig-spacing-8)', background: 'var(--ig-color-accent-soft-surface)', borderRadius: 'var(--ig-radius-md)' }}>Instant preview</div>}>
         <Card>
-          <div style={{ padding: 'var(--ig-space-5)' }}>Hover me (no delay)</div>
+          <div style={{ padding: 'var(--ig-spacing-12)' }}>Hover me (no delay)</div>
         </Card>
       </HoverPreview>
     </div>
@@ -58,11 +58,11 @@ export const NoDelay: Story = {
 export const Disabled: Story = {
   render: () => (
     <div style={DEMO_WRAPPER_STYLE}>
-      <Stack gap="var(--ig-space-3px)">
-        <span style={{ color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-font-size-xs)' }}>disabled — no preview on hover</span>
+      <Stack gap="var(--ig-spacing-4)">
+        <span style={{ color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-text-caption)' }}>disabled — no preview on hover</span>
         <HoverPreview disabled preview={<div>Should never appear</div>}>
           <Card>
-            <div style={{ padding: 'var(--ig-space-5)' }}>Hover me</div>
+            <div style={{ padding: 'var(--ig-spacing-12)' }}>Hover me</div>
           </Card>
         </HoverPreview>
       </Stack>

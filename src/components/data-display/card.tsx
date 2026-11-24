@@ -69,7 +69,7 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Card({
   elevation = 'panel',
   radius,
-  padding = 'var(--ig-space-6)',
+  padding = 'var(--ig-spacing-12)',
   overflow = 'visible',
   flat = false,
   border = 'default',

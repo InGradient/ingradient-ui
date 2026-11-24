@@ -24,23 +24,23 @@ const FallbackBox = styled.div`
   @supports (height: 100dvh) {
     min-height: 100dvh;
   }
-  gap: var(--ig-space-4);
-  padding: var(--ig-space-8);
+  gap: var(--ig-spacing-8);
+  padding: var(--ig-spacing-16);
   color: var(--ig-color-text-muted);
 `
 
 const FallbackTitle = styled.h2`
   margin: 0;
   color: var(--ig-color-text-primary);
-  font-size: var(--ig-font-size-lg);
-  line-height: var(--ig-leading-lg);
+  font-size: var(--ig-text-title-sm);
+  line-height: var(--ig-text-title-sm-leading);
 `
 
 const FallbackDetail = styled.pre`
   color: var(--ig-color-danger);
   font-family: var(--ig-font-mono);
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   max-width: var(--ig-popup-xl);
   overflow: auto;
   white-space: pre-wrap;

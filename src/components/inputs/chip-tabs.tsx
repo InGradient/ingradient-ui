@@ -3,14 +3,14 @@ import styled from 'styled-components'
 import { Inline } from '../../primitives'
 import { formatPatternTab, type FormatPatternTabItem } from '../../utils/format-pattern-tab'
 
-const ROW_STYLE = { padding: 'var(--ig-space-3) var(--ig-space-5)' }
+const ROW_STYLE = { padding: 'var(--ig-spacing-8) var(--ig-spacing-12)' }
 
 const Tab = styled.button<{ $active: boolean }>`
-  padding: var(--ig-space-1) var(--ig-space-4);
+  padding: var(--ig-spacing-4) var(--ig-spacing-8);
   border-radius: var(--ig-radius-xs);
   border: none;
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   cursor: pointer;
   background: ${(p) => (p.$active ? 'var(--ig-color-active-bg)' : 'var(--ig-color-white-08)')};
   color: ${(p) => (p.$active ? 'var(--ig-color-text-primary)' : 'var(--ig-color-text-muted)')};

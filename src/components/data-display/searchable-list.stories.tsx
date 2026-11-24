@@ -37,11 +37,11 @@ const LONG_LIST: Fruit[] = Array.from({ length: 30 }, (_, i) => ({
 const Option = styled.button`
   display: block;
   width: 100%;
-  padding: var(--ig-space-2) var(--ig-space-4);
+  padding: var(--ig-spacing-8) var(--ig-spacing-8);
   border: none;
   background: transparent;
   color: var(--ig-color-text-primary);
-  font-size: var(--ig-font-size-sm);
+  font-size: var(--ig-text-body-sm);
   text-align: left;
   cursor: pointer;
   &:hover { background: var(--ig-color-surface-interactive); }

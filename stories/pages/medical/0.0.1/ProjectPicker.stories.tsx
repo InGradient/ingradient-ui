@@ -26,38 +26,38 @@ const handoff = defineHandoff({
 
 const pageStyle: React.CSSProperties = {
   minHeight: '100vh',
-  padding: 'var(--ig-space-8)',
+  padding: 'var(--ig-spacing-16)',
   background: 'var(--ig-color-bg-canvas)',
 }
 
 const titleStyle: React.CSSProperties = {
-  fontSize: 'var(--ig-font-size-2xl)',
+  fontSize: 'var(--ig-text-title)',
   fontWeight: 'var(--ig-font-weight-semibold)',
   margin: 0,
 }
 
 const subtitleStyle: React.CSSProperties = {
-  fontSize: 'var(--ig-font-size-sm)',
+  fontSize: 'var(--ig-text-body-sm)',
   color: 'var(--ig-color-text-muted)',
   margin: 0,
 }
 
 const caseCardBodyStyle: React.CSSProperties = {
-  padding: 'var(--ig-space-5)',
+  padding: 'var(--ig-spacing-12)',
   display: 'flex',
   flexDirection: 'column',
-  gap: 'var(--ig-space-3)',
+  gap: 'var(--ig-spacing-8)',
 }
 
 const labelStyle: React.CSSProperties = {
-  fontSize: 'var(--ig-font-size-md)',
+  fontSize: 'var(--ig-text-body)',
   fontWeight: 'var(--ig-font-weight-semibold)',
   fontFamily: 'var(--ig-font-mono)',
   color: 'var(--ig-color-text-primary)',
 }
 
 const metaStyle: React.CSSProperties = {
-  fontSize: 'var(--ig-font-size-xs)',
+  fontSize: 'var(--ig-text-caption)',
   color: 'var(--ig-color-text-muted)',
 }
 
@@ -74,7 +74,7 @@ type Scene = {
 function ProjectPickerScene({ empty = false }: Scene) {
   return (
     <div style={pageStyle}>
-      <Stack gap="var(--ig-space-2-plus)">
+      <Stack gap="var(--ig-spacing-8)">
         <Inline justify="space-between" align="center">
           <div>
             <h1 style={titleStyle}>Cases</h1>
@@ -90,7 +90,7 @@ function ProjectPickerScene({ empty = false }: Scene) {
               description="첫 의료 영상을 업로드하면 여기서 라벨링을 시작할 수 있습니다."
             />
           ) : (
-            <Grid gap="var(--ig-space-1)" columns="repeat(3, minmax(0, 1fr))">
+            <Grid gap="var(--ig-spacing-4)" columns="repeat(3, minmax(0, 1fr))">
               {mockCases.map((c) => (
                 <Card key={c.id}>
                   <div style={caseCardBodyStyle}>

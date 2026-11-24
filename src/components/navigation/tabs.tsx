@@ -4,11 +4,11 @@ import styled, { css } from 'styled-components'
 const tabsTone = css`
   display: inline-flex;
   position: relative;
-  padding: calc(var(--ig-space-1) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-4) - var(--ig-border-1px));
   border-radius: var(--ig-radius-lg);
   border: var(--ig-border-1px) solid var(--ig-color-border-subtle);
   background: var(--ig-color-tab-surface);
-  gap: var(--ig-space-1);
+  gap: var(--ig-spacing-4);
 `
 
 const TabsRoot = styled.div<{ $variant: 'pill' | 'underline' }>`
@@ -34,13 +34,13 @@ const TabsHighlight = styled.div<{ $left: number; $width: number; $visible: bool
     $variant === 'underline'
       ? css`
           bottom: 0;
-          height: var(--ig-space-2px);
+          height: var(--ig-spacing-2);
           border-radius: var(--ig-radius-pill);
           background: var(--ig-color-accent-soft);
         `
       : css`
-          top: var(--ig-space-1);
-          height: calc(100% - calc(var(--ig-space-1) * 2));
+          top: var(--ig-spacing-4);
+          height: calc(100% - calc(var(--ig-spacing-4) * 2));
           border-radius: var(--ig-radius-sm);
           background: var(--ig-color-tab-highlight);
         `}
@@ -55,7 +55,7 @@ const TabButton = styled.button<{ $active: boolean; $variant: 'pill' | 'underlin
   border: 0;
   border-radius: ${(p) => (p.$variant === 'underline' ? '0' : 'var(--ig-radius-sm)')};
   background: transparent;
-  padding: ${(p) => (p.$variant === 'underline' ? 'var(--ig-space-4) var(--ig-space-9)' : 'var(--ig-space-4) var(--ig-space-6)')};
+  padding: ${(p) => (p.$variant === 'underline' ? 'var(--ig-spacing-8) var(--ig-spacing-20)' : 'var(--ig-spacing-8) var(--ig-spacing-12)')};
   color: ${(p) => (p.$variant === 'underline' ? (p.$active ? 'var(--ig-color-accent-soft)' : 'var(--ig-color-text-muted)') : p.$active ? 'var(--ig-color-text-primary)' : 'var(--ig-color-text-muted)')};
   cursor: pointer;
   /* Text role with a pixel leading keeps the tab on the 4px grid (8 + 24 + 8 = 40px). */

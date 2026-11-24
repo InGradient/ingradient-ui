@@ -6,14 +6,14 @@ export type MenuItemSize = 'sm' | 'md'
 
 const sizeStyles = {
   sm: css`
-    padding: var(--ig-space-2) var(--ig-space-3);
-    font-size: var(--ig-font-size-sm);
-    line-height: var(--ig-leading-sm);
+    padding: var(--ig-spacing-8) var(--ig-spacing-8);
+    font-size: var(--ig-text-body-sm);
+    line-height: var(--ig-text-body-sm-leading);
   `,
   md: css`
-    padding: var(--ig-space-3) var(--ig-space-4);
-    font-size: var(--ig-font-size-sm);
-    line-height: var(--ig-leading-sm);
+    padding: var(--ig-spacing-8) var(--ig-spacing-8);
+    font-size: var(--ig-text-body-sm);
+    line-height: var(--ig-text-body-sm-leading);
   `,
 }
 
@@ -25,7 +25,7 @@ const TONE_COLOR: Record<MenuItemTone, string> = {
 const Btn = styled.button<{ $tone: MenuItemTone; $size: MenuItemSize; $active: boolean }>`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   width: 100%;
   border: none;
   border-radius: var(--ig-radius-sm);

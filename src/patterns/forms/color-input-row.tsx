@@ -10,12 +10,12 @@ const Field = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
 `
 
 const Label = styled.span`
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   font-weight: var(--ig-font-weight-semibold);
   color: var(--ig-color-text-muted);
 `
@@ -24,7 +24,7 @@ const Row = styled.div`
   display: grid;
   grid-template-columns: var(--ig-control-height-sm) minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
 `
 
 const Preview = styled.button<{ $color: string }>`
@@ -39,7 +39,7 @@ const Preview = styled.button<{ $color: string }>`
 
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
   }
 
   &:disabled {

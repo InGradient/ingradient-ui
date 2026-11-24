@@ -7,15 +7,15 @@ const WRAP_STYLE = { overflowX: 'auto' as const }
 
 const Table = styled.table`
   border-collapse: separate;
-  border-spacing: var(--ig-space-2px);
+  border-spacing: var(--ig-spacing-2);
   width: 100%;
   & th {
-    font-size: var(--ig-font-size-xs);
-    line-height: var(--ig-leading-xs);
+    font-size: var(--ig-text-caption);
+    line-height: var(--ig-text-caption-leading);
     font-weight: var(--ig-font-weight-semibold);
     color: var(--ig-color-text-muted);
     text-align: center;
-    padding: var(--ig-space-2);
+    padding: var(--ig-spacing-8);
     text-transform: uppercase;
     letter-spacing: var(--ig-letter-spacing-tight);
     white-space: nowrap;
@@ -24,7 +24,7 @@ const Table = styled.table`
     font-weight: var(--ig-font-weight-medium);
     color: var(--ig-color-text-secondary);
     text-align: left;
-    padding: var(--ig-space-2) var(--ig-space-3);
+    padding: var(--ig-spacing-8) var(--ig-spacing-8);
     text-transform: none;
     letter-spacing: 0;
   }
@@ -33,11 +33,11 @@ const Table = styled.table`
 const Cell = styled.td<{ $intensity: number }>`
   background: color-mix(in srgb, var(--ig-color-accent) ${(p) => Math.round((0.08 + p.$intensity * 0.55) * 100)}%, transparent);
   border-radius: var(--ig-radius-2xs);
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   color: ${(p) => (p.$intensity > 0.5 ? 'var(--ig-color-text-primary)' : 'var(--ig-color-text-secondary)')};
   text-align: center;
-  padding: var(--ig-space-2) var(--ig-space-3);
+  padding: var(--ig-spacing-8) var(--ig-spacing-8);
   font-variant-numeric: tabular-nums;
   min-width: var(--ig-control-height-2xl-wide);
 `

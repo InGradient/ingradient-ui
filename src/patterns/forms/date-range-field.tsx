@@ -19,7 +19,7 @@ export function DateRangeField({
   disabled, className,
 }: DateRangeFieldProps) {
   return (
-    <Inline gap="var(--ig-space-2px)" className={className}>
+    <Inline gap="var(--ig-spacing-2)" className={className}>
       <Box style={SLOT_STYLE}>
         <DatePickerField
           value={from}
@@ -28,7 +28,7 @@ export function DateRangeField({
           disabled={disabled}
         />
       </Box>
-      <Text tone="muted" size="var(--ig-font-size-sm)">—</Text>
+      <Text tone="muted" size="var(--ig-text-body-sm)">—</Text>
       <Box style={SLOT_STYLE}>
         <DatePickerField
           value={to}

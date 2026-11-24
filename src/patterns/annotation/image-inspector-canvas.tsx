@@ -33,8 +33,8 @@ export interface AnnotationPolygon {
 
 const TOP_RIGHT_STYLE = {
   position: 'absolute' as const,
-  top: 'var(--ig-space-3)',
-  right: 'var(--ig-space-7)',
+  top: 'var(--ig-spacing-8)',
+  right: 'var(--ig-spacing-16)',
   zIndex: 'var(--ig-z-header)' as unknown as number,
 }
 
@@ -143,7 +143,7 @@ export function ImageInspectorCanvas({
   const zoomOut = () => handleWheel(fakeWheelEvent(100))
 
   const floatingControls = showZoomControls || onClose ? (
-    <Inline gap="var(--ig-space-2px)" style={TOP_RIGHT_STYLE}>
+    <Inline gap="var(--ig-spacing-2)" style={TOP_RIGHT_STYLE}>
       {showZoomControls ? (
         <>
           <IconButton

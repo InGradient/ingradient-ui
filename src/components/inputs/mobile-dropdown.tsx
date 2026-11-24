@@ -13,15 +13,15 @@ const Trigger = styled.button<{ $loading?: boolean }>`
   background: var(--ig-color-white-06);
   border: var(--ig-border-1px) solid var(--ig-color-white-10);
   border-radius: var(--ig-radius-xs);
-  padding: var(--ig-space-3) var(--ig-space-6);
+  padding: var(--ig-spacing-8) var(--ig-spacing-12);
   color: var(--ig-color-text-primary);
-  font-size: var(--ig-font-size-lg);
+  font-size: var(--ig-text-title-sm);
   font-weight: var(--ig-font-weight-semibold);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -31,7 +31,7 @@ const Trigger = styled.button<{ $loading?: boolean }>`
 
 const Dropdown = styled.div`
   position: absolute;
-  top: calc(100% + var(--ig-space-2));
+  top: calc(100% + var(--ig-spacing-8));
   left: 0;
   right: 0;
   background: linear-gradient(180deg, var(--ig-color-surface-dropdown-mobile-top) 0%, var(--ig-color-surface-dropdown-mobile-bottom) 100%);
@@ -97,7 +97,7 @@ export function MobileDropdown({
               active={d.id === currentId}
               aria-selected={d.id === currentId}
               onClick={() => { onSelect(d.id); onToggle(false) }}
-              iconTrailing={d.id === currentId ? <Text as="span" tone="accent" size="var(--ig-font-size-xs)" style={CHECK_STYLE}>✓</Text> : undefined}
+              iconTrailing={d.id === currentId ? <Text as="span" tone="accent" size="var(--ig-text-caption)" style={CHECK_STYLE}>✓</Text> : undefined}
             >
               {d.name}
             </MenuItem>

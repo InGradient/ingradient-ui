@@ -54,7 +54,7 @@ export const Review: Story = {
       <StorybookSection title="Use case" description="Inline with description text.">
         <StorybookGrid columns="1fr">
           <StorybookCard title="Empty state hint">
-            <div style={{ fontSize: 'var(--ig-font-size-sm)', color: 'var(--ig-color-text-muted)' }}>
+            <div style={{ fontSize: 'var(--ig-text-body-sm)', color: 'var(--ig-color-text-muted)' }}>
               Press <KeyboardShortcutHint keys={['Cmd', 'K']} size="sm" /> to open the search palette.
             </div>
           </StorybookCard>

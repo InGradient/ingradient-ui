@@ -55,7 +55,7 @@ function DrawerReviewDemo() {
             <ModalBackdrop onClick={() => setOpen(false)}>
               <Drawer $side="right" onClick={(event) => event.stopPropagation()}>
                 <StorybookStack gap={16}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--ig-space-5)', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--ig-spacing-12)', alignItems: 'center' }}>
                     <strong style={{ color: 'var(--ig-color-text-primary)' }}>Workspace Filters</strong>
                     <Button variant="secondary" onClick={() => setOpen(false)}>
                       Close
@@ -70,7 +70,7 @@ function DrawerReviewDemo() {
                       defaultValue="active"
                       style={{
                         width: '100%',
-                        padding: 'var(--ig-space-5) var(--ig-space-6)',
+                        padding: 'var(--ig-spacing-12) var(--ig-spacing-12)',
                         borderRadius: 12,
                         border: '1px solid var(--ig-color-border-subtle)',
                         background: 'var(--ig-color-surface-muted)',

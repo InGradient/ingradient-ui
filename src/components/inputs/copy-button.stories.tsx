@@ -48,8 +48,8 @@ export const Review: Story = {
       <StorybookSection title="Use cases">
         <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-sm), 1fr))">
           <StorybookCard title="Image ID copy" subtitle="alongside read-only field">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--ig-space-3)' }}>
-              <code style={{ fontSize: 'var(--ig-font-size-xs)', color: 'var(--ig-color-text-muted)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--ig-spacing-8)' }}>
+              <code style={{ fontSize: 'var(--ig-text-caption)', color: 'var(--ig-color-text-muted)' }}>
                 img-7f2a8e91-2b4c
               </code>
               <CopyButton value="img-7f2a8e91-2b4c" size="sm">Copy ID</CopyButton>

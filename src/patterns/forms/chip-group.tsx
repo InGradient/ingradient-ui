@@ -4,7 +4,7 @@ import { ActionChip } from '../../components/data-display/action-chip'
 const MORE_CHIP_STYLE = {
   display: 'inline-flex' as const,
   alignItems: 'center' as const,
-  padding: 'var(--ig-space-1) var(--ig-space-3)',
+  padding: 'var(--ig-spacing-4) var(--ig-spacing-8)',
   borderRadius: 'var(--ig-radius-pill)',
   background: 'var(--ig-color-surface-interactive)',
 }
@@ -27,7 +27,7 @@ export function ChipGroup({ items, maxVisible, onItemClick, className }: ChipGro
   const overflow = maxVisible != null ? items.length - maxVisible : 0
 
   return (
-    <Inline gap="var(--ig-space-2px)" wrap="wrap" className={className}>
+    <Inline gap="var(--ig-spacing-2)" wrap="wrap" className={className}>
       {visible.map((item) => (
         <ActionChip
           key={item.id}
@@ -38,7 +38,7 @@ export function ChipGroup({ items, maxVisible, onItemClick, className }: ChipGro
         </ActionChip>
       ))}
       {overflow > 0 ? (
-        <Text as="span" tone="muted" size="var(--ig-font-size-2xs)" weight="semibold" style={MORE_CHIP_STYLE}>+{overflow} more</Text>
+        <Text as="span" tone="muted" size="var(--ig-text-micro)" weight="semibold" style={MORE_CHIP_STYLE}>+{overflow} more</Text>
       ) : null}
     </Inline>
   )

@@ -26,8 +26,8 @@ const orientationCss = {
 export const ToolbarRoot = styled.div<{ $placement: Placement }>`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-3);
-  padding: var(--ig-space-3) var(--ig-space-4);
+  gap: var(--ig-spacing-8);
+  padding: var(--ig-spacing-8) var(--ig-spacing-8);
   background: var(--ig-color-overlay-strong);
   flex-shrink: 0;
   ${(p) => orientationCss[p.$placement]}
@@ -37,7 +37,7 @@ export const TrailingArea = styled.div<{ $placement: Placement }>`
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: var(--ig-space-1);
+  gap: var(--ig-spacing-4);
   ${(p) =>
     p.$placement === 'bottom' || p.$placement === 'top'
       ? css`
@@ -99,11 +99,11 @@ export const Separator = styled.span<{ $placement: Placement }>`
       ? css`
           width: var(--ig-space-1px);
           height: var(--ig-size-toolbar-separator);
-          margin: 0 var(--ig-space-2px);
+          margin: 0 var(--ig-spacing-2);
         `
       : css`
           width: var(--ig-size-toolbar-separator);
           height: var(--ig-space-1px);
-          margin: var(--ig-space-2px) 0;
+          margin: var(--ig-spacing-2) 0;
         `}
 `

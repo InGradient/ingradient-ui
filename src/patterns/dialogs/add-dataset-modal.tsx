@@ -15,14 +15,14 @@ export type DatasetTaskType = 'object_detection' | 'classification' | 'segmentat
 const CLASS_LIST_STYLE = {
   maxHeight: 'var(--ig-popup-3xs)',
   overflowY: 'auto' as const,
-  paddingRight: 'var(--ig-space-1)',
+  paddingRight: 'var(--ig-spacing-4)',
 }
 
 const ClassRow = styled.div`
   display: inline-flex;
   align-items: center;
-  gap: var(--ig-space-2);
-  padding: var(--ig-space-1) var(--ig-space-2);
+  gap: var(--ig-spacing-8);
+  padding: var(--ig-spacing-4) var(--ig-spacing-8);
   border-radius: var(--ig-radius-xs);
   cursor: pointer;
   &:hover {
@@ -110,7 +110,7 @@ export function AddDatasetModal({
       </FormField>
       {classes.length > 0 ? (
         <FormField label="Connect classes (optional)">
-          <Stack gap="var(--ig-space-2)" style={CLASS_LIST_STYLE}>
+          <Stack gap="var(--ig-spacing-8)" style={CLASS_LIST_STYLE}>
             {classes.map((c) => (
               <ClassRow key={c.id}>
                 <Checkbox
@@ -123,7 +123,7 @@ export function AddDatasetModal({
                   }}
                 />
                 <ColorSwatch $color={c.color} $size="xs" />
-                <Text as="span" size="var(--ig-font-size-sm)">{c.name}</Text>
+                <Text as="span" size="var(--ig-text-body-sm)">{c.name}</Text>
               </ClassRow>
             ))}
           </Stack>

@@ -43,8 +43,8 @@ const Root = styled.div<{ $variant: DropZoneVariant; $active: boolean; $disabled
     css`
       background: repeating-linear-gradient(
         ${gradientAngles.diagonal},
-        var(--ig-color-surface-muted) 0 var(--ig-space-4),
-        var(--ig-color-bg-canvas) var(--ig-space-4) var(--ig-space-9)
+        var(--ig-color-surface-muted) 0 var(--ig-spacing-8),
+        var(--ig-color-bg-canvas) var(--ig-spacing-8) var(--ig-spacing-20)
       );
     `}
   &:focus-visible {

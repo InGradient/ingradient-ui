@@ -14,7 +14,7 @@ const SCROLL_STYLE = {
 
 const INNER_BASE_STYLE = { position: 'relative' as const, width: '100%' }
 
-const LOAD_MORE_STYLE = { textAlign: 'center' as const, padding: 'var(--ig-space-5)' }
+const LOAD_MORE_STYLE = { textAlign: 'center' as const, padding: 'var(--ig-spacing-12)' }
 
 const RowWrap = styled.div<{ $top: number; $columns: number; $gap: number }>`
   position: absolute;
@@ -24,7 +24,7 @@ const RowWrap = styled.div<{ $top: number; $columns: number; $gap: number }>`
   display: grid;
   grid-template-columns: ${(p) => `repeat(${p.$columns}, minmax(0, 1fr))`};
   gap: ${(p) => `var(--ig-space-${p.$gap})`};
-  padding: 0 var(--ig-space-1);
+  padding: 0 var(--ig-spacing-4);
 `
 
 export interface VirtualizedImageGridProps<T extends { id: string }> extends ImageGridProps<T> {
@@ -122,7 +122,7 @@ export function VirtualizedImageGrid<T extends { id: string }>(props: Virtualize
           )
         })}
       </div>
-      {isLoadingMore ? <Text as="div" tone="muted" size="var(--ig-font-size-xs)" style={LOAD_MORE_STYLE}>Loading…</Text> : null}
+      {isLoadingMore ? <Text as="div" tone="muted" size="var(--ig-text-caption)" style={LOAD_MORE_STYLE}>Loading…</Text> : null}
     </div>
   )
 }

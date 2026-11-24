@@ -7,14 +7,14 @@ export type TextFieldSize = 'sm' | 'md' | 'lg'
 const sizeStyles: Record<TextFieldSize, ReturnType<typeof css>> = {
   sm: css`
     height: var(--ig-control-height-sm);
-    padding: 0 var(--ig-space-4);
-    font-size: var(--ig-font-size-sm);
-    line-height: var(--ig-leading-sm);
+    padding: 0 var(--ig-spacing-8);
+    font-size: var(--ig-text-body-sm);
+    line-height: var(--ig-text-body-sm-leading);
   `,
   md: css``,
   lg: css`
     height: var(--ig-control-height-lg);
-    padding: 0 var(--ig-space-6);
+    padding: 0 var(--ig-spacing-12);
   `,
 }
 

@@ -37,7 +37,7 @@ export const Review: Story = {
       >
         <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-sm), 1fr))">
           <StorybookCard title="Common triggers" subtitle="buttons and icon buttons">
-            <div style={{ display: 'flex', gap: 'var(--ig-space-7)', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 'var(--ig-spacing-16)', alignItems: 'center', flexWrap: 'wrap' }}>
               <Tooltip content="Publish the current review package for downstream consumers.">
                 <Button variant="secondary">Publish</Button>
               </Tooltip>

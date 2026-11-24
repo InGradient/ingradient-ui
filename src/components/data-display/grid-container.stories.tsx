@@ -24,7 +24,7 @@ const CELL_STYLE = {
   border: 'var(--ig-border-1px) solid var(--ig-color-border-subtle)',
   borderRadius: 'var(--ig-radius-xs)',
   color: 'var(--ig-color-text-secondary)',
-  fontSize: 'var(--ig-font-size-xs)',
+  fontSize: 'var(--ig-text-caption)',
 }
 
 function Cells({ count }: { count: number }) {

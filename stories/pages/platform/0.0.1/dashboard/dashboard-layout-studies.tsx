@@ -14,7 +14,7 @@ import { buildDashboardWidgets, dashboardWidgetTitles } from './build-widgets'
 
 const StudyCanvasRoot = styled.div`
   min-height: 100vh;
-  padding: var(--ig-space-7) var(--ig-space-9);
+  padding: var(--ig-spacing-16) var(--ig-spacing-20);
   background: var(--ig-color-surface-canvas);
 `
 
@@ -29,7 +29,7 @@ function StudyCanvas({ children }: { children: ReactNode }) {
 
 const Masonry = styled.div`
   column-count: 3;
-  column-gap: var(--ig-space-5);
+  column-gap: var(--ig-spacing-12);
 
   @media (max-width: 1680px) {
     column-count: 2;
@@ -42,24 +42,24 @@ const Masonry = styled.div`
 
 const MasonryItem = styled.div`
   break-inside: avoid;
-  margin-bottom: var(--ig-space-5);
+  margin-bottom: var(--ig-spacing-12);
 `
 
 const SectionedStack = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-7);
+  gap: var(--ig-spacing-16);
 `
 
 const SectionBlock = styled.section`
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-5);
+  gap: var(--ig-spacing-12);
 `
 
 const SectionLabel = styled.h3`
   margin: 0;
-  font-size: var(--ig-font-size-sm);
+  font-size: var(--ig-text-body-sm);
   font-weight: 700;
   color: var(--ig-color-text-secondary);
 `

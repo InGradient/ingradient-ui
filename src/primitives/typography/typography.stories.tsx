@@ -19,21 +19,21 @@ type Story = StoryObj<typeof meta>
 const Row = styled.div`
   display: grid;
   grid-template-columns: var(--ig-popup-3xs) minmax(0, 1fr);
-  gap: var(--ig-space-4);
+  gap: var(--ig-spacing-8);
   align-items: baseline;
-  padding: var(--ig-space-3) 0;
+  padding: var(--ig-spacing-8) 0;
   border-bottom: var(--ig-border-1px) solid var(--ig-color-border-subtle);
 
   @media (max-width: 480px) {
     grid-template-columns: 1fr;
-    gap: var(--ig-space-2);
+    gap: var(--ig-spacing-8);
   }
 `
 
 const Tag = styled.code`
   color: var(--ig-color-text-muted);
   font-family: var(--ig-font-mono);
-  font-size: var(--ig-font-size-xs);
+  font-size: var(--ig-text-caption);
   font-weight: var(--ig-font-weight-bold);
 `
 
@@ -62,12 +62,12 @@ export const TextContract: Story = {
   render: () => (
     <StorybookPage title="Text contract" description="Text owns tone, weight aliases, semantic element choice, mono figures, alignment, and letter spacing. Do not reproduce these rules with ad-hoc styled text.">
       <StorybookSection title="Tone matrix" description="All public tones are visible together for contrast review.">
-        <Stack gap="var(--ig-space-3)">
+        <Stack gap="var(--ig-spacing-8)">
           {(['default', 'secondary', 'muted', 'soft', 'accent', 'success', 'warning', 'danger'] as const).map((tone) => <Row key={tone}><Tag>{tone}</Tag><Text tone={tone}>검사 상태와 supporting copy를 위한 {tone} tone sample.</Text></Row>)}
         </Stack>
       </StorybookSection>
       <StorybookSection title="Variants" description="These variants cover common API decisions that are not apparent from the base type scale.">
-        <Stack gap="var(--ig-space-4)">
+        <Stack gap="var(--ig-spacing-8)">
           <Text as="p" weight="semibold">Semantic paragraph with a semantic weight alias</Text>
           <Text uppercase letterSpacing="wider" weight="bold" tone="muted">uppercase wider label</Text>
           <Text fontFamily="mono" tabularNums>build-2026.08.24 · 09:41:03 · 1,248 images</Text>
@@ -85,7 +85,7 @@ export const LongContent: Story = {
   render: () => (
     <StorybookPage title="Long mixed-language content" description="Review the hierarchy with realistic Korean, English, numeric, and timestamp-heavy copy at a narrow viewport.">
       <StorybookSection title="Project handoff" description="Headings and supporting copy should wrap naturally without losing semantic order.">
-        <Stack gap="var(--ig-space-5)">
+        <Stack gap="var(--ig-spacing-12)">
           <Heading level={1}>2026년 8월 Production Quality Review 결과와 다음 검사 단계 안내</Heading>
           <Text as="p" tone="secondary">Deflectometry Line A에서 확인된 128개 이미지 중 12개는 추가 검토가 필요합니다. 다음 작업자는 calibration note와 baseline batch를 함께 확인해 주세요.</Text>
           <Heading level={2}>Surface inspection handoff · Batch 24-08-02</Heading>

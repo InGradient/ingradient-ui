@@ -64,13 +64,13 @@ export function buildStatsContent() {
           id: 'labeling-by-person',
           content: (
             <DashboardWidget title="Uploader activity" titleAs="h2" subtitle="Top contributors">
-              <Stack gap="var(--ig-space-2)">
+              <Stack gap="var(--ig-spacing-8)">
                 {labelingByPersonData.map((p) => (
                   <Inline key={p.uploader} justify="space-between" align="center">
-                    <Text as="span" size="var(--ig-font-size-sm)" tone="secondary">{p.uploader}</Text>
-                    <Text as="span" size="var(--ig-font-size-sm)" tabularNums>
+                    <Text as="span" size="var(--ig-text-body-sm)" tone="secondary">{p.uploader}</Text>
+                    <Text as="span" size="var(--ig-text-body-sm)" tabularNums>
                       {p.count.toLocaleString()}{' '}
-                      <Text as="span" size="var(--ig-font-size-sm)" tone="muted">({p.percentage}%)</Text>
+                      <Text as="span" size="var(--ig-text-body-sm)" tone="muted">({p.percentage}%)</Text>
                     </Text>
                   </Inline>
                 ))}

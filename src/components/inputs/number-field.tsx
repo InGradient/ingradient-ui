@@ -13,7 +13,7 @@ const Wrap = styled.div`
 
 const Input = styled.input`
   ${controlField}
-  padding-right: var(--ig-space-13);
+  padding-right: var(--ig-spacing-32);
   -moz-appearance: textfield;
   &::-webkit-inner-spin-button,
   &::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
@@ -42,8 +42,8 @@ const SpinBtn = styled.button`
   &:last-child { border-top: 0; }
   color: var(--ig-color-text-soft);
   cursor: pointer;
-  font-size: var(--ig-font-size-3xs);
-  line-height: var(--ig-leading-3xs);
+  font-size: var(--ig-text-micro);
+  line-height: var(--ig-text-micro-leading);
   padding: 0;
   &:hover { background: var(--ig-color-surface-interactive); color: var(--ig-color-text-primary); }
   &:first-child { box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle); }

@@ -10,7 +10,7 @@ const ICON_STYLE = {
   borderRadius: 'var(--ig-radius-pill)',
   border: 'var(--ig-border-1px) solid var(--ig-color-border-strong)',
   color: 'var(--ig-color-text-muted)',
-  fontSize: 'var(--ig-font-size-3xs)',
+  fontSize: 'var(--ig-text-micro)',
   fontWeight: 'var(--ig-font-weight-bold)',
   lineHeight: 'var(--ig-line-height-none)',
   cursor: 'help' as const,

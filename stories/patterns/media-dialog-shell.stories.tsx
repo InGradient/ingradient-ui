@@ -130,9 +130,9 @@ export const Review: Story = {
                       zIndex: 60,
                     }}
                   >
-                    <div style={{ background: 'var(--ig-color-surface-raised)', borderRadius: 12, padding: 20, display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-5)' }}>
+                    <div style={{ background: 'var(--ig-color-surface-raised)', borderRadius: 12, padding: 20, display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-12)' }}>
                       <strong style={{ fontSize: 14 }}>Delete image?</strong>
-                      <div style={{ display: 'flex', gap: 'var(--ig-space-3)', justifyContent: 'flex-end' }}>
+                      <div style={{ display: 'flex', gap: 'var(--ig-spacing-8)', justifyContent: 'flex-end' }}>
                         <Button variant="secondary" type="button">Cancel</Button>
                         <Button tone="danger" type="button">Delete</Button>
                       </div>

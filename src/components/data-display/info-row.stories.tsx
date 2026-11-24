@@ -57,7 +57,7 @@ export const Review: Story = {
       <StorybookSection title="Stack" description="Multiple InfoRow items stacked. Caller controls outer container.">
         <StorybookGrid columns="1fr">
           <StorybookCard title="Image metadata example" subtitle="6 rows in a single panel">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-2)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-8)' }}>
               <InfoRow>
                 <InfoRowLabel>File</InfoRowLabel>
                 <InfoRowValue>capture-001.png</InfoRowValue>

@@ -8,10 +8,10 @@ const HiddenInput = styled.input`
 
 const ZONE_STYLE = {
   flexDirection: 'column' as const,
-  gap: 'var(--ig-space-4)',
-  padding: 'var(--ig-space-10) var(--ig-space-6)',
+  gap: 'var(--ig-spacing-8)',
+  padding: 'var(--ig-spacing-24) var(--ig-spacing-12)',
   textAlign: 'center' as const,
-  fontSize: 'var(--ig-font-size-sm)',
+  fontSize: 'var(--ig-text-body-sm)',
 }
 
 const ZONE_CLICKABLE_STYLE = { ...ZONE_STYLE, cursor: 'pointer' as const }

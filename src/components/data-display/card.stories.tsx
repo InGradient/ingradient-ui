@@ -16,7 +16,7 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-const BODY_STYLE = { fontSize: 'var(--ig-font-size-sm)', color: 'var(--ig-color-text-secondary)' }
+const BODY_STYLE = { fontSize: 'var(--ig-text-body-sm)', color: 'var(--ig-color-text-secondary)' }
 
 export const Review: Story = {
   args: { children: 'Card' },
@@ -56,10 +56,10 @@ export const Review: Story = {
       <StorybookSection title="radius / padding" description="prop 으로 토큰 지정.">
         <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-xs), 1fr))">
           <StorybookCard title="radius=xs, padding=4" subtitle="조밀">
-            <Card elevation="raised" flat radius="var(--ig-radius-xs)" padding="var(--ig-space-4)"><span style={BODY_STYLE}>compact</span></Card>
+            <Card elevation="raised" flat radius="var(--ig-radius-xs)" padding="var(--ig-spacing-8)"><span style={BODY_STYLE}>compact</span></Card>
           </StorybookCard>
           <StorybookCard title="radius=lg, padding=9" subtitle="여유">
-            <Card elevation="raised" flat radius="var(--ig-radius-lg)" padding="var(--ig-space-9)"><span style={BODY_STYLE}>spacious</span></Card>
+            <Card elevation="raised" flat radius="var(--ig-radius-lg)" padding="var(--ig-spacing-20)"><span style={BODY_STYLE}>spacious</span></Card>
           </StorybookCard>
         </StorybookGrid>
       </StorybookSection>

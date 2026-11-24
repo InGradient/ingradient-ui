@@ -7,10 +7,10 @@ import { Inline, Stack, surfaceCard, Text, withSurfaceDepth } from '../../primit
 const ChartCardBase = styled.div`
   ${surfaceCard}
   border-radius: var(--ig-radius-xl);
-  padding: calc(var(--ig-space-8) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-16) - var(--ig-border-1px));
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-6);
+  gap: var(--ig-spacing-12);
   min-width: 0;
 `
 
@@ -23,8 +23,8 @@ const ChartFrame = styled.div<{ $height: number }>`
   min-height: ${(p) => `${p.$height}px`};
 `
 
-const EMPTY_STYLE = { padding: 'var(--ig-space-12)' }
-const LOADING_STYLE = { display: 'grid' as const, gap: 'var(--ig-space-4)' }
+const EMPTY_STYLE = { padding: 'var(--ig-spacing-32)' }
+const LOADING_STYLE = { display: 'grid' as const, gap: 'var(--ig-spacing-8)' }
 
 export function ChartContainer({
   title,
@@ -50,13 +50,13 @@ export function ChartContainer({
   return (
     <ChartCard>
       {(title || description || headerExtra || legend) ? (
-        <Inline align="flex-start" gap="var(--ig-space-5)" wrap="wrap" data-ig-chart-head>
-          <Stack gap="var(--ig-space-1)">
-            {title ? <Text as="h3" size="var(--ig-font-size-md)" weight="bold">{title}</Text> : null}
-            {description ? <Text as="p" size="var(--ig-font-size-xs)" tone="muted">{description}</Text> : null}
+        <Inline align="flex-start" gap="var(--ig-spacing-12)" wrap="wrap" data-ig-chart-head>
+          <Stack gap="var(--ig-spacing-4)">
+            {title ? <Text as="h3" size="var(--ig-text-body)" weight="bold">{title}</Text> : null}
+            {description ? <Text as="p" size="var(--ig-text-caption)" tone="muted">{description}</Text> : null}
           </Stack>
           {(headerExtra || legend) ? (
-            <Inline gap="var(--ig-space-4)" wrap="wrap" style={{ marginLeft: 'auto' }}>
+            <Inline gap="var(--ig-spacing-8)" wrap="wrap" style={{ marginLeft: 'auto' }}>
               {headerExtra}
               {legend}
             </Inline>
@@ -64,7 +64,7 @@ export function ChartContainer({
         </Inline>
       ) : null}
       <ChartFrame $height={height}>
-        {loading ? <div style={LOADING_STYLE}><Skeleton $height="var(--ig-icon-lg)" /><Skeleton $height={`${Math.max(180, height - 42)}px`} /></div> : empty ? <Text align="center" tone="muted" size="var(--ig-font-size-md)" style={EMPTY_STYLE}>{emptyMessage}</Text> : children}
+        {loading ? <div style={LOADING_STYLE}><Skeleton $height="var(--ig-icon-lg)" /><Skeleton $height={`${Math.max(180, height - 42)}px`} /></div> : empty ? <Text align="center" tone="muted" size="var(--ig-text-body)" style={EMPTY_STYLE}>{emptyMessage}</Text> : children}
       </ChartFrame>
     </ChartCard>
   )

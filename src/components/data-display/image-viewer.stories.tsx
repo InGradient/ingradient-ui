@@ -89,7 +89,7 @@ function ViewerReviewDemo({
     <StorybookGrid columns="minmax(0, 2fr) minmax(var(--ig-popup-sm), 1fr)">
       <StorybookCard title="Viewer + overlay" subtitle="draw, select, inspect">
         <StorybookStack gap={12}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--ig-space-5)', flexWrap: 'wrap', alignItems: 'center' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--ig-spacing-12)', flexWrap: 'wrap', alignItems: 'center' }}>
             <ModeSwitcher
               options={[
                 { value: 'cursor', label: 'Select' },

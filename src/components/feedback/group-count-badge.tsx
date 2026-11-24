@@ -6,13 +6,13 @@ const Badge = styled.span<{ $size: 'sm' | 'md' }>`
   justify-content: center;
   min-width: ${(p) => (p.$size === 'sm' ? 'var(--ig-size-badge-md)' : 'var(--ig-size-badge-lg)')};
   height: ${(p) => (p.$size === 'sm' ? 'var(--ig-size-badge-md)' : 'var(--ig-size-badge-lg)')};
-  padding: 0 calc(var(--ig-space-2) - var(--ig-border-1px));
+  padding: 0 calc(var(--ig-spacing-8) - var(--ig-border-1px));
   border-radius: var(--ig-radius-pill);
   background: var(--ig-color-image-group-circle-bg);
   color: var(--ig-color-text-primary);
-  font-size: var(--ig-font-size-2xs);
+  font-size: var(--ig-text-micro);
   font-weight: var(--ig-font-weight-bold);
-  line-height: var(--ig-leading-2xs);
+  line-height: var(--ig-text-micro-leading);
   font-variant-numeric: tabular-nums;
   border: var(--ig-border-1px) solid var(--ig-color-image-group-circle-border);
 `

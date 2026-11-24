@@ -18,13 +18,13 @@ export interface StepIndicatorProps {
 const List = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
 `
 
 const Row = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
 `
 
 const Icon = styled.span<{ $status: StepStatus }>`
@@ -40,8 +40,8 @@ const Icon = styled.span<{ $status: StepStatus }>`
 `
 
 const Label = styled.span<{ $status: StepStatus }>`
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   color: ${(p) =>
     p.$status === 'pending' ? 'var(--ig-color-text-soft)' : 'var(--ig-color-text-primary)'};
 `

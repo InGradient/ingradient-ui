@@ -8,12 +8,12 @@ import { hslToHex, type HslColor } from './color-input-row.utils'
 const Panel = styled.div`
   ${surfaceRaised}
   position: absolute;
-  top: calc(100% + var(--ig-space-3));
+  top: calc(100% + var(--ig-spacing-8));
   left: 0;
   z-index: var(--ig-z-popover);
   width: 100%;
   box-sizing: border-box;
-  padding: calc(var(--ig-space-5) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-12) - var(--ig-border-1px));
   border-radius: var(--ig-radius-lg);
   box-shadow: var(--ig-shadow-popover);
 `
@@ -22,33 +22,33 @@ const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ig-space-3);
-  margin-bottom: var(--ig-space-4);
+  gap: var(--ig-spacing-8);
+  margin-bottom: var(--ig-spacing-8);
 `
 
 const Title = styled.strong`
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   color: var(--ig-color-text-primary);
 `
 
 const Hex = styled.code`
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   color: var(--ig-color-text-muted);
 `
 
 const Controls = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-4);
+  gap: var(--ig-spacing-8);
 `
 
 const EditRow = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--ig-space-3);
-  margin-bottom: var(--ig-space-5);
+  gap: var(--ig-spacing-8);
+  margin-bottom: var(--ig-spacing-12);
 `
 
 const HexInput = styled(TextField).attrs({ size: 'sm' as const })`
@@ -61,16 +61,16 @@ const Control = styled.label`
   display: grid;
   grid-template-columns: var(--ig-control-height-3xl-plus) minmax(0, 1fr) var(--ig-control-height-2xl);
   align-items: center;
-  gap: var(--ig-space-3);
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  gap: var(--ig-spacing-8);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   color: var(--ig-color-text-muted);
 `
 
 const ValueInput = styled(TextField).attrs({ size: 'sm' as const, type: 'number' })`
   width: var(--ig-control-height-2xl);
   height: var(--ig-control-height-xs);
-  padding: 0 var(--ig-space-3);
+  padding: 0 var(--ig-spacing-8);
   text-align: right;
   font-family: var(--ig-font-mono);
 `
@@ -96,15 +96,15 @@ const Slider = styled.input<{ $track: string }>`
 
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-1);
+    outline-offset: var(--ig-spacing-4);
   }
 `
 
 const Footer = styled.div`
   display: flex;
   justify-content: flex-end;
-  margin-top: var(--ig-space-5);
-  padding-top: var(--ig-space-4);
+  margin-top: var(--ig-spacing-12);
+  padding-top: var(--ig-spacing-8);
   box-shadow: inset 0 var(--ig-border-1px) 0 var(--ig-color-border-subtle);
 `
 

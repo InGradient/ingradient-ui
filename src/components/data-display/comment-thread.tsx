@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import { Button } from '../inputs/button'
 
 const Item = styled.div`
-  padding: var(--ig-space-3) var(--ig-space-4);
+  padding: var(--ig-spacing-8) var(--ig-spacing-8);
   border-radius: var(--ig-radius-sm);
   background: var(--ig-color-surface-muted);
 `
@@ -11,10 +11,10 @@ const Item = styled.div`
 const Meta = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-3);
-  margin-bottom: var(--ig-space-2);
-  font-size: var(--ig-font-size-2xs);
-  line-height: var(--ig-leading-2xs);
+  gap: var(--ig-spacing-8);
+  margin-bottom: var(--ig-spacing-8);
+  font-size: var(--ig-text-micro);
+  line-height: var(--ig-text-micro-leading);
   color: var(--ig-color-text-muted);
 `
 
@@ -25,8 +25,8 @@ const Author = styled.span`
 `
 
 const Body = styled.div`
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   white-space: pre-wrap;
   color: var(--ig-color-text-primary);
 `
@@ -34,19 +34,19 @@ const Body = styled.div`
 const InputWrap = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
 `
 
 const Textarea = styled.textarea`
   width: 100%;
   min-height: var(--ig-control-height-2xl-wide);
   resize: vertical;
-  padding: calc(var(--ig-space-3) - var(--ig-border-1px)) calc(var(--ig-space-4) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px)) calc(var(--ig-spacing-8) - var(--ig-border-1px));
   border: var(--ig-border-1px) solid var(--ig-color-border-subtle);
   border-radius: var(--ig-radius-sm);
   background: var(--ig-color-surface-muted);
   color: var(--ig-color-text-primary);
-  font-size: var(--ig-font-size-xs);
+  font-size: var(--ig-text-caption);
   line-height: var(--ig-text-caption-leading);
   &::placeholder { color: var(--ig-color-text-soft); }
   &:focus-visible { border-color: var(--ig-color-accent-ring); box-shadow: var(--ig-shadow-focus-ring); }
@@ -56,7 +56,7 @@ const SendRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
 `
 
 export interface CommentItemProps {

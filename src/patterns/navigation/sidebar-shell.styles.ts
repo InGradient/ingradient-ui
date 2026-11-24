@@ -31,7 +31,7 @@ export const SidebarShellWrap = styled.aside<{ $expanded: boolean; $widthExpande
 export const SidebarBrandRow = styled.div<{ $expanded: boolean }>`
   position: relative;
   min-height: var(--ig-layout-sidebar-header);
-  padding: var(--ig-space-7) var(--ig-space-8);
+  padding: var(--ig-spacing-16) var(--ig-spacing-16);
   display: flex;
   align-items: center;
   justify-content: ${(p) => (p.$expanded ? 'space-between' : 'center')};
@@ -84,7 +84,7 @@ export const SidebarToggleButton = styled.button`
   border: none;
   color: var(--ig-color-text-muted);
   cursor: pointer;
-  padding: var(--ig-space-1);
+  padding: var(--ig-spacing-4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -101,8 +101,8 @@ export const SidebarNavList = styled.nav`
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: var(--ig-space-5) 0;
-  gap: var(--ig-space-1);
+  padding: var(--ig-spacing-12) 0;
+  gap: var(--ig-spacing-4);
   min-height: 0;
 `
 
@@ -110,11 +110,11 @@ const rowMixin = `
   display: flex;
   align-items: center;
   height: var(--ig-control-height-lg);
-  padding: 0 var(--ig-space-8);
-  gap: var(--ig-space-5);
+  padding: 0 var(--ig-spacing-16);
+  gap: var(--ig-spacing-12);
   color: var(--ig-color-text-muted);
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   text-decoration: none;
   /* transition 제거 — color/background 변화는 즉시 적용.
    * 이전: transition 이 button 의 paint sequence 를 GPU layer 로 격리 → 빠른 스크롤 시 button 안
@@ -160,8 +160,8 @@ export const SidebarChevronSlot = styled.span`
 export const SidebarSubList = styled.div`
   display: flex;
   flex-direction: column;
-  padding-left: var(--ig-space-7);
-  gap: var(--ig-space-1);
+  padding-left: var(--ig-spacing-16);
+  gap: var(--ig-spacing-4);
   @container sidebar-shell (max-width: 100px) {
     padding-left: 0;
   }
@@ -174,9 +174,9 @@ export const SidebarActionButton = styled.button`
 export const SidebarBottom = styled.div`
   display: flex;
   flex-direction: column;
-  padding: var(--ig-space-5) 0;
+  padding: var(--ig-spacing-12) 0;
   box-shadow: inset 0 var(--ig-border-1px) 0 var(--ig-color-border-subtle);
-  gap: var(--ig-space-1);
+  gap: var(--ig-spacing-4);
   flex-shrink: 0;
 `
 

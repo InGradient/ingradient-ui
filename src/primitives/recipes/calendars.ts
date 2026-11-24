@@ -64,10 +64,10 @@ export const calendarNavigation = css`
 
 export const calendarDayStates = css`
   .rdp-weekday {
-    padding-block: var(--ig-space-2);
+    padding-block: var(--ig-spacing-8);
     color: var(--ig-color-text-muted);
-    font-size: var(--ig-font-size-xs);
-    line-height: var(--ig-leading-xs);
+    font-size: var(--ig-text-caption);
+    line-height: var(--ig-text-caption-leading);
     font-weight: var(--ig-font-weight-medium);
   }
 

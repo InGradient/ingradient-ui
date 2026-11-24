@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>
 export const Outlined: Story = {
   args: {
     variant: 'outlined',
-    style: { padding: 'var(--ig-space-10) var(--ig-space-6)' },
+    style: { padding: 'var(--ig-spacing-24) var(--ig-spacing-12)' },
     children: 'Drop files here or click to browse',
   },
 }
@@ -25,7 +25,7 @@ export const OutlinedActive: Story = {
   args: {
     variant: 'outlined',
     active: true,
-    style: { padding: 'var(--ig-space-10) var(--ig-space-6)' },
+    style: { padding: 'var(--ig-spacing-24) var(--ig-spacing-12)' },
     children: 'Release to drop',
   },
 }
@@ -34,7 +34,7 @@ export const OutlinedDisabled: Story = {
   args: {
     variant: 'outlined',
     disabled: true,
-    style: { padding: 'var(--ig-space-10) var(--ig-space-6)' },
+    style: { padding: 'var(--ig-spacing-24) var(--ig-spacing-12)' },
     children: 'Upload disabled',
   },
 }
@@ -42,7 +42,7 @@ export const OutlinedDisabled: Story = {
 export const Filled: Story = {
   args: {
     variant: 'filled',
-    style: { padding: 'var(--ig-space-9)', minHeight: 140 },
+    style: { padding: 'var(--ig-spacing-20)', minHeight: 140 },
     children: 'Drag reference image here',
   },
 }
@@ -55,7 +55,7 @@ export const Interactive: Story = {
       <DropZone
         variant="outlined"
         active={active}
-        style={{ padding: 'var(--ig-space-10) var(--ig-space-6)' }}
+        style={{ padding: 'var(--ig-spacing-24) var(--ig-spacing-12)' }}
         onDragEnter={(e) => { e.preventDefault(); setActive(true) }}
         onDragOver={(e) => e.preventDefault()}
         onDragLeave={() => setActive(false)}
