@@ -31,7 +31,7 @@ const stories: StoryTarget[] = [
   // Platform pages (Phase 9)
   { name: 'pages-platform-0-0-1-auth-login', id: 'pages-platform-0-0-1-auth-login-workspace--overview', readyText: 'Sign in', fullPage: true },
   { name: 'pages-platform-0-0-1-auth-signup', id: 'pages-platform-0-0-1-auth-signup-workspace--overview', readyText: 'Sign up', fullPage: true },
-  { name: 'pages-platform-0-0-1-dataset-catalog', id: 'pages-platform-0-0-1-dataset-catalog-workspace--overview', readyText: 'Catalog', fullPage: true },
+  { name: 'pages-platform-0-0-1-dataset-catalog', id: 'pages-platform-0-0-1-dataset-catalog-workspace--overview', readyText: 'Catalog', fullPage: true, settle: true },
   { name: 'pages-platform-0-0-1-class-management', id: 'pages-platform-0-0-1-class-management-workspace--overview', readyText: 'Classes', fullPage: true },
   { name: 'pages-platform-0-0-1-settings-modal', id: 'pages-platform-0-0-1-settings-modal-general--preferences', readyText: 'Settings', readyRole: 'dialog', fullPage: true },
   { name: 'pages-platform-0-0-1-create-project', id: 'pages-platform-0-0-1-create-project-workspace--overview', readyText: 'Create Project', fullPage: true },
@@ -46,6 +46,30 @@ const stories: StoryTarget[] = [
   ...edgeRoutes.map(({ id, readyText }) => ({
     name: id.replace(/--/, '-'),
     id,
+    readyText,
+    fullPage: true,
+    settle: true,
+  })),
+
+  // Edge 0.0.6 — the current story set. One screen per area; states and workflows stay in story tests.
+  ...([
+  ['capture-workspace--overview', 'Capture'],
+  ['capture-workspace--setup', 'Setup'],
+  ['capture-review-and-labeling--review', 'Capture'],
+  ['capture-review-and-labeling--labeling', 'Capture'],
+  ['images-workspace--overview', 'Images'],
+  ['statics-workspace--overview', 'Statics'],
+  ['dataset-select-workspace--overview', '26.09.02 New Raw Material'],
+  ['dataset-select-workspace--online', '26.09.02 New Raw Material'],
+  ['login-workspace--overview', 'Continue'],
+  ['login-workspace--online-form', 'Email'],
+  ['license-workspace--overview', 'INGRADIENT Edge'],
+  ['settings-tabs--general', 'System Settings'],
+  ['settings-tabs--connection', 'System Settings'],
+  ['settings-tabs--plc', 'System Settings'],
+  ] as const).map(([route, readyText]) => ({
+    name: `pages-edge-0-0-6-${route.replace(/--/, '-')}`,
+    id: `pages-edge-0-0-6-${route}`,
     readyText,
     fullPage: true,
     settle: true,

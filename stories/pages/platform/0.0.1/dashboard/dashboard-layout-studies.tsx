@@ -15,7 +15,7 @@ import { buildDashboardWidgets, dashboardWidgetTitles } from './build-widgets'
 const StudyCanvasRoot = styled.div`
   min-height: 100vh;
   padding: var(--ig-spacing-16) var(--ig-spacing-20);
-  background: var(--ig-color-surface-canvas);
+  background: var(--ig-color-bg-canvas);
 `
 
 /** Studies render widgets outside DashboardView, so they turn on surface depth like the product view does. */
