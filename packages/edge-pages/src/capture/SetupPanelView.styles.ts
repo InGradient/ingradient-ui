@@ -40,7 +40,7 @@ export const PatternButton = styled(Button).attrs({
 })<{ $active: boolean }>`
   && {
     border-color: ${({ $active }) => ($active ? 'var(--ig-color-blue-tint-85)' : 'var(--ig-color-white-12)')};
-    background: ${({ $active }) => ($active ? 'var(--ig-color-blue-tint-18)' : 'var(--ig-color-white-04)')};
+    background: ${({ $active }) => ($active ? 'var(--ig-color-blue-tint-18)' : 'var(--ig-color-surface-interactive)')};
     color: var(--ig-color-text-primary);
   }
 `;

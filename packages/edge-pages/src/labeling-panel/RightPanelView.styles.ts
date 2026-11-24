@@ -47,7 +47,7 @@ export const PatternButton = styled(Button).attrs({
   size: 'sm' as const,
 })<{ $active: boolean }>`
   && {
-    background: ${({ $active }) => ($active ? 'var(--ig-color-blue-tint-18)' : 'var(--ig-color-white-04)')};
+    background: ${({ $active }) => ($active ? 'var(--ig-color-blue-tint-18)' : 'var(--ig-color-surface-interactive)')};
     border-color: ${({ $active }) => ($active ? 'var(--ig-color-blue-tint-85)' : 'var(--ig-color-white-12)')};
   }
 `
@@ -56,7 +56,7 @@ export const RoiPrimaryButton = styled(Button).attrs({
   variant: 'accent' as const,
 })<{ $active: boolean }>`
   && {
-    background: ${({ $active }) => ($active ? 'var(--ig-color-accent)' : 'var(--ig-color-white-04)')};
+    background: ${({ $active }) => ($active ? 'var(--ig-color-accent)' : 'var(--ig-color-surface-interactive)')};
     border-color: ${({ $active }) => ($active ? 'var(--ig-color-accent)' : 'var(--ig-color-white-12)')};
   }
 `
