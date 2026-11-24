@@ -48,7 +48,7 @@ export const Review: Story = {
       <StorybookSection title="Use case — task list" description="Multiple states in a single panel.">
         <StorybookGrid columns="1fr">
           <StorybookCard title="Job dashboard">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-3)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-8)' }}>
               {[
                 { task: 'Image upload sync', tone: 'running' as StatusTone },
                 { task: 'Capture 2026-05-08', tone: 'completed' as StatusTone },
@@ -56,8 +56,8 @@ export const Review: Story = {
                 { task: 'Calibration', tone: 'draft' as StatusTone },
                 { task: 'Network probe', tone: 'failed' as StatusTone },
               ].map(({ task, tone }) => (
-                <div key={task} style={{ display: 'flex', alignItems: 'center', gap: 'var(--ig-space-3)' }}>
-                  <span style={{ flex: 1, fontSize: 'var(--ig-font-size-sm)' }}>{task}</span>
+                <div key={task} style={{ display: 'flex', alignItems: 'center', gap: 'var(--ig-spacing-8)' }}>
+                  <span style={{ flex: 1, fontSize: 'var(--ig-text-body-sm)' }}>{task}</span>
                   <StatusPill $tone={tone}>{tone}</StatusPill>
                 </div>
               ))}

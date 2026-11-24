@@ -6,7 +6,7 @@ export const Trigger = styled.button`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   text-align: left;
   cursor: pointer;
   border-radius: var(--ig-radius-md);
@@ -25,7 +25,7 @@ export const Popover = styled.div`
   border: var(--ig-border-1px) solid var(--ig-color-border-strong);
   box-shadow: var(--ig-shadow-popover);
   backdrop-filter: var(--ig-blur-xl);
-  padding: var(--ig-space-4);
+  padding: var(--ig-spacing-8);
 
   .rdp-root {
     --rdp-accent-color: var(--ig-color-accent);
@@ -33,7 +33,7 @@ export const Popover = styled.div`
     --rdp-day_button-height: var(--ig-control-height-sm);
     --rdp-day_button-width: var(--ig-control-height-sm);
     font-family: var(--ig-font-sans);
-    font-size: var(--ig-font-size-sm);
+    font-size: var(--ig-text-body-sm);
     color: var(--ig-color-text-primary);
   }
 
@@ -41,9 +41,9 @@ export const Popover = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--ig-space-2) 0 var(--ig-space-3);
+    padding: var(--ig-spacing-8) 0 var(--ig-spacing-8);
     font-weight: var(--ig-font-weight-semibold);
-    font-size: var(--ig-font-size-sm);
+    font-size: var(--ig-text-body-sm);
   }
 
   .rdp-day {
@@ -52,7 +52,7 @@ export const Popover = styled.div`
 
   .rdp-day_button {
     border-radius: var(--ig-radius-sm);
-    font-size: var(--ig-font-size-sm);
+    font-size: var(--ig-text-body-sm);
     width: var(--rdp-day_button-width);
     height: var(--rdp-day_button-height);
   }

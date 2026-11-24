@@ -4,7 +4,7 @@ import { TagListItem } from './tag-list-item'
 const List = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-1);
+  gap: var(--ig-spacing-4);
   overflow-y: auto;
 `
 

@@ -1,6 +1,6 @@
 import { Text } from '../../primitives'
 
-const STATUS_STYLE = { margin: '0 0 var(--ig-space-7)' }
+const STATUS_STYLE = { margin: '0 0 var(--ig-spacing-16)' }
 
 export type AutoSaveState = 'idle' | 'pending' | 'saving' | 'saved' | 'error'
 
@@ -44,5 +44,5 @@ export function AutoSaveStatus({
     if (state === 'error') return errorMessage ?? fallbackErrorMessage
     return idleMessage
   })()
-  return <Text as="p" role="status" aria-live="polite" size="var(--ig-font-size-sm)" tone={isError ? 'danger' : 'muted'} className={className} style={STATUS_STYLE}>{message}</Text>
+  return <Text as="p" role="status" aria-live="polite" size="var(--ig-text-body-sm)" tone={isError ? 'danger' : 'muted'} className={className} style={STATUS_STYLE}>{message}</Text>
 }

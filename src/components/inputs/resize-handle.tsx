@@ -5,14 +5,14 @@ export type ResizeHandleOrientation = 'vertical' | 'horizontal'
 
 const orientationStyles = {
   vertical: css`
-    flex: 0 0 var(--ig-space-3);
+    flex: 0 0 var(--ig-spacing-8);
     cursor: col-resize;
-    &::after { inset: 0 var(--ig-space-3px); }
+    &::after { inset: 0 var(--ig-spacing-4); }
   `,
   horizontal: css`
-    flex: 0 0 var(--ig-space-3);
+    flex: 0 0 var(--ig-spacing-8);
     cursor: row-resize;
-    &::after { inset: var(--ig-space-3px) 0; }
+    &::after { inset: var(--ig-spacing-4) 0; }
   `,
 }
 

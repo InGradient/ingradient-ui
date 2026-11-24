@@ -6,13 +6,13 @@ import { popupSizeNumbers } from '../../tokens/core'
 const PopoverRoot = styled.div<{ $width: number }>`
   ${surfaceRaised}
   width: ${(p) => `${p.$width}px`};
-  padding: calc(var(--ig-space-5) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-12) - var(--ig-border-1px));
   border: var(--ig-border-1px) solid var(--ig-color-border-subtle);
   border-radius: var(--ig-radius-sm);
   box-shadow: var(--ig-shadow-popover);
   z-index: var(--ig-z-dropdown);
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   color: var(--ig-color-text-secondary);
 `
 
@@ -30,7 +30,7 @@ export const FilterPopover = forwardRef<HTMLDivElement, FilterPopoverProps>(
           position: 'fixed',
           top: anchor.top,
           left: anchor.left,
-          maxHeight: `calc(100vh - ${anchor.top}px - var(--ig-space-7))`,
+          maxHeight: `calc(100vh - ${anchor.top}px - var(--ig-spacing-16))`,
           overflowY: 'auto',
         }
       : undefined

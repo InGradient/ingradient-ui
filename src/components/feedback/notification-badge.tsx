@@ -17,18 +17,18 @@ export const NotificationBubble = styled.span<{ $tone: 'accent' | 'danger' }>`
   transform: translate(42%, -42%);
   min-width: var(--ig-size-badge-sm);
   height: var(--ig-size-badge-sm);
-  padding: 0 var(--ig-space-2);
+  padding: 0 var(--ig-spacing-8);
   border-radius: var(--ig-radius-pill);
   background: ${(p) => (p.$tone === 'accent' ? 'var(--ig-color-accent)' : 'var(--ig-color-danger)')};
   color: var(--ig-color-text-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--ig-font-size-2xs);
+  font-size: var(--ig-text-micro);
   font-weight: var(--ig-font-weight-bold);
-  line-height: var(--ig-leading-2xs);
+  line-height: var(--ig-text-micro-leading);
   white-space: nowrap;
-  box-shadow: 0 0 0 var(--ig-space-2px) var(--ig-color-bg-canvas);
+  box-shadow: 0 0 0 var(--ig-spacing-2) var(--ig-color-bg-canvas);
   pointer-events: none;
 `
 

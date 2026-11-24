@@ -3,7 +3,7 @@ export type Space = number | string
 /**
  * Spacing value for `gap` / `padding` props on layout primitives.
  *
- * Strings only — a spacing token such as `var(--ig-space-3)` or a CSS length.
+ * Strings only — a spacing token such as `var(--ig-spacing-8)` or a CSS length.
  * Bare numbers are rejected on purpose: `gap={3}` used to mean 3px here while
  * `GridContainer gap={3}` means token index 3 (8px), which made equal-looking
  * props render different spacing.
@@ -29,7 +29,7 @@ export function space(value?: Space): string | undefined {
 
 /**
  * Maps a spacing scale index to its CSS custom property token.
- * `tokenSpace(3)` → `"var(--ig-space-3)"`.
+ * `tokenSpace(3)` → `"var(--ig-spacing-8)"`.
  * Use this in production layout primitives instead of raw numeric `space()`.
  */
 export function tokenSpace(value?: TokenSpace): string | undefined {

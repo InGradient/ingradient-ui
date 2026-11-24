@@ -15,7 +15,7 @@ const ContextMenuListBase = styled.div.attrs<{ $x: number; $y: number }>((p) => 
   position: fixed;
   z-index: calc(var(--ig-z-context-menu) + 1);
   min-width: var(--ig-popup-2xs);
-  padding: calc(var(--ig-space-1) - var(--ig-border-1px)) 0;
+  padding: calc(var(--ig-spacing-4) - var(--ig-border-1px)) 0;
   ${surfaceRaised}
   border-radius: var(--ig-radius-lg);
   overflow: hidden;
@@ -35,12 +35,12 @@ export const ContextMenuItem = styled.div`
 export const ContextMenuButton = styled.button<{ $danger?: boolean }>`
   display: block;
   width: 100%;
-  padding: var(--ig-space-3) var(--ig-space-6);
+  padding: var(--ig-spacing-8) var(--ig-spacing-12);
   border: none;
   background: none;
   color: ${(p) => (p.$danger ? 'var(--ig-color-danger)' : 'var(--ig-color-text-primary)')};
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   text-align: left;
   cursor: pointer;
   &:hover {
@@ -59,7 +59,7 @@ const ContextMenuSubBase = styled.div.attrs<{ $left: number; $top: number }>((p)
   position: fixed;
   z-index: calc(var(--ig-z-context-menu) + 2);
   min-width: var(--ig-popup-2xs);
-  padding: calc(var(--ig-space-1) - var(--ig-border-1px)) 0;
+  padding: calc(var(--ig-spacing-4) - var(--ig-border-1px)) 0;
   ${surfaceRaised}
   border-radius: var(--ig-radius-lg);
   overflow: hidden;
@@ -72,14 +72,14 @@ export const ContextMenuSub = withSurfaceDepth(ContextMenuSubBase, { floating: t
 export const ContextMenuSubItem = styled.button<{ $color?: string }>`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   width: 100%;
-  padding: var(--ig-space-2) var(--ig-space-6);
+  padding: var(--ig-spacing-8) var(--ig-spacing-12);
   border: none;
   background: none;
   color: ${(p) => p.$color ?? 'var(--ig-color-text-primary)'};
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   text-align: left;
   cursor: pointer;
   &:hover {

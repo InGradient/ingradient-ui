@@ -9,8 +9,8 @@ const Wrap = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--ig-space-4);
-  padding: var(--ig-space-10) var(--ig-space-6);
+  gap: var(--ig-spacing-8);
+  padding: var(--ig-spacing-24) var(--ig-spacing-12);
   text-align: center;
   color: var(--ig-color-text-muted);
 `

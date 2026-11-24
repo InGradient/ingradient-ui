@@ -6,7 +6,7 @@ import { popupSizeNumbers } from '../../tokens/core'
 const OPTION_LIST_STYLE = {
   display: 'flex' as const,
   flexDirection: 'column' as const,
-  gap: 'var(--ig-space-2px)',
+  gap: 'var(--ig-spacing-2)',
 }
 
 export interface SortOption {

@@ -8,8 +8,8 @@ const Btn = styled.button`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ig-space-2);
-  padding: var(--ig-space-2) 0;
+  gap: var(--ig-spacing-8);
+  padding: var(--ig-spacing-8) 0;
   background: none;
   border: none;
   cursor: pointer;
@@ -40,7 +40,7 @@ export function CollapsibleSectionHeader({
         <Text as="span" tone="muted" aria-hidden="true" style={{ display: 'inline-flex' }}>
           {open ? <ChevronDownIcon size={iconSizeNumbers.xs} /> : <ChevronRightIcon size={iconSizeNumbers.xs} />}
         </Text>
-        <Text as="span" size="var(--ig-font-size-sm)" weight="semibold" tone="muted" uppercase letterSpacing="normal">{title}</Text>
+        <Text as="span" size="var(--ig-text-body-sm)" weight="semibold" tone="muted" uppercase letterSpacing="normal">{title}</Text>
       </Inline>
       {badge}
     </Btn>

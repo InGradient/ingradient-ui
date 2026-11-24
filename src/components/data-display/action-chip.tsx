@@ -5,14 +5,14 @@ import { ColorSwatch } from './color-swatch'
 const Chip = styled.button`
   display: inline-flex;
   align-items: center;
-  gap: var(--ig-space-2);
-  padding: calc(var(--ig-space-1) - var(--ig-border-1px)) calc(var(--ig-space-3) - var(--ig-border-1px));
+  gap: var(--ig-spacing-8);
+  padding: calc(var(--ig-spacing-4) - var(--ig-border-1px)) calc(var(--ig-spacing-8) - var(--ig-border-1px));
   border: var(--ig-border-1px) solid var(--ig-color-border-subtle);
   border-radius: var(--ig-radius-pill);
   background: var(--ig-color-surface-muted);
   color: var(--ig-color-text-primary);
-  font-size: var(--ig-font-size-2xs);
-  line-height: var(--ig-leading-2xs);
+  font-size: var(--ig-text-micro);
+  line-height: var(--ig-text-micro-leading);
   cursor: pointer;
   white-space: nowrap;
   transition: background var(--ig-motion-fast);

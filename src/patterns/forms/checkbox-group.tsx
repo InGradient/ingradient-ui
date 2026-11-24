@@ -8,18 +8,18 @@ const WRAP_BASE_STYLE = {
   overflowY: 'auto' as const,
   border: 'var(--ig-border-1px) solid var(--ig-color-border-subtle)',
   borderRadius: 'var(--ig-radius-sm)',
-  padding: 'var(--ig-space-2) 0',
+  padding: 'var(--ig-spacing-8) 0',
   minWidth: 0,
 }
 
 const HEADER_STYLE = {
-  padding: 'var(--ig-space-2) var(--ig-space-4)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-8)',
   boxShadow: 'inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle)',
 }
 
 const ITEM_ROW_STYLE = {
-  padding: 'var(--ig-space-2) var(--ig-space-4)',
-  fontSize: 'var(--ig-font-size-sm)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-8)',
+  fontSize: 'var(--ig-text-body-sm)',
   color: 'var(--ig-color-text-primary)',
 }
 
@@ -54,7 +54,7 @@ export function CheckboxGroup({
   return (
     <Box style={{ ...WRAP_BASE_STYLE, maxHeight }}>
       {showSelectAll && (
-        <Inline gap="var(--ig-space-3px)" style={HEADER_STYLE}>
+        <Inline gap="var(--ig-spacing-4)" style={HEADER_STYLE}>
           <TextButton tone="accent" size="xs" onClick={() => onChange(new Set(items.map((it) => it.id)))}>
             Select All
           </TextButton>
@@ -64,7 +64,7 @@ export function CheckboxGroup({
         </Inline>
       )}
       {items.map((item) => (
-        <Inline key={item.id} gap="var(--ig-space-3px)" style={ITEM_ROW_STYLE}>
+        <Inline key={item.id} gap="var(--ig-spacing-4)" style={ITEM_ROW_STYLE}>
           <Checkbox
             checked={selectedIds.has(item.id)}
             onChange={() => handleToggle(item.id)}

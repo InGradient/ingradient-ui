@@ -7,8 +7,8 @@ import { ColorSwatch } from '../data-display/color-swatch'
 const Chip = styled.label<{ $checked: boolean }>`
   display: inline-flex;
   align-items: center;
-  gap: var(--ig-space-2);
-  padding: var(--ig-space-1) var(--ig-space-2);
+  gap: var(--ig-spacing-8);
+  padding: var(--ig-spacing-4) var(--ig-spacing-8);
   border-radius: var(--ig-radius-2xs);
   background: ${(p) => (p.$checked ? 'var(--ig-color-accent-soft-surface)' : 'transparent')};
   cursor: pointer;
@@ -41,7 +41,7 @@ export function ColorChip({ checked, label, color, onChange, className }: ColorC
         aria-label={typeof label === 'string' ? label : undefined}
       />
       {color ? <ColorSwatch $color={color} $size="sm" /> : null}
-      <Text as="span" size="var(--ig-font-size-sm)" style={LABEL_STYLE}>{label}</Text>
+      <Text as="span" size="var(--ig-text-body-sm)" style={LABEL_STYLE}>{label}</Text>
     </Chip>
   )
 }

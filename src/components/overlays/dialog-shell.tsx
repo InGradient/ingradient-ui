@@ -11,14 +11,14 @@ import type { ButtonVariant } from '../shared/button-types'
 // The card's 1px border sits outside these boxes; the outermost top and bottom padding give it back
 // so the dialog's rendered height stays on the 4px grid (DESIGN "Borders stay inside the grid").
 const DialogHeader = styled(ModalHeader)`
-  padding-top: calc(var(--ig-space-9) - var(--ig-border-1px));
+  padding-top: calc(var(--ig-spacing-20) - var(--ig-border-1px));
 `
 
 const DialogContent = styled.div`
-  padding: var(--ig-space-9) var(--ig-space-10) calc(var(--ig-space-10) - var(--ig-border-1px));
+  padding: var(--ig-spacing-20) var(--ig-spacing-24) calc(var(--ig-spacing-24) - var(--ig-border-1px));
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-7);
+  gap: var(--ig-spacing-16);
   flex: 1;
   min-height: 0;
   overflow-y: auto;

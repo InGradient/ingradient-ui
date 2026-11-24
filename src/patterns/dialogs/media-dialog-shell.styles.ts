@@ -79,12 +79,12 @@ export const MediaDialogMain = styled.div`
 
 export const MediaDialogTopRight = styled.div`
   position: absolute;
-  top: var(--ig-space-3);
-  right: var(--ig-space-7);
+  top: var(--ig-spacing-8);
+  right: var(--ig-spacing-16);
   z-index: var(--ig-z-sticky-plus);
   display: inline-flex;
   align-items: center;
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
 `
 
 export const MediaDialogResizer = styled.div`

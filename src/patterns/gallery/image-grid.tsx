@@ -6,8 +6,8 @@ import { GridContainer } from '../../components/data-display/grid-container'
 import type { AspectRatio } from '../../components/data-display/aspect-ratio-image'
 
 const SENTINEL_STYLE = { gridColumn: '1 / -1', height: 'var(--ig-space-1px)' }
-const LOAD_MORE_STYLE = { gridColumn: '1 / -1', textAlign: 'center' as const, padding: 'var(--ig-space-5)' }
-const PADDED_STYLE = { boxSizing: 'border-box' as const, minHeight: '100%', padding: 'var(--ig-space-7)' }
+const LOAD_MORE_STYLE = { gridColumn: '1 / -1', textAlign: 'center' as const, padding: 'var(--ig-spacing-12)' }
+const PADDED_STYLE = { boxSizing: 'border-box' as const, minHeight: '100%', padding: 'var(--ig-spacing-16)' }
 // IntersectionObserver rootMargin is a JS-API string — CSS var() is invalid here (throws), so preload margin is a named px constant.
 const SENTINEL_ROOT_MARGIN = '200px'
 
@@ -23,7 +23,7 @@ export interface ImageGridProps<T extends { id: string }> {
   items: T[]
   getThumbnailUrl: (item: T) => string
   layout?: ImageGridLayout
-  /** 그리드 둘레에 var(--ig-space-7) 패딩 래퍼(스크롤 영역 안). simon GalleryImageGrid `padded` 대응. */
+  /** 그리드 둘레에 var(--ig-spacing-16) 패딩 래퍼(스크롤 영역 안). simon GalleryImageGrid `padded` 대응. */
   padded?: boolean
   onItemClick?: (item: T, index: number, event: React.MouseEvent) => void
   onItemDoubleClick?: (item: T, index: number, event: React.MouseEvent) => void
@@ -119,7 +119,7 @@ export function ImageGrid<T extends { id: string }>(props: ImageGridProps<T>) {
         />
       ))}
       {hasMore ? <div ref={sentinelRef} aria-hidden style={SENTINEL_STYLE} /> : null}
-      {isLoadingMore ? <Text as="div" tone="muted" size="var(--ig-font-size-xs)" style={LOAD_MORE_STYLE}>Loading…</Text> : null}
+      {isLoadingMore ? <Text as="div" tone="muted" size="var(--ig-text-caption)" style={LOAD_MORE_STYLE}>Loading…</Text> : null}
     </GridContainer>
   )
   return padded ? <div style={PADDED_STYLE}>{grid}</div> : grid

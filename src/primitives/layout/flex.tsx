@@ -6,7 +6,7 @@ const StackRoot = styled.div<{ $gap?: SpacingValue; $align?: string; $justify?: 
   display: flex;
   flex-direction: column;
   min-width: 0;
-  gap: ${(p) => space(p.$gap) ?? 'var(--ig-space-7)'};
+  gap: ${(p) => space(p.$gap) ?? 'var(--ig-spacing-16)'};
   align-items: ${(p) => p.$align ?? 'stretch'};
   justify-content: ${(p) => p.$justify ?? 'flex-start'};
 `
@@ -25,7 +25,7 @@ const InlineRoot = styled.div<{ $gap?: SpacingValue; $align?: string; $justify?:
   display: flex;
   flex-wrap: ${(p) => p.$wrap ?? 'wrap'};
   min-width: 0;
-  gap: ${(p) => space(p.$gap) ?? 'var(--ig-space-5)'};
+  gap: ${(p) => space(p.$gap) ?? 'var(--ig-spacing-12)'};
   align-items: ${(p) => p.$align ?? 'center'};
   justify-content: ${(p) => p.$justify ?? 'flex-start'};
 `
@@ -44,7 +44,7 @@ export function Inline({
 const GridRoot = styled.div<{ $gap?: SpacingValue; $columns?: string; $minItemWidth?: string | number }>`
   display: grid;
   min-width: 0;
-  gap: ${(p) => space(p.$gap) ?? 'var(--ig-space-7)'};
+  gap: ${(p) => space(p.$gap) ?? 'var(--ig-spacing-16)'};
   grid-template-columns: ${(p) =>
     p.$columns ?? `repeat(auto-fit, minmax(min(${numberOrString(p.$minItemWidth) ?? 'var(--ig-popup-xs)'}, 100%), 1fr))`};
 `
@@ -62,7 +62,7 @@ const ContainerRoot = styled.div<{ $maxWidth?: string | number; $padding?: Spaci
   width: 100%;
   max-width: ${(p) => numberOrString(p.$maxWidth) ?? 'var(--ig-page-max-width)'};
   margin: 0 auto;
-  padding-inline: ${(p) => space(p.$padding) ?? 'var(--ig-space-11)'};
+  padding-inline: ${(p) => space(p.$padding) ?? 'var(--ig-spacing-24)'};
 `
 
 export function Container({

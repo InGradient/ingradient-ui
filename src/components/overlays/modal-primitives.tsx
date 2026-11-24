@@ -9,7 +9,7 @@ export const ModalBackdrop = styled.div`
   align-items: center;
   justify-content: center;
   z-index: var(--ig-z-modal);
-  padding: var(--ig-space-11);
+  padding: var(--ig-spacing-24);
 `
 
 const ModalCardBase = styled.div`
@@ -29,32 +29,32 @@ export const CompactModalCard = styled(ModalCard)`
   width: auto;
   min-width: var(--ig-popup-md);
   max-width: min(var(--ig-popup-2xl), calc(100vw - var(--ig-control-height-xl)));
-  padding: var(--ig-space-9);
+  padding: var(--ig-spacing-20);
   border-radius: var(--ig-radius-lg);
 `
 
 export const ModalHeader = styled.div`
-  padding: var(--ig-space-9) var(--ig-space-10) var(--ig-space-7);
+  padding: var(--ig-spacing-20) var(--ig-spacing-24) var(--ig-spacing-16);
   box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ig-space-7);
+  gap: var(--ig-spacing-16);
   flex-wrap: wrap;
   flex-shrink: 0;
 `
 
 export const ModalTitle = styled.h2`
   margin: 0;
-  font-size: var(--ig-font-size-3xl);
-  line-height: var(--ig-leading-3xl);
+  font-size: var(--ig-text-title);
+  line-height: var(--ig-text-title-leading);
   font-weight: var(--ig-font-weight-bold);
 `
 
 export const ModalActions = styled.div`
   display: flex;
   justify-content: flex-end;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
 `
 
 export const Drawer = styled.aside<{ $side?: 'left' | 'right' }>`
@@ -65,6 +65,6 @@ export const Drawer = styled.aside<{ $side?: 'left' | 'right' }>`
   ${(p) => (p.$side === 'left' ? 'left: 0;' : 'right: 0;')}
   width: min(var(--ig-popup-2xl-narrow), 100vw);
   z-index: var(--ig-z-drawer);
-  padding: calc(var(--ig-space-9) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-20) - var(--ig-border-1px));
   border-radius: 0;
 `

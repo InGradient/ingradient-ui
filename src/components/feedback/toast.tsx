@@ -18,13 +18,13 @@ export interface ToastItem {
 }
 
 const slideIn = keyframes`
-  from { opacity: 0; transform: translateY(var(--ig-space-5)); }
+  from { opacity: 0; transform: translateY(var(--ig-spacing-12)); }
   to   { opacity: 1; transform: translateY(0); }
 `
 
 const slideOut = keyframes`
   from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(var(--ig-space-5)); }
+  to   { opacity: 0; transform: translateY(var(--ig-spacing-12)); }
 `
 
 const Item = styled.div<{ $tone: ToastTone; $leaving: boolean }>`
@@ -33,11 +33,11 @@ const Item = styled.div<{ $tone: ToastTone; $leaving: boolean }>`
     border-color: ${alertToneStyles[$tone].border};
     color: ${alertToneStyles[$tone].color};
   `}
-  padding: calc(var(--ig-space-4) - var(--ig-border-1px)) calc(var(--ig-space-6) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px)) calc(var(--ig-spacing-12) - var(--ig-border-1px));
   border: var(--ig-border-1px) solid;
   border-radius: var(--ig-radius-md);
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   box-shadow: var(--ig-shadow-floating);
   pointer-events: auto;
   animation: ${({ $leaving }) => ($leaving ? slideOut : slideIn)} var(--ig-motion-normal) forwards;
@@ -45,7 +45,7 @@ const Item = styled.div<{ $tone: ToastTone; $leaving: boolean }>`
   word-break: break-word;
   display: flex;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
 `
 
 const Message = styled.span`
@@ -59,7 +59,7 @@ const ActionButton = styled.button`
   border-radius: var(--ig-radius-sm);
   color: inherit;
   font: inherit;
-  padding: calc(var(--ig-space-2px) - var(--ig-border-1px)) calc(var(--ig-space-3) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-2) - var(--ig-border-1px)) calc(var(--ig-spacing-8) - var(--ig-border-1px));
   cursor: pointer;
   opacity: var(--ig-opacity-loud);
   &:hover { opacity: 1; }
@@ -70,9 +70,9 @@ const CloseButton = styled.button`
   background: transparent;
   border: none;
   color: inherit;
-  font-size: var(--ig-font-size-xl);
-  line-height: var(--ig-leading-xl);
-  padding: 0 var(--ig-space-2px);
+  font-size: var(--ig-text-title-sm);
+  line-height: var(--ig-text-title-sm-leading);
+  padding: 0 var(--ig-spacing-2);
   cursor: pointer;
   opacity: var(--ig-opacity-overlay);
   &:hover { opacity: 1; }
@@ -80,12 +80,12 @@ const CloseButton = styled.button`
 
 const Container = styled.div`
   position: fixed;
-  bottom: var(--ig-space-6);
-  right: var(--ig-space-6);
+  bottom: var(--ig-spacing-12);
+  right: var(--ig-spacing-12);
   z-index: var(--ig-z-toast);
   display: flex;
   flex-direction: column-reverse;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   pointer-events: none;
 `
 

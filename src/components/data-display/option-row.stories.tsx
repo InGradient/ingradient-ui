@@ -26,7 +26,7 @@ const SAMPLE = [
 function Demo() {
   const [pendingId, setPendingId] = useState<string | null>(null)
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-3)', width: 360 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-8)', width: 360 }}>
       {SAMPLE.map((u) => (
         <OptionRow
           key={u.id}

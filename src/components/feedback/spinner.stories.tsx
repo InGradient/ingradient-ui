@@ -29,14 +29,14 @@ export const Review: Story = {
       >
         <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-xs), 1fr))">
           <StorybookCard title="Sizes" subtitle="sm / md / lg">
-            <div style={{ display: 'flex', gap: 'var(--ig-space-7)', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: 'var(--ig-spacing-16)', alignItems: 'center' }}>
               <Spinner size="sm" />
               <Spinner size="md" />
               <Spinner size="lg" />
             </div>
           </StorybookCard>
           <StorybookCard title="Tones" subtitle="accent / white / muted">
-            <div style={{ display: 'flex', gap: 'var(--ig-space-7)', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: 'var(--ig-spacing-16)', alignItems: 'center' }}>
               <Spinner tone="accent" />
               <Spinner tone="white" />
               <Spinner tone="muted" />

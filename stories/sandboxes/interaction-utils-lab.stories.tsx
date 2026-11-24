@@ -77,16 +77,16 @@ export const Overview: Story = {
                     size="sm"
                   />
                 </FilterBarLayout>
-                <Stack gap="var(--ig-space-1)">
-                  <Text size="var(--ig-font-size-sm)" weight="bold">Workspace settings</Text>
-                  <Text size="var(--ig-font-size-xs)" tone="muted">Keep small form sections structured and repeatable.</Text>
+                <Stack gap="var(--ig-spacing-4)">
+                  <Text size="var(--ig-text-body-sm)" weight="bold">Workspace settings</Text>
+                  <Text size="var(--ig-text-caption)" tone="muted">Keep small form sections structured and repeatable.</Text>
                   <FieldRow label="Name" hint="Visible in consumer-facing workspace lists.">
                     <input
                       aria-label="Workspace name"
                       defaultValue="Quality Review"
                       style={{
                         width: '100%',
-                        padding: 'var(--ig-space-5) var(--ig-space-6)',
+                        padding: 'var(--ig-spacing-12) var(--ig-spacing-12)',
                         borderRadius: 12,
                         border: '1px solid var(--ig-color-border-subtle)',
                         background: 'var(--ig-color-surface-muted)',

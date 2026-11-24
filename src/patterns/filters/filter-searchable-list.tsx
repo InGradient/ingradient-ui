@@ -3,8 +3,8 @@ import { Stack, Text } from '../../primitives'
 import { SearchField } from '../../components/inputs/search-field'
 import { ColorChip } from '../../components/inputs/color-chip'
 
-const LIST_STYLE = { maxHeight: 'var(--ig-popup-xs)', overflowY: 'auto' as const, paddingRight: 'var(--ig-space-1)' }
-const EMPTY_STYLE = { padding: 'var(--ig-space-2)' }
+const LIST_STYLE = { maxHeight: 'var(--ig-popup-xs)', overflowY: 'auto' as const, paddingRight: 'var(--ig-spacing-4)' }
+const EMPTY_STYLE = { padding: 'var(--ig-spacing-8)' }
 
 export interface FilterSearchableItem {
   id: string
@@ -33,7 +33,7 @@ export function FilterSearchableList({
   }, [items, query])
 
   return (
-    <Stack gap="var(--ig-space-2px)" className={className}>
+    <Stack gap="var(--ig-spacing-2)" className={className}>
       <SearchField
         size="sm"
         placeholder={placeholder}
@@ -41,7 +41,7 @@ export function FilterSearchableList({
         onChange={(e) => setQuery(e.target.value)}
       />
       {filtered.length === 0 ? (
-        <Text as="span" size="var(--ig-font-size-xs)" tone="muted" style={EMPTY_STYLE}>{emptyMessage}</Text>
+        <Text as="span" size="var(--ig-text-caption)" tone="muted" style={EMPTY_STYLE}>{emptyMessage}</Text>
       ) : (
         <Stack gap="var(--ig-space-0)" style={LIST_STYLE}>
           {filtered.map((item) => (

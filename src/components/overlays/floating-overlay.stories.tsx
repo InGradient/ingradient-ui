@@ -30,7 +30,7 @@ export const Tooltip: Story = {
     variant: 'tooltip',
     top: 60,
     left: 60,
-    style: { padding: 'var(--ig-space-3)', maxWidth: 240 },
+    style: { padding: 'var(--ig-spacing-8)', maxWidth: 240 },
     children: 'pointer-events: none / z-tooltip — hover preview / class hover card 같은 곳에서 사용',
   },
 }
@@ -40,12 +40,12 @@ export const Menu: Story = {
     variant: 'menu',
     top: 60,
     left: 60,
-    style: { padding: 'var(--ig-space-2)', minWidth: 220 },
+    style: { padding: 'var(--ig-spacing-8)', minWidth: 220 },
     children: (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-1)' }}>
-        <div style={{ padding: 'var(--ig-space-2) var(--ig-space-5)' }}>Menu item 1</div>
-        <div style={{ padding: 'var(--ig-space-2) var(--ig-space-5)' }}>Menu item 2</div>
-        <div style={{ padding: 'var(--ig-space-2) var(--ig-space-5)' }}>Menu item 3</div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-4)' }}>
+        <div style={{ padding: 'var(--ig-spacing-8) var(--ig-spacing-12)' }}>Menu item 1</div>
+        <div style={{ padding: 'var(--ig-spacing-8) var(--ig-spacing-12)' }}>Menu item 2</div>
+        <div style={{ padding: 'var(--ig-spacing-8) var(--ig-spacing-12)' }}>Menu item 3</div>
       </div>
     ),
   },

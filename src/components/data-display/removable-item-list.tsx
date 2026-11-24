@@ -10,8 +10,8 @@ const LIST_STYLE = { listStyle: 'none' as const, margin: 0, padding: 0 }
 const Row = styled.li`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-3);
-  padding: calc(var(--ig-space-2) - var(--ig-border-1px)) calc(var(--ig-space-4) - var(--ig-border-1px));
+  gap: var(--ig-spacing-8);
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px)) calc(var(--ig-spacing-8) - var(--ig-border-1px));
   border-radius: var(--ig-radius-2xs);
   background: var(--ig-color-surface-interactive);
   border: var(--ig-border-1px) solid var(--ig-color-border-subtle);
@@ -46,7 +46,7 @@ export interface RemovableItemListProps {
  */
 export function RemovableItemList({ items, onRemove, onHover, removeIcon, className }: RemovableItemListProps) {
   return (
-    <Stack as="ul" gap="var(--ig-space-2)" className={className} style={LIST_STYLE}>
+    <Stack as="ul" gap="var(--ig-spacing-8)" className={className} style={LIST_STYLE}>
       {items.map((item) => (
         <Row
           key={item.id}

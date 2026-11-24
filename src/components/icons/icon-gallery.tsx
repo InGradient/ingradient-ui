@@ -6,17 +6,17 @@ import { icons, type IconName } from './registry'
 const IconGalleryGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(var(--ig-popup-2xs-narrow), 1fr));
-  gap: var(--ig-space-5);
+  gap: var(--ig-spacing-12);
 `
 
 const IconTile = styled.div`
   ${surfacePanel}
   border-radius: var(--ig-radius-lg);
-  padding: calc(var(--ig-space-6) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-12) - var(--ig-border-1px));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--ig-space-4);
+  gap: var(--ig-spacing-8);
   color: var(--ig-color-text-secondary);
 `
 
@@ -32,8 +32,8 @@ const IconPreview = styled.div`
 `
 
 const IconLabel = styled.div`
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   color: var(--ig-color-text-muted);
   text-align: center;
   word-break: break-word;

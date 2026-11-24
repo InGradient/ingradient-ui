@@ -34,10 +34,10 @@ export const DropdownTrigger = styled.button<{ $open: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ig-space-5);
+  gap: var(--ig-spacing-12);
   text-align: left;
   cursor: pointer;
-  padding-right: var(--ig-space-6);
+  padding-right: var(--ig-spacing-12);
   border-radius: var(--ig-radius-md);
 
   ${(p) =>
@@ -76,7 +76,7 @@ export const DropdownMenu = styled.div.attrs<{ $layout: DropdownMenuLayout }>(({
 }))<{ $layout: DropdownMenuLayout }>`
   position: fixed;
   z-index: calc(var(--ig-z-modal) + 10);
-  padding: calc(var(--ig-space-2) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px));
   border-radius: var(--ig-radius-md);
   background: linear-gradient(180deg, var(--ig-color-dropdown-menu-a) 0%, var(--ig-color-dropdown-menu-b) 100%);
   border: var(--ig-border-1px) solid var(--ig-color-border-strong);
@@ -87,7 +87,7 @@ export const DropdownMenu = styled.div.attrs<{ $layout: DropdownMenuLayout }>(({
 
 export const DropdownOptionButton = styled.button<{ $active: boolean; $highlighted?: boolean }>`
   width: 100%;
-  padding: var(--ig-space-3) var(--ig-space-4);
+  padding: var(--ig-spacing-8) var(--ig-spacing-8);
   border: none;
   border-radius: var(--ig-radius-sm);
   white-space: nowrap;
@@ -113,15 +113,15 @@ export const DropdownOptionButton = styled.button<{ $active: boolean; $highlight
 `
 
 export const DropdownOptionLabel = styled.div`
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   font-weight: var(--ig-font-weight-semibold);
 `
 
 export const DropdownOptionDescription = styled.div`
-  margin-top: var(--ig-space-1);
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  margin-top: var(--ig-spacing-4);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   color: var(--ig-color-text-soft);
 `
 

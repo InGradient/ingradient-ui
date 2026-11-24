@@ -19,12 +19,12 @@ const Chip = styled.span<{ $bg: string; $color: string; $collapseUntilHover: boo
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--ig-space-1);
+  gap: var(--ig-spacing-4);
   height: var(--ig-size-chip);
-  padding: 0 var(--ig-space-3);
+  padding: 0 var(--ig-spacing-8);
   border-radius: var(--ig-radius-pill);
-  font-size: var(--ig-font-size-3xs);
-  line-height: var(--ig-leading-3xs);
+  font-size: var(--ig-text-micro);
+  line-height: var(--ig-text-micro-leading);
   font-weight: var(--ig-font-weight-bold);
   letter-spacing: var(--ig-letter-spacing-normal);
   white-space: nowrap;
@@ -47,7 +47,7 @@ const Chip = styled.span<{ $bg: string; $color: string; $collapseUntilHover: boo
           :where([data-state-chip-hover-scope='true']:hover) &,
           :where([data-state-chip-hover-scope='true']:focus-within) & {
             max-width: var(--ig-popup-2xs-narrow);
-            padding: 0 var(--ig-space-3);
+            padding: 0 var(--ig-spacing-8);
           }
         `
       : css`

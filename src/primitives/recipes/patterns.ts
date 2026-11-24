@@ -16,12 +16,12 @@ export const headerSurface = css`
 
 export const pageHeaderSurface = css`
   ${headerSurface}
-  padding: var(--ig-space-10) var(--ig-space-11) var(--ig-space-8);
+  padding: var(--ig-spacing-24) var(--ig-spacing-24) var(--ig-spacing-16);
 `
 
 export const pageContentLayout = css`
   flex: 1;
   min-height: 0;
-  padding: var(--ig-space-8) var(--ig-space-11) var(--ig-space-11);
+  padding: var(--ig-spacing-16) var(--ig-spacing-24) var(--ig-spacing-24);
   overflow: hidden;
 `

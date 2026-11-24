@@ -25,7 +25,7 @@ const clearAction = (
       border: 'none',
       color: 'var(--ig-color-text-muted)',
       font: 'inherit',
-      fontSize: 'var(--ig-font-size-xs)',
+      fontSize: 'var(--ig-text-caption)',
       cursor: 'pointer',
       textDecoration: 'underline',
     }}
@@ -69,7 +69,7 @@ export const Review: Story = {
             <div
               style={{
                 width: 280,
-                padding: 'var(--ig-space-5)',
+                padding: 'var(--ig-spacing-12)',
                 background: 'var(--ig-color-surface-panel)',
                 border: '1px solid var(--ig-color-border-subtle)',
                 borderRadius: 'var(--ig-radius-md)',

@@ -98,7 +98,7 @@ export const Review: Story = {
         >
           <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-sm), 1fr))">
             <StorybookCard title="Class selection" subtitle="active card has accent border + tinted bg">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-1)' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-4)' }}>
                 {classCards.map((cls) => (
                   <SelectableListItem
                     key={cls.id}

@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>
 function Demo() {
   const [open, setOpen] = useState(true)
   return (
-    <div style={{ padding: 'var(--ig-space-7)' }}>
+    <div style={{ padding: 'var(--ig-spacing-16)' }}>
       <Button onClick={() => setOpen(true)}>Open</Button>
       <AddDatasetModal
         open={open}

@@ -6,7 +6,7 @@ import { SelectionActionBar } from './selection-action-bar'
 import { StorybookCard, StorybookGrid, StorybookPage, StorybookSection, StorybookStack } from '@storybook-support/storybook-layout'
 
 const bulkActions = (
-  <div style={{ display: 'flex', gap: 'var(--ig-space-3)', flexWrap: 'wrap' }}>
+  <div style={{ display: 'flex', gap: 'var(--ig-spacing-8)', flexWrap: 'wrap' }}>
     <Button variant="secondary" size="sm">Assign</Button>
     <Button variant="secondary" size="sm">Archive</Button>
     <Button variant="accent" size="sm">Export</Button>
@@ -58,7 +58,7 @@ function PlaygroundDemo() {
           Hidden state: the bar intentionally disappears when nothing is selected.
         </div>
       ) : null}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(var(--ig-popup-xs-narrow), 1fr))', gap: 'var(--ig-space-5)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(var(--ig-popup-xs-narrow), 1fr))', gap: 'var(--ig-spacing-12)' }}>
         {items.map((item) => {
           const active = selectedIds.includes(item.id)
           return (

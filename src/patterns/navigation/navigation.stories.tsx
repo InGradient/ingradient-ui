@@ -22,9 +22,9 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-const linkStyle = { fontSize: 'var(--ig-font-size-md)', color: 'var(--ig-color-text-muted)' }
+const linkStyle = { fontSize: 'var(--ig-text-body)', color: 'var(--ig-color-text-muted)' }
 const labelStyle = {
-  fontSize: 'var(--ig-font-size-2xs)',
+  fontSize: 'var(--ig-text-micro)',
   fontWeight: 'var(--ig-font-weight-bold)',
   letterSpacing: 'var(--ig-letter-spacing-wider)',
   textTransform: 'uppercase' as const,
@@ -78,7 +78,7 @@ export const Review: Story = {
         <StorybookGrid columns="1fr">
           <StorybookCard title="top bar">
             <TopBar>
-              <strong style={{ fontSize: 'var(--ig-font-size-lg)' }}>Ingradient</strong>
+              <strong style={{ fontSize: 'var(--ig-text-title-sm)' }}>Ingradient</strong>
               <a href="#" style={linkStyle}>Account</a>
             </TopBar>
           </StorybookCard>

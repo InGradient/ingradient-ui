@@ -5,10 +5,10 @@ import { ColorSwatch } from './color-swatch'
 const Item = styled.div`
   display: inline-flex;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   color: var(--ig-color-text-secondary);
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
 `
 
 export interface LegendItemProps {

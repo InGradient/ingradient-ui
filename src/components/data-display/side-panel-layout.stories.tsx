@@ -27,7 +27,7 @@ export const Default: Story = {
       },
       {
         title: 'Members',
-        body: <div style={{ color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-font-size-sm)' }}>Member pool slot</div>,
+        body: <div style={{ color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-text-body-sm)' }}>Member pool slot</div>,
       },
     ],
   },
@@ -38,7 +38,7 @@ export const EmptyState: Story = {
     sections: [
       {
         title: 'Class',
-        body: <span style={{ color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-font-size-sm)' }}>No items.</span>,
+        body: <span style={{ color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-text-body-sm)' }}>No items.</span>,
       },
     ],
   },

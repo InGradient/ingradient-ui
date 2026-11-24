@@ -4,10 +4,10 @@ import styled from 'styled-components'
 const ToggleLabel = styled.label`
   display: inline-flex;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   color: var(--ig-color-text-secondary);
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   cursor: pointer;
   user-select: none;
 `
@@ -23,7 +23,7 @@ const SwitchTrack = styled.span<{ $checked: boolean }>`
 
   input:focus-visible + & {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
   }
 
   &::after {
@@ -62,7 +62,7 @@ const CheckboxBox = styled.span<{ $checked: boolean; $disabled?: boolean }>`
 
   input:focus-visible + & {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
   }
 
   svg {
@@ -91,7 +91,7 @@ const RadioDot = styled.span<{ $checked: boolean; $disabled?: boolean }>`
 
   input:focus-visible + & {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
   }
 
   &::after {

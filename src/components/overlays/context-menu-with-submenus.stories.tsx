@@ -53,7 +53,7 @@ function MenuDemo({ actions }: { actions: ContextMenuWithSubmenusAction[] }) {
     ...action, onClick: () => { action.onClick?.(); setSelected(action.label) }, subActions: action.subActions?.map(bindAction),
   })
   return (
-    <div style={{ padding: 'var(--ig-space-9)', minHeight: 'var(--ig-popup-lg)', display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-7)' }}>
+    <div style={{ padding: 'var(--ig-spacing-20)', minHeight: 'var(--ig-popup-lg)', display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-16)' }}>
       <button
         ref={btnRef}
         type="button"
@@ -62,8 +62,8 @@ function MenuDemo({ actions }: { actions: ContextMenuWithSubmenusAction[] }) {
         onClick={() => setAnchorEl(anchorEl ? null : btnRef.current)}
         style={{
           alignSelf: 'flex-start',
-          padding: 'var(--ig-space-3) var(--ig-space-6)',
-          fontSize: 'var(--ig-font-size-sm)',
+          padding: 'var(--ig-spacing-8) var(--ig-spacing-12)',
+          fontSize: 'var(--ig-text-body-sm)',
           borderRadius: 'var(--ig-radius-xs)',
           border: 'var(--ig-border-1px) solid var(--ig-color-border-subtle)',
           background: 'var(--ig-color-surface-raised)',

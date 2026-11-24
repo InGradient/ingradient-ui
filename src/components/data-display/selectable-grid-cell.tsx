@@ -12,7 +12,7 @@ const Cell = styled.div<{ $selected: boolean }>`
     ${(p) => (p.$selected ? 'var(--ig-color-accent-border-strong)' : 'var(--ig-color-border-subtle)')};
   box-shadow: ${(p) =>
     p.$selected
-      ? '0 0 0 var(--ig-space-2px) var(--ig-color-blue-tint-18), var(--ig-shadow-panel)'
+      ? '0 0 0 var(--ig-spacing-2) var(--ig-color-blue-tint-18), var(--ig-shadow-panel)'
       : 'var(--ig-shadow-panel)'};
   transition: transform var(--ig-motion-fast), border-color var(--ig-motion-fast),
     box-shadow var(--ig-motion-fast), background-color var(--ig-motion-fast);

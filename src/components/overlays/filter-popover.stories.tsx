@@ -145,7 +145,7 @@ function AnchoredDemo() {
         }}
         style={{
           alignSelf: 'flex-start',
-          padding: 'var(--ig-space-2) var(--ig-space-5)',
+          padding: 'var(--ig-spacing-8) var(--ig-spacing-12)',
           fontSize: 13,
           borderRadius: 6,
           border: '1px solid var(--ig-color-border-subtle)',

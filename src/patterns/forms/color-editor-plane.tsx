@@ -11,7 +11,7 @@ const colorEditorGeometry = {
 const Plane = styled.div<{ $hue: number }>`
   position: relative;
   height: ${colorEditorGeometry.planeHeight};
-  margin-bottom: var(--ig-space-5);
+  margin-bottom: var(--ig-spacing-12);
   border: var(--ig-border-1px) solid var(--ig-color-border-subtle);
   border-radius: var(--ig-radius-md);
   background:
@@ -24,7 +24,7 @@ const Plane = styled.div<{ $hue: number }>`
 
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
   }
 `
 

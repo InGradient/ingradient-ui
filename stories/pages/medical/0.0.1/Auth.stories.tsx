@@ -27,29 +27,29 @@ const pageStyle: React.CSSProperties = {
   minHeight: '100vh',
   display: 'grid',
   placeItems: 'center',
-  padding: 'var(--ig-space-8)',
+  padding: 'var(--ig-spacing-16)',
   background: 'var(--ig-color-bg-canvas)',
 }
 
 const contentStyle: React.CSSProperties = {
-  width: 'min(var(--ig-popup-2xl-narrow), calc(100vw - var(--ig-space-13)))',
+  width: 'min(var(--ig-popup-2xl-narrow), calc(100vw - var(--ig-spacing-32)))',
 }
 
 const cardStyle: React.CSSProperties = {
-  padding: 'var(--ig-space-8)',
+  padding: 'var(--ig-spacing-16)',
   borderRadius: 'var(--ig-radius-xl)',
 }
 
 const titleStyle: React.CSSProperties = {
-  margin: '0 0 var(--ig-space-2)',
-  fontSize: 'var(--ig-font-size-2xl)',
+  margin: '0 0 var(--ig-spacing-8)',
+  fontSize: 'var(--ig-text-title)',
   fontWeight: 'var(--ig-font-weight-semibold)',
   textAlign: 'center',
 }
 
 const subtitleStyle: React.CSSProperties = {
-  margin: '0 0 var(--ig-space-6)',
-  fontSize: 'var(--ig-font-size-sm)',
+  margin: '0 0 var(--ig-spacing-12)',
+  fontSize: 'var(--ig-text-body-sm)',
   color: 'var(--ig-color-text-muted)',
   textAlign: 'center',
 }
@@ -67,11 +67,11 @@ function AuthScene(scene: Scene) {
   const { mode = 'login', email = '', password = '', name = '', error, loading = false } = scene
   return (
     <div style={pageStyle}>
-      <Stack gap="var(--ig-space-2)" style={contentStyle}>
+      <Stack gap="var(--ig-spacing-8)" style={contentStyle}>
         <Card style={cardStyle}>
           <h1 style={titleStyle}>medilabel</h1>
           <p style={subtitleStyle}>의료 영상 라벨링 워크스페이스</p>
-          <Stack gap="var(--ig-space-1)">
+          <Stack gap="var(--ig-spacing-4)">
             <ModeSwitcher
               size="md"
               value={mode}

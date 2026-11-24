@@ -2,13 +2,13 @@ import React from 'react'
 import styled from 'styled-components'
 
 const SectionWrap = styled.div`
-  margin-bottom: var(--ig-space-5);
+  margin-bottom: var(--ig-spacing-12);
   &:last-child { margin-bottom: 0; }
 `
 
 const SectionTitle = styled.div`
-  font-size: var(--ig-font-size-2xs);
-  line-height: var(--ig-leading-2xs);
+  font-size: var(--ig-text-micro);
+  line-height: var(--ig-text-micro-leading);
   font-weight: var(--ig-font-weight-semibold);
   color: var(--ig-color-text-muted);
   text-transform: uppercase;
@@ -19,8 +19,8 @@ const SectionHeader = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ig-space-3);
-  margin-bottom: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
+  margin-bottom: var(--ig-spacing-8);
 `
 
 export interface FilterPopoverSectionProps {

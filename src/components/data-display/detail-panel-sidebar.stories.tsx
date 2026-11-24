@@ -25,26 +25,26 @@ const USERS: UserPoolItem[] = [
 ]
 
 const slotStyle = {
-  padding: 'var(--ig-space-4)',
+  padding: 'var(--ig-spacing-8)',
   border: '1px dashed var(--ig-color-border-subtle)',
   borderRadius: 'var(--ig-radius-sm)',
-  fontSize: 'var(--ig-font-size-xs)',
+  fontSize: 'var(--ig-text-caption)',
   color: 'var(--ig-color-text-muted)',
 } as const
 
 const HeaderSlot = (
-  <div style={{ padding: 'var(--ig-space-5)', borderBottom: '1px solid var(--ig-color-border-subtle)' }}>
-    <div style={{ fontWeight: 'var(--ig-font-weight-bold)', color: 'var(--ig-color-text-primary)', marginBottom: 'var(--ig-space-2)' }}>
+  <div style={{ padding: 'var(--ig-spacing-12)', borderBottom: '1px solid var(--ig-color-border-subtle)' }}>
+    <div style={{ fontWeight: 'var(--ig-font-weight-bold)', color: 'var(--ig-color-text-primary)', marginBottom: 'var(--ig-spacing-8)' }}>
       wafer-line-a-batch-04.jpg
     </div>
-    <div style={{ fontSize: 'var(--ig-font-size-xs)', color: 'var(--ig-color-text-muted)' }}>
+    <div style={{ fontSize: 'var(--ig-text-caption)', color: 'var(--ig-color-text-muted)' }}>
       2560 × 1920 · 184 KB · Uploaded 2026-05-21
     </div>
   </div>
 )
 
 const BodySlot = (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-2)' }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-8)' }}>
     {['Defect', 'Crack', 'Stain', 'Scratch', 'Dent', 'Rust', 'Edge anomaly', 'Particle'].map((label) => (
       <div key={label} style={slotStyle}>{label}</div>
     ))}

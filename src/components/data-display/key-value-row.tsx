@@ -5,13 +5,13 @@ const Row = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ig-space-4);
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  gap: var(--ig-spacing-8);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   color: var(--ig-color-text-secondary);
 
   &:not(:last-child) {
-    margin-bottom: var(--ig-space-2);
+    margin-bottom: var(--ig-spacing-8);
   }
 `
 

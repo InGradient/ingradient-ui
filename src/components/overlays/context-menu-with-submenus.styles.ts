@@ -7,12 +7,12 @@ export const BACKDROP_STYLE: CSSProperties = {
 }
 export const MENU_STYLE: CSSProperties = {
   minWidth: popupSizeNumbers.xs,
-  padding: 'var(--ig-space-2)', display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-2px)',
+  padding: 'var(--ig-spacing-8)', display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-2)',
 }
 export const SEPARATOR_STYLE: CSSProperties = {
-  margin: 'var(--ig-space-1) 0', border: 'none', borderTop: 'var(--ig-border-1px) solid var(--ig-color-border-subtle)',
+  margin: 'var(--ig-spacing-4) 0', border: 'none', borderTop: 'var(--ig-border-1px) solid var(--ig-color-border-subtle)',
 }
 export const ITEM_LABEL_STYLE: CSSProperties = { flex: 1, textAlign: 'left' }
 export const CHEVRON_STYLE: CSSProperties = {
-  marginLeft: 'var(--ig-space-3)', color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-font-size-xs)',
+  marginLeft: 'var(--ig-spacing-8)', color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-text-caption)',
 }

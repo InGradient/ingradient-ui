@@ -7,7 +7,7 @@ import { DialogCloseButton } from './dialog-close-button'
 
 const ShellBase = styled.div<{ $width: string; $height: string | null; $maxHeight: string }>`
   width: ${(p) => p.$width};
-  max-width: calc(100vw - var(--ig-space-13));
+  max-width: calc(100vw - var(--ig-spacing-32));
   ${(p) => (p.$height ? `height: ${p.$height};` : `max-height: ${p.$maxHeight};`)}
   background-color: var(--ig-color-surface-muted);
   border: var(--ig-border-1px) solid var(--ig-color-border-strong);
@@ -23,7 +23,7 @@ const Shell = withSurfaceDepth(ShellBase, { floating: true, displayName: 'TwoCol
 // The shell's 1px border sits outside these parts; the header top and both columns' bottom padding
 // give it back so a content-sized dialog stays on the 4px grid (DESIGN "Borders stay inside the grid").
 const Header = styled.div`
-  padding: calc(var(--ig-space-7) - var(--ig-border-1px)) var(--ig-space-11) var(--ig-space-7);
+  padding: calc(var(--ig-spacing-16) - var(--ig-border-1px)) var(--ig-spacing-24) var(--ig-spacing-16);
   box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle);
   display: flex;
   justify-content: space-between;
@@ -42,14 +42,14 @@ const Sidebar = styled.div<{ $width: string }>`
   width: ${(p) => p.$width};
   background-color: var(--ig-color-surface-panel);
   border-right: var(--ig-border-1px) solid var(--ig-color-border-subtle);
-  padding: var(--ig-space-5) 0 calc(var(--ig-space-5) - var(--ig-border-1px));
+  padding: var(--ig-spacing-12) 0 calc(var(--ig-spacing-12) - var(--ig-border-1px));
   flex-shrink: 0;
   overflow-y: auto;
 `
 
 const MainPanel = styled.div`
   flex: 1;
-  padding: var(--ig-space-11) var(--ig-space-11) calc(var(--ig-space-11) - var(--ig-border-1px));
+  padding: var(--ig-spacing-24) var(--ig-spacing-24) calc(var(--ig-spacing-24) - var(--ig-border-1px));
   overflow-y: auto;
 `
 
@@ -72,7 +72,7 @@ export function TwoColumnDialog({
   onClose,
   width = 'var(--ig-popup-3xl-wide)',
   height,
-  maxHeight = 'calc(100dvh - var(--ig-space-13))',
+  maxHeight = 'calc(100dvh - var(--ig-spacing-32))',
   sidebarWidth = 'var(--ig-popup-xs-narrow)',
 }: TwoColumnDialogProps) {
   const titleId = useId()
@@ -130,7 +130,7 @@ export function TwoColumnDialog({
         tabIndex={-1}
       >
         <Header>
-          <Heading id={titleId} level={2} style={{ fontSize: 'var(--ig-font-size-3xl)', lineHeight: 'var(--ig-leading-3xl)' }}>{title}</Heading>
+          <Heading id={titleId} level={2} style={{ fontSize: 'var(--ig-text-title)', lineHeight: 'var(--ig-text-title-leading)' }}>{title}</Heading>
           <DialogCloseButton onClick={onClose} />
         </Header>
         <Body>

@@ -40,7 +40,7 @@ export const Review: Story = {
             <StorybookCard key={label} title={String(label)} subtitle={`${value}%`}>
               <StorybookStack gap={10}>
                 <ProgressBar value={Number(value)} />
-                <div style={{ fontSize: 'var(--ig-font-size-sm)', color: 'var(--ig-color-text-soft)' }}>
+                <div style={{ fontSize: 'var(--ig-text-body-sm)', color: 'var(--ig-color-text-soft)' }}>
                   {label} state in a standard panel context.
                 </div>
               </StorybookStack>

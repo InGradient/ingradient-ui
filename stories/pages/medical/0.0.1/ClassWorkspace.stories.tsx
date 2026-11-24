@@ -27,12 +27,12 @@ const handoff = defineHandoff({
 
 const pageStyle: React.CSSProperties = {
   minHeight: '100vh',
-  padding: 'var(--ig-space-8)',
+  padding: 'var(--ig-spacing-16)',
   background: 'var(--ig-color-bg-canvas)',
 }
 
 const titleStyle: React.CSSProperties = {
-  fontSize: 'var(--ig-font-size-2xl)',
+  fontSize: 'var(--ig-text-title)',
   fontWeight: 'var(--ig-font-weight-semibold)',
   margin: 0,
 }
@@ -41,18 +41,18 @@ const rowStyle: React.CSSProperties = {
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'center',
-  padding: 'var(--ig-space-4) var(--ig-space-5)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-12)',
   borderBottom: '1px solid var(--ig-color-border-subtle)',
 }
 
 const labelStyle: React.CSSProperties = {
-  fontSize: 'var(--ig-font-size-md)',
+  fontSize: 'var(--ig-text-body)',
   color: 'var(--ig-color-text-primary)',
   fontWeight: 'var(--ig-font-weight-medium)',
 }
 
 const countStyle: React.CSSProperties = {
-  fontSize: 'var(--ig-font-size-sm)',
+  fontSize: 'var(--ig-text-body-sm)',
   color: 'var(--ig-color-text-muted)',
   fontFamily: 'var(--ig-font-mono)',
 }
@@ -60,8 +60,8 @@ const countStyle: React.CSSProperties = {
 const addRowStyle: React.CSSProperties = {
   display: 'grid',
   gridTemplateColumns: '1fr auto',
-  gap: 'var(--ig-space-3)',
-  padding: 'var(--ig-space-4) var(--ig-space-5)',
+  gap: 'var(--ig-spacing-8)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-12)',
 }
 
 type Scene = {
@@ -72,7 +72,7 @@ type Scene = {
 function ClassWorkspaceScene({ empty = false, drafting = false }: Scene) {
   return (
     <div style={pageStyle}>
-      <Stack gap="var(--ig-space-2)">
+      <Stack gap="var(--ig-spacing-8)">
         <Inline justify="space-between" align="center">
           <h1 style={titleStyle}>Label classes</h1>
         </Inline>
@@ -87,7 +87,7 @@ function ClassWorkspaceScene({ empty = false, drafting = false }: Scene) {
             <Stack gap="var(--ig-space-0)">
               {mockClasses.map((cls) => (
                 <div key={cls.id} style={rowStyle}>
-                  <Inline gap="var(--ig-space-3px)" align="center">
+                  <Inline gap="var(--ig-spacing-4)" align="center">
                     <ColorSwatch $color={cls.color} $size="md" $shape="circle" />
                     <span style={labelStyle}>{cls.label}</span>
                   </Inline>

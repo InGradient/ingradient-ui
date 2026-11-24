@@ -11,7 +11,7 @@ const meta = {
       <div
         style={{
           width: 240,
-          padding: 'var(--ig-space-2)',
+          padding: 'var(--ig-spacing-8)',
           background: 'var(--ig-color-surface-raised)',
           border: '1px solid var(--ig-color-border-strong)',
           borderRadius: 'var(--ig-radius-md)',

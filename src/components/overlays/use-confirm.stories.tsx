@@ -14,8 +14,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const RESULT_STYLE = { color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-font-size-sm)' } as const
-const ROW_STYLE = { display: 'flex', alignItems: 'center', gap: 'var(--ig-space-4)' } as const
+const RESULT_STYLE = { color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-text-body-sm)' } as const
+const ROW_STYLE = { display: 'flex', alignItems: 'center', gap: 'var(--ig-spacing-8)' } as const
 
 function ConfirmDemo() {
   const confirm = useConfirm()

@@ -3,7 +3,7 @@ import { Inline, Text } from '../../primitives'
 import { ColorSwatch } from './color-swatch'
 
 const Item = styled.li<{ $selected?: boolean }>`
-  padding: var(--ig-space-4) var(--ig-space-6);
+  padding: var(--ig-spacing-8) var(--ig-spacing-12);
   cursor: pointer;
   list-style: none;
   background: ${(p) => (p.$selected ? 'var(--ig-color-accent-soft-surface)' : 'transparent')};
@@ -41,10 +41,10 @@ export function LabeledSwatchRow({ id, label, color, count, selected, onClick }:
       role="option"
       aria-selected={selected}
     >
-      <Inline gap="var(--ig-space-1)" style={WRAP_STYLE}>
+      <Inline gap="var(--ig-spacing-4)" style={WRAP_STYLE}>
         <ColorSwatch $color={color} $size="md" $shape="square" />
-        <Text size="var(--ig-font-size-md)" title={label} style={NAME_STYLE}>{label}</Text>
-        {typeof count === 'number' ? <Text size="var(--ig-font-size-xs)" tone="soft" style={COUNT_STYLE}>{count.toLocaleString()}</Text> : null}
+        <Text size="var(--ig-text-body)" title={label} style={NAME_STYLE}>{label}</Text>
+        {typeof count === 'number' ? <Text size="var(--ig-text-caption)" tone="soft" style={COUNT_STYLE}>{count.toLocaleString()}</Text> : null}
       </Inline>
     </Item>
   )

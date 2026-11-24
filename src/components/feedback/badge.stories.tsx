@@ -61,13 +61,13 @@ export const Review: Story = {
       <StorybookSection title="Use cases" description="Realistic combinations.">
         <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-sm), 1fr))">
           <StorybookCard title="Image meta row" subtitle="quality + format">
-            <div style={{ display: 'flex', gap: 'var(--ig-space-2)' }}>
+            <div style={{ display: 'flex', gap: 'var(--ig-spacing-8)' }}>
               <Badge $tone="success">High (q95)</Badge>
               <Badge>JPG</Badge>
             </div>
           </StorybookCard>
           <StorybookCard title="Sync state list" subtitle="multiple states">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-2)', alignItems: 'flex-start' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-8)', alignItems: 'flex-start' }}>
               <Badge $tone="success">Synced</Badge>
               <Badge $tone="warning">Uploading</Badge>
               <Badge $tone="danger">Upload Failed</Badge>
@@ -75,7 +75,7 @@ export const Review: Story = {
             </div>
           </StorybookCard>
           <StorybookCard title="Count badge" subtitle="numeric inside Badge">
-            <div style={{ display: 'flex', gap: 'var(--ig-space-2)' }}>
+            <div style={{ display: 'flex', gap: 'var(--ig-spacing-8)' }}>
               <Badge $tone="accent">12</Badge>
               <Badge $tone="warning">3</Badge>
               <Badge $tone="danger">99+</Badge>
