@@ -2,7 +2,7 @@ import { useCallback, useId, useRef } from 'react'
 import ReactDOM from 'react-dom'
 import { DialogShell, IconButton, Switch, useClickOutside, iconSizeNumbers, popupSizeNumbers } from '@ingradient/ui'
 import { Button, DatePickerField, DropdownSelect, FilterPopover, FilterPopoverSection, AlertCircleIcon, CheckCircleIcon, FilterIcon, ImageIcon, InfoIcon, PanelLeftCloseIcon } from '@ingradient/ui/components'
-import { Container, Header, FilterButtonWrap, FilterRow, DateRow, DateLabel, FilterButtonLabel, LogList, LogItem, LogTime, LogMessage, DetailPanel, DetailImageClickable, ImageModalImg, DetailContent, DetailPlaceholder, LogPlaceholder } from './LogPanelView.styles'
+import { Container, Header, HeaderTitle, FilterButtonWrap, FilterRow, DateRow, DateLabel, FilterButtonLabel, LogList, LogItem, LogTime, LogMessage, DetailPanel, DetailImageClickable, ImageModalImg, DetailContent, DetailPlaceholder, LogPlaceholder } from './LogPanelView.styles'
 import { getTimeFromMsg, type DatePreset } from './log-filters'
 import { LogDetailTableView } from './LogDetailTableView'
 import type { LogPanelViewProps } from './types'
@@ -64,7 +64,7 @@ export function LogPanelView(props: LogPanelViewProps): JSX.Element {
       }
     }}>
       <Header>
-        <span>{labels.title}</span>
+        <HeaderTitle>{labels.title}</HeaderTitle>
         <Inline gap="var(--ig-spacing-8)" wrap="nowrap">
         <FilterButtonWrap>
           <Button variant="secondary" size="sm" ref={filterButtonRef} onClick={onToggleFilterPopover} title={labels.filterButton}>
