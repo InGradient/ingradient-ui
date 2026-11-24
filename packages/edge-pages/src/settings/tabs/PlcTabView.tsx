@@ -8,7 +8,7 @@ import {
   PLC_OUTPUT_KEYS, PLC_RANGES, PLC_READY_KINDS,
   type PlcLinkState, type PlcRange, type PlcTabLabels, type PlcTabViewProps,
 } from '../types'
-import { ActionRow, Hint, SectionLabel, TabTitle, TabWrap } from './tab-shell'
+import { ActionRow, Hint, SectionDivider, SectionLabel, TabTitle, TabWrap } from './tab-shell'
 
 const intOf = (raw: string) => parseInt(raw, 10)
 const oneDecimal = (v: number) => v.toFixed(1)
@@ -88,8 +88,9 @@ export function PlcTabView(props: PlcTabViewProps): JSX.Element {
       <Hint>{labels.intro}</Hint>
       <Hint role="status">{labels.scope(dataset.project, dataset.dataset)}</Hint>
 
+      <SectionDivider />
       <ActionRow>
-        <SectionLabel>{labels.handoverTitle}</SectionLabel>
+        <SectionLabel divider={false}>{labels.handoverTitle}</SectionLabel>
         <CopyButton size="sm" value={handoverText} copiedLabel={labels.handoverCopied}>{labels.handoverCopy}</CopyButton>
       </ActionRow>
       <Hint>{labels.handoverHint}</Hint>

@@ -82,6 +82,9 @@ export const LiveHead = styled.div`
   justify-content: space-between;
   gap: var(--ig-spacing-12);
   margin-bottom: var(--ig-spacing-12);
+  /* The note may wrap; the range selector keeps its full width so no option is cut off. */
+  & > :first-child { min-width: 0; }
+  & > :last-child { flex-shrink: 0; }
 `;
 
 export const LiveGrid = styled.div`
