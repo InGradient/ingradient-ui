@@ -84,15 +84,15 @@ export function LiveStatsView({ stats: s, range, labels: l, onRangeChange, forma
       </LiveGrid>
       <ChartGrid>
         {hasAny(autoData) && (
-          <LineChartCard title={l.autoChart} data={autoData} xKey="time" height={CHART_HEIGHT}
+          <LineChartCard title={l.autoChart} data={autoData} xKey="time" height={CHART_HEIGHT} fitY
             series={[{ key: 'auto', label: l.seriesAuto, color: 'var(--ig-color-accent)' }, { key: 'plc', label: l.seriesPlc, color: 'var(--ig-color-warning)' }]} />
         )}
         {hasAny(manualData) && (
-          <LineChartCard title={l.manualChart} data={manualData} xKey="time" height={CHART_HEIGHT}
+          <LineChartCard title={l.manualChart} data={manualData} xKey="time" height={CHART_HEIGHT} fitY
             series={[{ key: 'manual', label: l.seriesManual, color: 'var(--ig-color-success)' }]} />
         )}
         {hasAny(memData) && (
-          <LineChartCard title={l.memoryChart} data={memData} xKey="time" height={CHART_HEIGHT}
+          <LineChartCard title={l.memoryChart} data={memData} xKey="time" height={CHART_HEIGHT} fitY
             series={[
               { key: 'main', label: l.seriesMain, color: 'var(--ig-color-accent)' },
               { key: 'renderer', label: l.seriesRenderer, color: 'var(--ig-color-success)' },

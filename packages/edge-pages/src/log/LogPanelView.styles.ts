@@ -82,6 +82,8 @@ export const LogItem = styled.div<{ type: 'error' | 'info' | 'success' }>`
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
     outline-offset: var(--ig-space-neg-2px);
   }
+  /* A long message must not squeeze the status icon; without this only short rows keep its size. */
+  & > svg { flex-shrink: 0; }
 `;
 
 export const LogTime = styled.span`
