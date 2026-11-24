@@ -55,12 +55,12 @@ const colors: Record<ReviewStatus, { bg: string; fg: string; border: string }> =
     border: 'var(--ig-color-border-strong)',
   },
   reviewed: {
-    bg: 'var(--ig-color-success-soft, rgba(34, 197, 94, 0.16))',
+    bg: 'var(--ig-color-success-bg)',
     fg: 'var(--ig-color-success, #22c55e)',
     border: 'var(--ig-color-success, #22c55e)',
   },
   'needs-work': {
-    bg: 'var(--ig-color-warning-soft, rgba(245, 158, 11, 0.16))',
+    bg: 'var(--ig-color-warning-bg)',
     fg: 'var(--ig-color-warning, #f59e0b)',
     border: 'var(--ig-color-warning, #f59e0b)',
   },
