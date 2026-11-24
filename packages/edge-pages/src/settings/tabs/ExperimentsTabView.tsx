@@ -51,7 +51,7 @@ export function ExperimentsTabView(props: ExperimentsTabViewProps): JSX.Element 
                   onChange={(value: number) => onChangePeriod(index, value)}
                 />
                 {/* 값이 없어도 자리를 차지해 행이 흔들리지 않는다. */}
-                <Text tone="muted" size="var(--ig-text-micro)" style={{ flex: 1, minWidth: 0 }}>
+                <Text tone="muted" size="var(--ig-text-caption)" style={{ flex: 1, minWidth: 0 }}>
                   {isDuplicate(fringePeriods, index)
                     ? labels.duplicate
                     : index === primaryIndex ? labels.primaryBadge : ''}

@@ -6,5 +6,5 @@ export const DeviceList = styled.div`display:flex;flex-direction:column;gap: var
 export const DeviceInfo = styled.div`flex:1;min-width:0;`;
 export const DeviceName = styled.div`font-size: var(--ig-text-body-sm);
   line-height: var(--ig-text-body-sm-leading);font-weight: var(--ig-font-weight-semibold);display:flex;align-items:center;gap: var(--ig-spacing-8);`;
-export const DeviceMeta = styled.div`font-size: var(--ig-text-micro);
-  line-height: var(--ig-text-micro-leading);color:var(--ig-color-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;`;
+export const DeviceMeta = styled.div`font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);color:var(--ig-color-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;`;

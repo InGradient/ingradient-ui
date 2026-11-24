@@ -23,7 +23,7 @@ export function RecentDatasetCard(props: RecentDatasetCardProps): JSX.Element {
         <DatasetName title={dataset.dataset_name}>{dataset.dataset_name}</DatasetName>
         {isLatest && <><Spacer /><Badge $tone="accent">{recentBadgeLabel}</Badge></>}
       </Inline>
-      <Text size="var(--ig-text-micro)" tone="muted">{dataset.project_name}</Text>
+      <Text size="var(--ig-text-caption)" tone="muted">{dataset.project_name}</Text>
       <CardBottom>
         <ImageCount>{imagesLabel(dataset.image_count ?? 0, dataset.group_count)}</ImageCount>
         <Inline gap="var(--ig-spacing-4)" justify="flex-end">{renderClassChips(dataset.classes, noClassesLabel)}</Inline>

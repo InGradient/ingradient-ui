@@ -118,8 +118,8 @@ export const CardBottom = styled.div`
 `
 
 export const ImageCount = styled.div`
-  font-size: var(--ig-text-micro);
-  line-height: var(--ig-text-micro-leading);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   font-weight: var(--ig-font-weight-semibold);
   color: var(--ig-color-text-muted);
   white-space: nowrap;
