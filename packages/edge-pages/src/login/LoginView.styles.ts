@@ -44,7 +44,7 @@ export const PackageInfo = withSurfaceDepth(PackageInfoBase, { displayName: 'Pac
 /** 1px line that takes no layout space (shadow under a 0px box): the card stays on the 4px grid. */
 export const Divider = styled.div`
   height: 0;
-  box-shadow: 0 var(--ig-border-1px) 0 var(--ig-color-white-08);
+  box-shadow: 0 var(--ig-border-1px) 0 var(--ig-color-border-subtle);
 `
 
 /** Title with its mode badge: a flex row keeps the inline badge from stretching the 32px line box (33px). */
