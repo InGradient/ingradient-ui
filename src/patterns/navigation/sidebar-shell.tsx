@@ -5,6 +5,9 @@ import {
   SidebarBrandRow,
   SidebarBrandSlot,
   SidebarChevronSlot,
+  SidebarCornerCount,
+  SidebarCount,
+  SidebarCountAnchor,
   SidebarHoverExpandOverlay,
   SidebarIconHolder,
   SidebarItemRow,
@@ -27,8 +30,14 @@ export interface SidebarShellItem {
   /** Component used for the clickable row. Use react-router's NavLink for active-aware items.
    *  Default: plain `<a>`. Active styling (`.active` / `aria-current="page"`) stays on the shell. */
   linkComponent?: React.ElementType
-  /** Optional badge (e.g. NotificationBadge). Wraps the icon. */
+  /** Optional badge (e.g. NotificationBadge). Wraps the icon. Prefer `count` for numbers: a badge
+   *  wrapped around the icon covers it. */
   badge?: React.ReactNode
+  /** Count shown at the row's right edge (expanded) or the icon's top-right corner (collapsed).
+   *  0 or absent hides it. */
+  count?: number
+  /** Accessible wording for the count, e.g. "3 unseen". Default: the number. */
+  countLabel?: string
   /** Sub-items 가 있으면 row 는 expandable button 으로 렌더 (link 대신). 펼침 시 children 노출. */
   children?: SidebarShellItem[]
 }
@@ -39,7 +48,12 @@ export interface SidebarShellAction {
   label: string
   icon: React.ReactNode
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
+  /** See `SidebarShellItem.badge`; prefer `count`. */
   badge?: React.ReactNode
+  /** See `SidebarShellItem.count`. */
+  count?: number
+  /** See `SidebarShellItem.countLabel`. */
+  countLabel?: string
 }
 
 export interface SidebarShellProps {
@@ -86,6 +100,33 @@ function ChevronDownIcon({ rotated }: { rotated?: boolean }) {
   )
 }
 
+type RowParts = Pick<SidebarShellItem, 'title' | 'label' | 'icon' | 'badge' | 'count' | 'countLabel'>
+
+/** Icon + label + optional count. The count is drawn for sight only; the row's accessible name
+ *  carries it ("Notice, 3 unseen"), because a collapsed row has no label text. */
+function rowContent(row: RowParts, expanded: boolean) {
+  const count = row.count && row.count > 0 ? row.count : null
+  const icon = row.badge ?? row.icon
+  return (
+    <>
+      {count != null && !expanded ? (
+        <SidebarCountAnchor>
+          {icon}
+          <SidebarCornerCount aria-hidden data-ig-slot="sidebar-count">{count}</SidebarCornerCount>
+        </SidebarCountAnchor>
+      ) : (
+        <SidebarIconHolder>{icon}</SidebarIconHolder>
+      )}
+      {expanded ? <span>{row.label}</span> : null}
+      {count != null && expanded ? <SidebarCount aria-hidden data-ig-slot="sidebar-count">{count}</SidebarCount> : null}
+    </>
+  )
+}
+
+function rowName(row: RowParts): string | undefined {
+  return row.count && row.count > 0 ? `${row.title}, ${row.countLabel ?? row.count}` : undefined
+}
+
 function SidebarItemNode({ item, sidebarExpanded }: { item: SidebarShellItem; sidebarExpanded: boolean }) {
   const [open, setOpen] = React.useState(false)
   const hasChildren = !!item.children && item.children.length > 0
@@ -123,9 +164,8 @@ function SidebarItemNode({ item, sidebarExpanded }: { item: SidebarShellItem; si
   const LinkComp = item.linkComponent
   const extraProps = LinkComp ? { to: item.to } : { href: item.to ?? '#' }
   return (
-    <SidebarItemRow as={LinkComp ?? 'a'} title={item.title} {...extraProps}>
-      <SidebarIconHolder>{item.badge ?? item.icon}</SidebarIconHolder>
-      {sidebarExpanded ? <span>{item.label}</span> : null}
+    <SidebarItemRow as={LinkComp ?? 'a'} title={item.title} aria-label={rowName(item)} {...extraProps}>
+      {rowContent(item, sidebarExpanded)}
     </SidebarItemRow>
   )
 }
@@ -198,10 +238,10 @@ export function SidebarShell({
               key={action.key}
               type="button"
               title={action.title}
+              aria-label={rowName(action)}
               onClick={action.onClick}
             >
-              <SidebarIconHolder>{action.badge ?? action.icon}</SidebarIconHolder>
-              {expanded ? <span>{action.label}</span> : null}
+              {rowContent(action, expanded)}
             </SidebarActionButton>
           ))}
         </SidebarBottom>

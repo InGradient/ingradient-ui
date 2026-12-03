@@ -7,7 +7,6 @@ import {
   GridIcon,
   ImageIcon,
   LogOutIcon,
-  NotificationBadge,
   SettingsIcon,
   TagIcon,
   UserCircleIcon,
@@ -20,8 +19,6 @@ import type { PlatformAppShellProps, PlatformNavItem } from './types'
 /** Width at which the sidebar starts expanded when the app does not control it. */
 export const PLATFORM_SIDEBAR_EXPAND_MIN_WIDTH = 1440
 
-/** SidebarShell rows stretch and clip every descendant span; keep the badge wrapper at icon size. */
-const NOTICE_BADGE_STYLE = { flex: 'none', overflow: 'visible' } as const
 
 export const defaultPlatformNavItems: PlatformNavItem[] = [
   { key: 'dashboard', label: 'Dashboard', icon: <GridIcon size={iconSizeNumbers.md} aria-hidden />, href: '/dashboard' },
@@ -115,7 +112,7 @@ export function PlatformAppShell({
 
   const noticeIcon = <BellIcon size={iconSizeNumbers.md} aria-hidden />
   const actions: SidebarShellAction[] = [
-    ...(onOpenNotices ? [{ key: 'notice', title: 'Notice', label: 'Notice', icon: noticeIcon, badge: noticeCount > 0 ? <NotificationBadge value={noticeCount} tone="danger" style={NOTICE_BADGE_STYLE}>{noticeIcon}</NotificationBadge> : undefined, onClick: () => onOpenNotices() }] : []),
+    ...(onOpenNotices ? [{ key: 'notice', title: 'Notice', label: 'Notice', icon: noticeIcon, count: noticeCount, countLabel: `${noticeCount} unseen`, onClick: () => onOpenNotices() }] : []),
     ...(onOpenComments ? [{ key: 'comment', title: 'Comment', label: 'Comment', icon: <CommentIcon size={iconSizeNumbers.md} aria-hidden />, onClick: () => onOpenComments() }] : []),
     ...(onOpenSettings ? [{ key: 'settings', title: 'Settings', label: 'Settings', icon: <SettingsIcon size={iconSizeNumbers.md} aria-hidden />, onClick: () => onOpenSettings() }] : []),
     ...(onOpenUser ? [{ key: 'user', title: 'User', label: 'User', icon: <UserCircleIcon size={iconSizeNumbers.md} aria-hidden />, onClick: (event: React.MouseEvent<HTMLButtonElement>) => onOpenUser(event.currentTarget) }] : []),

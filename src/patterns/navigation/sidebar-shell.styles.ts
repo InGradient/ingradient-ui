@@ -185,3 +185,49 @@ export const SidebarBottom = styled.div`
 export const SidebarIconHolder = styled.span`
   display: contents;
 `
+
+/**
+ * Row count (e.g. unseen notices). Expanded: a pill at the row's right edge, so it sits the row's
+ * horizontal padding away from the edge (the same distance as the icon from the left) and never
+ * covers the icon. `&&` beats the row's `& span` rule (flex: 1 + overflow: hidden).
+ */
+export const SidebarCount = styled.span`
+  && {
+    flex: none;
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--ig-size-badge-sm);
+    height: var(--ig-size-badge-sm);
+    padding: 0 var(--ig-spacing-4);
+    border-radius: var(--ig-radius-pill);
+    background: var(--ig-color-danger);
+    color: var(--ig-color-text-primary);
+    font-size: var(--ig-text-micro);
+    font-weight: var(--ig-font-weight-bold);
+    line-height: var(--ig-text-micro-leading);
+    overflow: visible;
+  }
+`
+
+/** Collapsed rows have no room on the right: the icon becomes the anchor for a corner count. */
+export const SidebarCountAnchor = styled.span`
+  && {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    overflow: visible;
+  }
+`
+
+/** Collapsed count: outside the icon's top-right corner, overlapping it only by a 4px step. */
+export const SidebarCornerCount = styled(SidebarCount)`
+  && {
+    position: absolute;
+    top: calc(-1 * var(--ig-spacing-4));
+    left: calc(100% - var(--ig-spacing-4));
+    margin-left: 0;
+    box-shadow: 0 0 0 var(--ig-border-2px) var(--ig-color-bg-canvas);
+  }
+`
