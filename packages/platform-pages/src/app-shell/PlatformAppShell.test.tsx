@@ -85,6 +85,22 @@ describe('PlatformAppShell', () => {
     expect(onOpenUser).toHaveBeenCalledWith(user)
   })
 
+  it('shows the unseen count beside the label, not over the icon, and names the row with it', () => {
+    renderShell({ onOpenNotices: vi.fn(), noticeCount: 3 })
+    const notice = screen.getByRole('button', { name: 'Notice, 3 unseen' })
+    const count = notice.querySelector('[data-ig-slot="sidebar-count"]')
+    expect(count).toHaveTextContent('3')
+    expect(count).toHaveAttribute('aria-hidden', 'true')
+    // Expanded: the count follows the label instead of wrapping the icon.
+    expect(count?.previousElementSibling).toHaveTextContent('Notice')
+  })
+
+  it('keeps the count on the icon corner and in the name when the sidebar is collapsed', () => {
+    renderShell({ onOpenNotices: vi.fn(), noticeCount: 12, defaultExpanded: false })
+    const notice = screen.getByRole('button', { name: 'Notice, 12 unseen' })
+    expect(notice.querySelector('[data-ig-slot="sidebar-count"]')?.parentElement?.querySelector('svg')).toBeTruthy()
+  })
+
   it('hides the notice badge when there is nothing new', () => {
     renderShell({ onOpenNotices: vi.fn(), noticeCount: 0 })
     expect(screen.getByRole('button', { name: 'Notice' })).toHaveTextContent(/^Notice$/)
