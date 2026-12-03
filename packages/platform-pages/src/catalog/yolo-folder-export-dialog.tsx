@@ -100,16 +100,16 @@ function YoloFolderExportDialogBody({
       ) : null}
       {phase === 'running' ? (
         <Stack gap="var(--ig-spacing-16)">
-          <Text tone="secondary" size="var(--ig-font-size-sm)">Exporting…</Text>
+          <Text tone="secondary" size="var(--ig-text-body-sm)">Exporting…</Text>
           <ProgressBar value={progress ?? 0} />
         </Stack>
       ) : null}
       {phase === 'completed' ? (
         <Stack gap="var(--ig-spacing-16)">
-          <Text tone="secondary" size="var(--ig-font-size-sm)">Export complete. Files were written to:</Text>
-          <Text size="var(--ig-font-size-sm)" style={PATH_STYLE}>{writtenDir}</Text>
+          <Text tone="secondary" size="var(--ig-text-body-sm)">Export complete. Files were written to:</Text>
+          <Text size="var(--ig-text-body-sm)" style={PATH_STYLE}>{writtenDir}</Text>
           {carriedEntries.length > 0 ? (
-            <Text tone="secondary" size="var(--ig-font-size-sm)">Also carried over: {carriedEntries.join(', ')}</Text>
+            <Text tone="secondary" size="var(--ig-text-body-sm)">Also carried over: {carriedEntries.join(', ')}</Text>
           ) : null}
         </Stack>
       ) : null}
