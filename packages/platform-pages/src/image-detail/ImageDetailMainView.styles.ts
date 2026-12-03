@@ -14,7 +14,8 @@ export const ZoomCloseGroup = styled.div`
 export const CoordReadout = styled.span`
   display: block;
   padding: var(--ig-spacing-8) var(--ig-spacing-12);
-  font-size: var(--ig-font-size-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   font-family: var(--ig-font-mono);
   color: var(--ig-color-text-muted);
   user-select: all;
@@ -45,8 +46,8 @@ export const HiResNotice = styled.div`
   border-radius: var(--ig-radius-pill);
   background: var(--ig-color-overlay-darker);
   color: var(--ig-color-text-primary);
-  font-size: var(--ig-font-size-xs);
-  line-height: 1;
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   pointer-events: none;
 `
 
