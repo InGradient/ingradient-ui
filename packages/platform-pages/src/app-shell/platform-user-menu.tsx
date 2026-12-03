@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { FloatingOverlay, MenuItem } from '@ingradient/ui/components'
+import { paddingInsideBorder } from '@ingradient/ui/primitives'
 
 const ANCHOR_GAP = 8
 const VIEWPORT_MARGIN = 8
 const BACKDROP_STYLE = { position: 'fixed' as const, inset: 0, zIndex: 'var(--ig-z-popover)' }
-const MENU_STYLE = { minWidth: 'var(--ig-popup-xs)', padding: 'var(--ig-spacing-4)' }
+// The overlay has a 1px border; keep it inside the padding so the menu height stays on the 4px grid.
+const MENU_STYLE = { minWidth: 'var(--ig-popup-xs)', padding: paddingInsideBorder('var(--ig-spacing-4)') }
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), Math.max(min, max))
 
@@ -76,7 +78,8 @@ function PlatformUserMenuBody({
 
   return (
     <>
-      <div style={BACKDROP_STYLE} onClick={() => close()} data-ig-slot="user-menu-backdrop" />
+      {/* Click-away layer only; hidden from assistive tech (Escape and the menu items close it). */}
+      <div style={BACKDROP_STYLE} aria-hidden="true" onClick={() => close()} data-ig-slot="user-menu-backdrop" />
       <FloatingOverlay
         ref={menuRef}
         variant="menu"

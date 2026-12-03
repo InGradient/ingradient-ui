@@ -9,7 +9,7 @@ const FULL_WIDTH_STYLE = { width: '100%' }
 const ProjectLabel = styled.span`
   display: flex;
   flex-direction: column;
-  gap: var(--ig-spacing-2);
+  /* No gap: the two lines' px leading (20 + 16) already space them; a 2px gap put the row at 54px, off the 4px grid. */
   width: 100%;
   min-width: 0;
 `
