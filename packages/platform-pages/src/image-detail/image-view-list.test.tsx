@@ -16,8 +16,11 @@ describe('ImageViewList', () => {
   it('marks the current view and reports the selected id', () => {
     const onSelect = vi.fn()
     render(<ImageViewList views={VIEWS} currentId="v1" onSelect={onSelect} />)
-    expect(screen.getByRole('option', { name: 'Original' })).toHaveAttribute('aria-selected', 'true')
-    fireEvent.click(screen.getByRole('option', { name: 'View A' }))
+    expect(screen.getByRole('group', { name: 'Image views' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Original' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'View A' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.queryByRole('option')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'View A' }))
     expect(onSelect).toHaveBeenCalledWith('v2')
   })
 })

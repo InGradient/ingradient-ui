@@ -90,7 +90,7 @@ function RegisterFolderDialogBody({ phase, error, progress, report, onClose, onS
       ) : null}
       {phase === 'running' ? (
         <Stack gap="var(--ig-spacing-16)">
-          <Text tone="secondary" size="var(--ig-font-size-sm)">
+          <Text tone="secondary" size="var(--ig-text-body-sm)">
             {hasTotal
               ? `Registering… ${progress.done.toLocaleString()} / ${progress.total.toLocaleString()}`
               : 'Registering…'}
