@@ -1,5 +1,4 @@
 import styled from 'styled-components'
-import { paddingInsideBorder } from '@ingradient/ui/primitives'
 
 /** Scrollable dialog body shared by the app-shell dialogs. */
 export const DialogScrollBody = styled.div`
@@ -29,7 +28,8 @@ export const RowCard = styled.li`
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--ig-spacing-12);
-  padding: ${paddingInsideBorder('var(--ig-spacing-12)')};
+  /* 1px border drawn inside the padding: the box stays on the 4px grid. */
+  padding: calc(var(--ig-spacing-12) - var(--ig-border-1px));
   border: var(--ig-border-1px) solid var(--ig-color-border-subtle);
   border-radius: var(--ig-radius-lg);
   background: var(--ig-color-white-04);
@@ -79,7 +79,8 @@ export const RowButton = styled.button`
   align-items: flex-start;
   gap: var(--ig-spacing-12);
   width: 100%;
-  padding: ${paddingInsideBorder('var(--ig-spacing-12)')};
+  /* 1px border drawn inside the padding: the box stays on the 4px grid. */
+  padding: calc(var(--ig-spacing-12) - var(--ig-border-1px));
   border: var(--ig-border-1px) solid var(--ig-color-border-subtle);
   border-radius: var(--ig-radius-lg);
   background: var(--ig-color-white-04);
