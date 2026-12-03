@@ -20,7 +20,7 @@ import type { ComponentProps } from 'react'
  * Heading 은 의미적 h1~h4 element 로 렌더 (a11y). Body/Caption/Label 은 span 기본.
  * 기본 동작이 부족하면 underlying Heading/Text 의 props 전달 가능.
  *
- * 더 작은 텍스트 (10/11px) 는 type scale 에 없음. `<Text size="var(--ig-font-size-3xs)" />`
+ * 더 작은 텍스트 (10/11px) 는 type scale 에 없음. `<Text size="var(--ig-text-micro)" />`
  * 또는 `2xs` 토큰 직접 사용 (mobile small label, icon-sized chip 등).
  */
 
@@ -43,25 +43,25 @@ export function H4(props: Omit<HeadingProps, 'level'>) {
 }
 
 export function B1(props: Omit<TextProps, 'size'>) {
-  return <Text size="var(--ig-font-size-lg)" {...props} />
+  return <Text size="var(--ig-text-title-sm)" {...props} />
 }
 
 export function B2(props: Omit<TextProps, 'size'>) {
-  return <Text size="var(--ig-font-size-md)" {...props} />
+  return <Text size="var(--ig-text-body)" {...props} />
 }
 
 export function B3(props: Omit<TextProps, 'size'>) {
-  return <Text size="var(--ig-font-size-sm)" {...props} />
+  return <Text size="var(--ig-text-body-sm)" {...props} />
 }
 
 export function C1(props: Omit<TextProps, 'size' | 'tone'>) {
-  return <Text size="var(--ig-font-size-xs)" tone="muted" {...props} />
+  return <Text size="var(--ig-text-caption)" tone="muted" {...props} />
 }
 
 export function L1(props: Omit<TextProps, 'size' | 'weight' | 'uppercase' | 'letterSpacing'>) {
   return (
     <Text
-      size="var(--ig-font-size-xs)"
+      size="var(--ig-text-caption)"
       weight="semibold"
       uppercase
       letterSpacing="wider"

@@ -5,7 +5,7 @@ import { surfaceRaised, withSurfaceDepth } from '../../primitives'
 const PopoverCardBase = styled.div`
   ${surfaceRaised}
   border-radius: var(--ig-radius-lg);
-  padding: calc(var(--ig-space-7) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-16) - var(--ig-border-1px));
 `
 
 export const PopoverCard = withSurfaceDepth(PopoverCardBase, { floating: true, displayName: 'PopoverCard' })
@@ -13,7 +13,7 @@ export const PopoverCard = withSurfaceDepth(PopoverCardBase, { floating: true, d
 const MenuBase = styled.div`
   ${surfaceRaised}
   border-radius: var(--ig-radius-lg);
-  padding: calc(var(--ig-space-3) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px));
   min-width: var(--ig-popup-xs);
 `
 
@@ -22,7 +22,7 @@ export const Menu = withSurfaceDepth(MenuBase, { floating: true, displayName: 'M
 const MenuPopoverRootBase = styled.div`
   ${surfaceRaised}
   border-radius: var(--ig-radius-lg);
-  padding: calc(var(--ig-space-4) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px));
   min-width: var(--ig-popup-xs);
   box-shadow: var(--ig-shadow-popover);
 `
@@ -47,16 +47,16 @@ MenuPopover.displayName = 'MenuPopover'
 export const TooltipBubble = styled.div`
   ${surfaceRaised}
   border-radius: var(--ig-radius-sm);
-  padding: calc(var(--ig-space-3) - var(--ig-border-1px)) calc(var(--ig-space-4) - var(--ig-border-1px));
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px)) calc(var(--ig-spacing-8) - var(--ig-border-1px));
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   max-width: var(--ig-popup-sm);
 `
 
 export const HoverCard = styled(PopoverCard)`
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-4);
+  gap: var(--ig-spacing-8);
   min-width: var(--ig-popup-xs);
   max-width: var(--ig-popup-md);
   box-shadow: var(--ig-shadow-popover);

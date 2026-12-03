@@ -40,25 +40,25 @@ export const Review: Story = {
       <StorybookSection title="Layouts" description="Common loading layouts.">
         <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-sm), 1fr))">
           <StorybookCard title="Text block" subtitle="title + 3 lines">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-3)' }}>
-              <Skeleton $height="var(--ig-font-size-3xl)" />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-8)' }}>
+              <Skeleton $height="var(--ig-text-title)" />
               <Skeleton />
               <Skeleton />
               <Skeleton style={{ width: '60%' }} />
             </div>
           </StorybookCard>
           <StorybookCard title="Card" subtitle="thumbnail + title + caption">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-3)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-8)' }}>
               <Skeleton $height="var(--ig-popup-2xs-narrow)" />
-              <Skeleton $height="var(--ig-space-8)" style={{ width: '70%' }} />
+              <Skeleton $height="var(--ig-spacing-16)" style={{ width: '70%' }} />
               <Skeleton style={{ width: '40%' }} />
             </div>
           </StorybookCard>
           <StorybookCard title="Row list" subtitle="3 rows">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-2)' }}>
-              <Skeleton $height="var(--ig-font-size-3xl)" />
-              <Skeleton $height="var(--ig-font-size-3xl)" />
-              <Skeleton $height="var(--ig-font-size-3xl)" />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-8)' }}>
+              <Skeleton $height="var(--ig-text-title)" />
+              <Skeleton $height="var(--ig-text-title)" />
+              <Skeleton $height="var(--ig-text-title)" />
             </div>
           </StorybookCard>
         </StorybookGrid>

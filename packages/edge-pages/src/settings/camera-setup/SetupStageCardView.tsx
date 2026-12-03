@@ -16,7 +16,7 @@ function CheckList({ checks }: { checks: SetupCheck[] }): JSX.Element {
       {checks.map((check) => (
         <Inline key={check.id} gap="var(--ig-spacing-8)" align="center" role="listitem">
           <StatusIcon status={check.status} size={iconSizeNumbers.xsPlus} />
-          <Text tone="secondary" size="var(--ig-text-micro)">{check.summary}</Text>
+          <Text tone="secondary" size="var(--ig-text-caption)">{check.summary}</Text>
         </Inline>
       ))}
     </Stack>
@@ -30,12 +30,12 @@ function TechnicalDetails({ checks, label }: { checks: SetupCheck[]; label: stri
   return (
     <details>
       <summary>
-        <Text tone="muted" size="var(--ig-text-micro)">{label}</Text>
+        <Text tone="muted" size="var(--ig-text-caption)">{label}</Text>
       </summary>
       <Text
         as="pre"
         tone="muted"
-        size="var(--ig-text-micro)"
+        size="var(--ig-text-caption)"
         fontFamily="mono"
         style={{ whiteSpace: 'pre-wrap', margin: 0 }}
       >
@@ -69,14 +69,14 @@ export function SetupStageCardView(props: SetupStageCardViewProps): JSX.Element 
             {expanded
               ? <ChevronDownIcon size={iconSizeNumbers.xs} />
               : <ChevronRightIcon size={iconSizeNumbers.xs} />}
-            <Text tone="muted" size="var(--ig-text-micro)" tabularNums>{stage.order}</Text>
+            <Text tone="muted" size="var(--ig-text-caption)" tabularNums>{stage.order}</Text>
             <StatusIcon status={stage.status} />
             <Text size="var(--ig-text-caption)" weight="medium">{stage.title}</Text>
-            <Text tone="muted" size="var(--ig-text-micro)" style={{ flex: 1, minWidth: 0 }}>
+            <Text tone="muted" size="var(--ig-text-caption)" style={{ flex: 1, minWidth: 0 }}>
               {stage.summary}
             </Text>
             {stage.updatedAtLabel && (
-              <Text tone="muted" size="var(--ig-text-micro)" tabularNums>{stage.updatedAtLabel}</Text>
+              <Text tone="muted" size="var(--ig-text-caption)" tabularNums>{stage.updatedAtLabel}</Text>
             )}
             <Badge $tone={BADGE_TONE[stage.status]}>{labels.statusLabel(stage.status)}</Badge>
           </Inline>

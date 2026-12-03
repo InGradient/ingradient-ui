@@ -72,9 +72,9 @@ const TextRoot = styled.span<{
 }>`
   margin: 0;
   color: ${(p) => toneColor[p.$tone ?? 'default']};
-  font-size: ${(p) => p.$size ?? 'var(--ig-font-size-md)'};
+  font-size: ${(p) => p.$size ?? 'var(--ig-text-body)'};
   font-weight: ${(p) => p.$weight ?? 'var(--ig-font-weight-regular)'};
-  line-height: ${(p) => leadingFor(p.$size ?? 'var(--ig-font-size-md)')};
+  line-height: ${(p) => leadingFor(p.$size ?? 'var(--ig-text-body)')};
   word-break: break-word;
   ${(p) => p.$align && css`text-align: ${p.$align};`}
   ${(p) => p.$uppercase && css`text-transform: uppercase;`}

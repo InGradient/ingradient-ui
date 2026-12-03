@@ -40,9 +40,9 @@ function BasicDropdown() {
       {open ? (
         <MenuPopover
           ref={popoverRef}
-          style={{ position: 'absolute', top: 'calc(100% + 8px)', left: 0, padding: 'var(--ig-space-5)' }}
+          style={{ position: 'absolute', top: 'calc(100% + 8px)', left: 0, padding: 'var(--ig-spacing-12)' }}
         >
-          <div style={{ fontSize: 'var(--ig-font-size-sm)' }}>
+          <div style={{ fontSize: 'var(--ig-text-body-sm)' }}>
             Click outside this popover or its trigger to close.
           </div>
         </MenuPopover>
@@ -63,14 +63,14 @@ function DisabledDemo() {
   })
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-3)' }}>
-      <label style={{ display: 'flex', gap: 'var(--ig-space-3)', alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-8)' }}>
+      <label style={{ display: 'flex', gap: 'var(--ig-spacing-8)', alignItems: 'center' }}>
         <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />
         <span>Listener enabled</span>
       </label>
       {open ? (
-        <MenuPopover ref={popoverRef} style={{ padding: 'var(--ig-space-5)' }}>
-          <div style={{ fontSize: 'var(--ig-font-size-sm)' }}>
+        <MenuPopover ref={popoverRef} style={{ padding: 'var(--ig-spacing-12)' }}>
+          <div style={{ fontSize: 'var(--ig-text-body-sm)' }}>
             With listener disabled, clicking outside does nothing.
           </div>
         </MenuPopover>

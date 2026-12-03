@@ -8,14 +8,14 @@ import { classifySelectionAction, type GridSelectionAction } from '../../compone
 
 const TOP_RIGHT_STYLE = {
   position: 'absolute' as const,
-  top: 'var(--ig-space-3)',
-  right: 'var(--ig-space-3)',
+  top: 'var(--ig-spacing-8)',
+  right: 'var(--ig-spacing-8)',
   display: 'flex' as const,
-  gap: 'var(--ig-space-2)',
+  gap: 'var(--ig-spacing-8)',
 }
 
 const FOOTER_STYLE = {
-  padding: 'var(--ig-space-4) var(--ig-space-5)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-12)',
   minWidth: 0,
 }
 
@@ -83,7 +83,7 @@ export function ImageGridCell<T extends { id: string }>(props: ImageGridCellProp
         {overlay ? <OverlayLayer>{overlay}</OverlayLayer> : null}
         {topRight ? <div style={TOP_RIGHT_STYLE}>{topRight}</div> : null}
       </AspectRatioImage>
-      {footer ? <Stack gap="var(--ig-space-2px)" style={FOOTER_STYLE}>{footer}</Stack> : null}
+      {footer ? <Stack gap="var(--ig-spacing-2)" style={FOOTER_STYLE}>{footer}</Stack> : null}
     </SelectableGridCell>
   )
 }

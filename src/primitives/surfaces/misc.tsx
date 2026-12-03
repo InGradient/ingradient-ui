@@ -3,12 +3,16 @@ import styled from 'styled-components'
 import { iconSizeNumbers } from '../../tokens/core'
 
 /** A 1px line that takes no layout space (drawn as a shadow under a 0px box), so the gaps around it stay on the 4px grid. */
+/**
+ * 1px line that takes no layout height (the negative margin gives the pixel back), so it does not
+ * push content off the 4px grid. A box-shadow on a zero-height box paints nothing, which left this invisible.
+ */
 export const Divider = styled.hr`
   width: 100%;
-  height: 0;
-  margin: 0;
+  height: var(--ig-border-1px);
+  margin: 0 0 var(--ig-space-neg-1px);
   border: 0;
-  box-shadow: 0 var(--ig-border-1px) 0 var(--ig-color-border-subtle);
+  background: var(--ig-color-border-subtle);
 `
 
 /** Keyboard-focusable overflow region; callers provide an aria-label when the region needs a distinct name. */

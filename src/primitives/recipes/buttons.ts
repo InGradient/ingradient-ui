@@ -30,7 +30,7 @@ export const buttonPrimary = css`
 
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
     box-shadow: var(--ig-shadow-focus-ring);
   }
 
@@ -57,7 +57,7 @@ export const buttonSecondary = css`
 
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
     box-shadow: var(--ig-shadow-focus-ring);
   }
 
@@ -83,7 +83,7 @@ export const buttonAccent = css`
 
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
     box-shadow: var(--ig-shadow-focus-ring);
   }
 
@@ -109,7 +109,7 @@ export const buttonDanger = css`
 
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
     box-shadow: var(--ig-shadow-focus-ring);
   }
 
@@ -136,7 +136,7 @@ export const buttonDangerSecondary = css`
 
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
     box-shadow: var(--ig-shadow-focus-ring);
   }
 
@@ -157,7 +157,7 @@ const buttonGhostBase = css`
 
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
     box-shadow: var(--ig-shadow-focus-ring);
   }
 

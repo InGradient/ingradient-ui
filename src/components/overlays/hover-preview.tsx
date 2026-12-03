@@ -13,7 +13,7 @@ const Wrapper = styled.span<{ $open: boolean; $scale: number }>`
 `
 
 const PREVIEW_STYLE = {
-  padding: 'var(--ig-space-3)',
+  padding: 'var(--ig-spacing-8)',
   maxWidth: 'min(80vw, var(--ig-popup-xl))',
 }
 

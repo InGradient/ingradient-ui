@@ -56,13 +56,13 @@ export function RemediationPanelView(props: RemediationPanelViewProps): JSX.Elem
             </Inline>
 
             {action.isGuidance && action.hint && (
-              <Text tone="muted" size="var(--ig-text-micro)">{action.hint}</Text>
+              <Text tone="muted" size="var(--ig-text-caption)">{action.hint}</Text>
             )}
 
             {outcome && (
               <Text
                 tone={outcome.ok ? 'success' : 'danger'}
-                size="var(--ig-text-micro)"
+                size="var(--ig-text-caption)"
               >
                 {outcome.ok ? labels.resultOk : labels.resultFail}
                 {outcome.detail ? ` — ${outcome.detail}` : ''}
@@ -72,7 +72,7 @@ export function RemediationPanelView(props: RemediationPanelViewProps): JSX.Elem
           </Stack>
         )
       })}
-      <Text tone="muted" size="var(--ig-text-micro)">{labels.autoVerifyHint}</Text>
+      <Text tone="muted" size="var(--ig-text-caption)">{labels.autoVerifyHint}</Text>
     </Stack>
   )
 }

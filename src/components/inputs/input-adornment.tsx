@@ -21,7 +21,7 @@ export interface InputAdornmentProps extends React.HTMLAttributes<HTMLDivElement
 
 export function InputAdornment({
   side,
-  inset = 'var(--ig-space-3)',
+  inset = 'var(--ig-spacing-8)',
   stretchY = false,
   children,
   ...rest

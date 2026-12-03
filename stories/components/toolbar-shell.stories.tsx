@@ -5,10 +5,10 @@ import { ToolbarShell, type ToolbarShellAction } from '../../src/components/inpu
 import { StorybookCard, StorybookGrid, StorybookPage, StorybookSection } from '@storybook-support/storybook-layout'
 
 const CoordReadout = styled.div`
-  font-size: var(--ig-font-size-xs);
+  font-size: var(--ig-text-caption);
   font-family: var(--ig-font-mono);
   color: var(--ig-color-text-muted);
-  padding: var(--ig-space-2) var(--ig-space-4);
+  padding: var(--ig-spacing-8) var(--ig-spacing-8);
   background: var(--ig-color-overlay-dim);
 `
 import {

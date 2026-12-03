@@ -13,7 +13,7 @@ const RecentCardBase = styled.button<{ $isLatest?: boolean }>`
   padding: calc(var(--ig-spacing-12) - var(--ig-border-1px)) calc(var(--ig-spacing-16) - var(--ig-border-1px));
   border-radius: var(--ig-radius-sm);
   border: var(--ig-border-1px) solid ${(p) => (p.$isLatest ? 'var(--ig-color-blue-tint-55)' : 'var(--ig-color-white-12)')};
-  background: ${(p) => (p.$isLatest ? 'var(--ig-color-blue-tint-10)' : 'var(--ig-color-white-04)')};
+  background: ${(p) => (p.$isLatest ? 'var(--ig-color-blue-tint-10)' : 'var(--ig-color-surface-interactive)')};
   cursor: pointer;
   text-align: left;
   flex-shrink: 0;
@@ -41,7 +41,7 @@ const DatasetCardBase = styled.div<{ $isRecent?: boolean }>`
   padding: calc(var(--ig-spacing-16) - var(--ig-border-1px)) calc(var(--ig-spacing-16) - var(--ig-border-1px));
   border-radius: var(--ig-radius-sm);
   border: var(--ig-border-1px) solid ${(p) => (p.$isRecent ? 'var(--ig-color-blue-tint-50)' : 'var(--ig-color-white-12)')};
-  background: ${(p) => (p.$isRecent ? 'var(--ig-color-blue-tint-08)' : 'var(--ig-color-white-04)')};
+  background: ${(p) => (p.$isRecent ? 'var(--ig-color-blue-tint-08)' : 'var(--ig-color-surface-interactive)')};
   cursor: pointer;
   text-align: left;
   position: relative;
@@ -118,8 +118,8 @@ export const CardBottom = styled.div`
 `
 
 export const ImageCount = styled.div`
-  font-size: var(--ig-text-micro);
-  line-height: var(--ig-text-micro-leading);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   font-weight: var(--ig-font-weight-semibold);
   color: var(--ig-color-text-muted);
   white-space: nowrap;

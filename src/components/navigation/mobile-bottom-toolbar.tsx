@@ -11,7 +11,7 @@ const Bar = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 0 var(--ig-space-3);
+  padding: 0 var(--ig-spacing-8);
   padding-bottom: env(safe-area-inset-bottom, var(--ig-space-0));
   background: var(--ig-color-surface-header);
   box-shadow: inset 0 var(--ig-border-1px) 0 var(--ig-color-border-subtle);
@@ -24,10 +24,10 @@ const ToolBtn = styled.button<{ $active?: boolean }>`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--ig-space-3px);
+  gap: var(--ig-spacing-4);
   min-width: var(--ig-control-height-xl);
   height: var(--ig-control-height-xl);
-  padding: 0 var(--ig-space-2);
+  padding: 0 var(--ig-spacing-8);
   border: none;
   background: none;
   color: ${(p) => (p.$active ? 'var(--ig-color-accent-soft)' : 'var(--ig-color-text-muted)')};
@@ -38,7 +38,7 @@ const ToolBtn = styled.button<{ $active?: boolean }>`
   &:hover:not(:disabled) { color: var(--ig-color-text-primary); background: var(--ig-color-white-07); }
   &:disabled { opacity: var(--ig-opacity-faded); cursor: not-allowed; }
   svg { width: var(--ig-icon-xl); height: var(--ig-icon-xl); flex-shrink: 0; }
-  span { font-size: var(--ig-font-size-3xs); line-height: var(--ig-line-height-none); white-space: nowrap; }
+  span { font-size: var(--ig-text-micro); line-height: var(--ig-line-height-none); white-space: nowrap; }
 `
 
 export interface MobileBottomToolbarAction {

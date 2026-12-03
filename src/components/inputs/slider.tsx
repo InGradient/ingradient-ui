@@ -11,7 +11,7 @@ import styled from 'styled-components'
 const Wrap = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   flex-shrink: 0;
 `
 
@@ -22,7 +22,7 @@ const Track = styled.input`
 
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
   }
 
   &:disabled {
@@ -36,8 +36,8 @@ const ValueLabel = styled.span`
   min-width: var(--ig-size-value-label);
   text-align: right;
   color: var(--ig-color-text-muted);
-  font-size: var(--ig-font-size-2xs);
-  line-height: var(--ig-leading-2xs);
+  font-size: var(--ig-text-micro);
+  line-height: var(--ig-text-micro-leading);
   font-variant-numeric: tabular-nums;
 `
 

@@ -5,15 +5,15 @@ import { Inline, Text } from '../../primitives'
 const LEADING_STYLE = { display: 'inline-flex', marginRight: 'var(--ig-spacing-12)' }
 
 const ROW_STYLE = {
-  padding: 'var(--ig-space-5) var(--ig-space-9)',
+  padding: 'var(--ig-spacing-12) var(--ig-spacing-20)',
   boxShadow: 'inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-strong)',
   flexShrink: 0,
 }
 
 const Chip = styled.button<{ $active: boolean }>`
-  padding: calc(var(--ig-space-2) - var(--ig-border-1px)) calc(var(--ig-space-5) - var(--ig-border-1px));
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px)) calc(var(--ig-spacing-12) - var(--ig-border-1px));
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   border-radius: var(--ig-radius-pill);
   border: var(--ig-border-1px) solid ${(p) => (p.$active ? 'var(--ig-color-accent)' : 'var(--ig-color-border-strong)')};
   background: ${(p) => (p.$active ? 'var(--ig-color-accent-soft-surface-hover)' : 'transparent')};
@@ -21,7 +21,7 @@ const Chip = styled.button<{ $active: boolean }>`
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
   transition: border-color var(--ig-motion-fast), color var(--ig-motion-fast), background var(--ig-motion-fast);
   &:hover {
     border-color: var(--ig-color-accent);
@@ -29,7 +29,7 @@ const Chip = styled.button<{ $active: boolean }>`
   }
 `
 
-const COUNT_STYLE = { marginLeft: 'var(--ig-space-2px)' }
+const COUNT_STYLE = { marginLeft: 'var(--ig-spacing-2)' }
 
 export interface FilterChipItem {
   id: string
@@ -64,13 +64,13 @@ export function FilterChipRow({
   leading,
 }: FilterChipRowProps) {
   return (
-    <Inline gap="var(--ig-space-3px)" wrap="wrap" style={ROW_STYLE}>
+    <Inline gap="var(--ig-spacing-4)" wrap="wrap" style={ROW_STYLE}>
       {leading ? <span style={LEADING_STYLE}>{leading}</span> : null}
-      <Text as="span" size="var(--ig-font-size-xs)" weight="semibold" tone="soft" uppercase letterSpacing="normal" style={{ marginRight: 'var(--ig-space-1)' }}>{label}</Text>
+      <Text as="span" size="var(--ig-text-caption)" weight="semibold" tone="soft" uppercase letterSpacing="normal" style={{ marginRight: 'var(--ig-spacing-4)' }}>{label}</Text>
       {loading ? (
-        <Text as="span" tone="soft" size="var(--ig-font-size-sm)">{loadingText}</Text>
+        <Text as="span" tone="soft" size="var(--ig-text-body-sm)">{loadingText}</Text>
       ) : items.length === 0 ? (
-        <Text as="span" tone="soft" size="var(--ig-font-size-sm)">{emptyText}</Text>
+        <Text as="span" tone="soft" size="var(--ig-text-body-sm)">{emptyText}</Text>
       ) : (
         items.map((it) => {
           const isActive = activeIds.size === 0 || activeIds.has(it.id)
@@ -84,7 +84,7 @@ export function FilterChipRow({
             >
               {it.label}
               {typeof it.count === 'number' ? (
-                <Text as="span" size="var(--ig-font-size-2xs)" tone="soft" style={COUNT_STYLE}>{it.count}</Text>
+                <Text as="span" size="var(--ig-text-micro)" tone="soft" style={COUNT_STYLE}>{it.count}</Text>
               ) : null}
             </Chip>
           )

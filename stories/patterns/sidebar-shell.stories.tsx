@@ -24,7 +24,7 @@ type Story = StoryObj<typeof meta>
 
 /** 실제 앱 처럼 viewport 높이 + 본문 가로 스크롤 영역. sidebar sticky 동작 시각화. */
 const FRAME_STYLE: React.CSSProperties = { display: 'flex', minHeight: '100vh' }
-const CONTENT_STYLE: React.CSSProperties = { flex: 1, padding: 'var(--ig-space-7)', color: 'var(--ig-color-text-muted)' }
+const CONTENT_STYLE: React.CSSProperties = { flex: 1, padding: 'var(--ig-spacing-16)', color: 'var(--ig-color-text-muted)' }
 const LONG_CONTENT_STYLE: React.CSSProperties = { ...CONTENT_STYLE, minHeight: '200vh' }
 
 export const Review: Story = {

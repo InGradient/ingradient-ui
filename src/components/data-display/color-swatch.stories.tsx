@@ -28,21 +28,21 @@ export const Review: Story = {
       <StorybookSection title="Sizes" description="xs / sm / md.">
         <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-list-min), 1fr))">
           <StorybookCard title="xs">
-            <div style={{ display: 'flex', gap: 'var(--ig-space-3)', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: 'var(--ig-spacing-8)', alignItems: 'center' }}>
               {sampleColors.map((c) => (
                 <ColorSwatch key={c} $color={c} $size="xs" />
               ))}
             </div>
           </StorybookCard>
           <StorybookCard title="sm">
-            <div style={{ display: 'flex', gap: 'var(--ig-space-3)', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: 'var(--ig-spacing-8)', alignItems: 'center' }}>
               {sampleColors.map((c) => (
                 <ColorSwatch key={c} $color={c} $size="sm" />
               ))}
             </div>
           </StorybookCard>
           <StorybookCard title="md">
-            <div style={{ display: 'flex', gap: 'var(--ig-space-3)', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: 'var(--ig-spacing-8)', alignItems: 'center' }}>
               {sampleColors.map((c) => (
                 <ColorSwatch key={c} $color={c} $size="md" />
               ))}
@@ -54,14 +54,14 @@ export const Review: Story = {
       <StorybookSection title="Shapes" description="circle (default) / square.">
         <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-list-min), 1fr))">
           <StorybookCard title="circle (default)">
-            <div style={{ display: 'flex', gap: 'var(--ig-space-3)' }}>
+            <div style={{ display: 'flex', gap: 'var(--ig-spacing-8)' }}>
               {sampleColors.map((c) => (
                 <ColorSwatch key={c} $color={c} $size="md" $shape="circle" />
               ))}
             </div>
           </StorybookCard>
           <StorybookCard title="square">
-            <div style={{ display: 'flex', gap: 'var(--ig-space-3)' }}>
+            <div style={{ display: 'flex', gap: 'var(--ig-spacing-8)' }}>
               {sampleColors.map((c) => (
                 <ColorSwatch key={c} $color={c} $size="md" $shape="square" />
               ))}

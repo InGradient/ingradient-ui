@@ -113,8 +113,8 @@ export const ModalHeaderSpacer = styled.div`
 export const ModalHint = styled.div`
   flex-shrink: 0;
   color: var(--ig-color-text-secondary);
-  font-size: var(--ig-text-micro);
-  line-height: var(--ig-text-micro-leading);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   text-align: center;
 `;
 
@@ -174,8 +174,8 @@ export const SyncSummary = styled.div`
   display: flex;
   align-items: center;
   gap: var(--ig-spacing-8);
-  font-size: var(--ig-text-micro);
-  line-height: var(--ig-text-micro-leading);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   color: var(--ig-color-text-muted);
 `;
 

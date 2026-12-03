@@ -5,7 +5,7 @@ import { TextField } from '../inputs'
 import { HelpTooltip } from '../overlays'
 
 const SEARCH_WRAP_STYLE = {
-  marginBottom: 'var(--ig-space-5)',
+  marginBottom: 'var(--ig-spacing-12)',
   maxWidth: 'var(--ig-popup-xs-plus)',
 }
 
@@ -30,12 +30,12 @@ const StyledTable = styled.table`
   width: max-content;
   border-collapse: collapse;
   & th {
-    padding: var(--ig-space-4) var(--ig-space-3);
+    padding: var(--ig-spacing-8) var(--ig-spacing-8);
     box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-strong);
     border-right: var(--ig-border-1px) solid var(--ig-color-border-subtle);
     background: var(--ig-color-surface-raised);
     color: var(--ig-color-text-secondary);
-    font-size: var(--ig-font-size-xs);
+    font-size: var(--ig-text-caption);
     text-align: center;
     vertical-align: bottom;
   }
@@ -45,15 +45,15 @@ const StyledTable = styled.table`
     z-index: var(--ig-z-raised);
   }
   & td {
-    padding: var(--ig-space-3);
+    padding: var(--ig-spacing-8);
     box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle);
     border-right: var(--ig-border-1px) solid var(--ig-color-border-subtle);
     text-align: center;
   }
   & td.row-label {
-    padding: var(--ig-space-4) var(--ig-space-5);
+    padding: var(--ig-spacing-8) var(--ig-spacing-12);
     color: var(--ig-color-text-primary);
-    font-size: var(--ig-font-size-sm);
+    font-size: var(--ig-text-body-sm);
     font-weight: var(--ig-font-weight-semibold);
     white-space: nowrap;
     position: sticky;
@@ -154,7 +154,7 @@ export function PermissionMatrix({
                 {columnGroups.flatMap((group) =>
                   group.columns.map((column) => (
                     <th key={column.key}>
-                      <Inline as="span" gap="var(--ig-space-2)" style={HEADER_CONTENT_STYLE}>
+                      <Inline as="span" gap="var(--ig-spacing-8)" style={HEADER_CONTENT_STYLE}>
                         <span>{column.label}</span>
                         {column.description ? <HelpTooltip text={column.description} /> : null}
                       </Inline>

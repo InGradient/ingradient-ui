@@ -18,14 +18,14 @@ const HOST_STYLE = { position: 'relative', width: 'var(--ig-popup-xs)' } as cons
 const INPUT_STYLE = {
   width: '100%',
   height: 'var(--ig-control-height-md)',
-  padding: '0 var(--ig-space-9)',
+  padding: '0 var(--ig-spacing-20)',
   borderRadius: 'var(--ig-radius-md)',
   border: 'var(--ig-border-1px) solid var(--ig-color-border-subtle)',
   background: 'var(--ig-color-surface-muted)',
   color: 'var(--ig-color-text-primary)',
   boxSizing: 'border-box',
 } as const
-const HINT_STYLE = { color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-font-size-sm)' } as const
+const HINT_STYLE = { color: 'var(--ig-color-text-muted)', fontSize: 'var(--ig-text-body-sm)' } as const
 
 export const Review: Story = {
   args: { side: 'left', children: null },

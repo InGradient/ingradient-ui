@@ -4,13 +4,13 @@ import styled, { css } from 'styled-components'
 export type SelectableListItemVariant = 'flat' | 'card'
 
 const flatStyles = css`
-  padding: var(--ig-space-3) var(--ig-space-7);
+  padding: var(--ig-spacing-8) var(--ig-spacing-16);
   border: none;
   background: transparent;
 `
 
 const cardStyles = css`
-  padding: calc(var(--ig-space-3) - var(--ig-border-1px)) calc(var(--ig-space-4) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px)) calc(var(--ig-spacing-8) - var(--ig-border-1px));
   border: var(--ig-border-1px) solid var(--ig-color-border-subtle);
   background: var(--ig-color-surface-interactive);
 `
@@ -22,12 +22,12 @@ const Root = styled.button<{
 }>`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   width: 100%;
   border-radius: var(--ig-radius-sm);
   color: var(--ig-color-text-primary);
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -60,7 +60,7 @@ const Root = styled.button<{
 const SelectionButton = styled.button`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   flex: 1;
   min-width: 0;
   padding: 0;
@@ -73,7 +73,7 @@ const SelectionButton = styled.button`
   border-radius: var(--ig-radius-sm);
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
   }
 `
 

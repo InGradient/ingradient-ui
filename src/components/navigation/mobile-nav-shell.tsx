@@ -17,8 +17,8 @@ const AppHeader = styled.header`
     height: var(--ig-control-height-2xl);
     z-index: var(--ig-z-dropdown);
     align-items: center;
-    gap: var(--ig-space-3);
-    padding: 0 var(--ig-space-4);
+    gap: var(--ig-spacing-8);
+    padding: 0 var(--ig-spacing-8);
     background: var(--ig-color-surface-header);
     border-bottom: var(--ig-border-1px) solid var(--ig-color-border-subtle);
     backdrop-filter: var(--ig-blur-lg);
@@ -27,7 +27,7 @@ const AppHeader = styled.header`
 
 const HEADER_TITLE_STYLE = {
   flex: 1,
-  fontSize: 'var(--ig-font-size-md)',
+  fontSize: 'var(--ig-text-body)',
   fontWeight: 'var(--ig-font-weight-bold)',
   color: 'var(--ig-color-text-primary)',
 }
@@ -68,21 +68,21 @@ const DrawerPanel = styled.aside<{ $open: boolean }>`
 `
 
 const DRAWER_HEADER_STYLE = {
-  padding: 'var(--ig-space-5) var(--ig-space-6) var(--ig-space-4)',
+  padding: 'var(--ig-spacing-12) var(--ig-spacing-12) var(--ig-spacing-8)',
   borderBottom: 'var(--ig-border-1px) solid var(--ig-color-white-07)',
 }
 
 const DrawerTitleRow = styled.button`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
   color: var(--ig-color-text-primary);
   span {
-    font-size: var(--ig-font-size-md);
+    font-size: var(--ig-text-body);
     font-weight: var(--ig-font-weight-bold);
     max-width: var(--ig-popup-xs);
     overflow: hidden;
@@ -91,20 +91,20 @@ const DrawerTitleRow = styled.button`
   }
 `
 
-const SECTION_STYLE = { padding: 'var(--ig-space-3) var(--ig-space-4)', gap: 'var(--ig-space-2px)' }
+const SECTION_STYLE = { padding: 'var(--ig-spacing-8) var(--ig-spacing-8)', gap: 'var(--ig-spacing-2)' }
 
 const Item = styled.button<{ $active?: boolean }>`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-4);
+  gap: var(--ig-spacing-8);
   height: var(--ig-control-height-2xl);
   width: 100%;
-  padding: 0 var(--ig-space-4);
+  padding: 0 var(--ig-spacing-8);
   border-radius: var(--ig-radius-lg);
   border: none;
   background: ${(p) => (p.$active ? 'var(--ig-color-focus-bg-soft)' : 'none')};
   color: ${(p) => (p.$active ? 'var(--ig-color-accent-soft)' : 'var(--ig-color-text-muted)')};
-  font-size: var(--ig-font-size-md);
+  font-size: var(--ig-text-body);
   font-weight: var(--ig-font-weight-medium);
   text-align: left;
   cursor: pointer;
@@ -119,18 +119,18 @@ const Item = styled.button<{ $active?: boolean }>`
 const DIVIDER_STYLE = {
   height: 'var(--ig-space-1px)',
   background: 'var(--ig-color-white-07)',
-  margin: 'var(--ig-space-1) var(--ig-space-4)',
+  margin: 'var(--ig-spacing-4) var(--ig-spacing-8)',
 }
 
 const BADGE_STYLE = {
   marginLeft: 'auto',
   minWidth: iconSizeNumbers.xl,
   height: iconSizeNumbers.xl,
-  padding: '0 var(--ig-space-2)',
+  padding: '0 var(--ig-spacing-8)',
   borderRadius: 'var(--ig-radius-pill)',
   background: 'var(--ig-color-danger)',
   color: 'var(--ig-color-text-primary)',
-  fontSize: 'var(--ig-font-size-2xs)',
+  fontSize: 'var(--ig-text-micro)',
   fontWeight: 'var(--ig-font-weight-bold)',
   display: 'flex' as const,
   alignItems: 'center' as const,
@@ -238,7 +238,7 @@ export function MobileNavShell({
         <IconButton variant="secondary" type="button" aria-label="Open menu" onClick={onOpen}>
           {hamburgerIcon ?? <Menu size={iconSizeNumbers['2xl']} />}
         </IconButton>
-        <Inline gap="var(--ig-space-2px)" style={HEADER_TITLE_STYLE}>
+        <Inline gap="var(--ig-spacing-2)" style={HEADER_TITLE_STYLE}>
           {appHeaderBrand}
           {appHeaderTitle}
         </Inline>

@@ -11,11 +11,11 @@ const PANEL_STYLE = {
 
 const HEADER_ROW_STYLE = {
   minHeight: 'var(--ig-layout-sidebar-header)',
-  padding: '0 var(--ig-space-7)',
+  padding: '0 var(--ig-spacing-16)',
 }
 
 const SECTION_BODY_STYLE = {
-  padding: '0 var(--ig-space-7) var(--ig-space-7)',
+  padding: '0 var(--ig-spacing-16) var(--ig-spacing-16)',
 }
 
 const Section = styled.section`
@@ -54,11 +54,11 @@ export function SidePanelLayout({ sections, ariaLabel, className, headingLevel =
     <Stack as="aside" aria-label={ariaLabel} gap="var(--ig-space-0)" className={className} style={PANEL_STYLE}>
       {sections.map((s, i) => (
         <Section key={i}>
-          <Inline justify="space-between" gap="var(--ig-space-3px)" style={HEADER_ROW_STYLE}>
-            <Text as={HEADING_TAGS[headingLevel]} size="var(--ig-font-size-md)" weight="semibold">{s.title}</Text>
+          <Inline justify="space-between" gap="var(--ig-spacing-4)" style={HEADER_ROW_STYLE}>
+            <Text as={HEADING_TAGS[headingLevel]} size="var(--ig-text-body)" weight="semibold">{s.title}</Text>
             {s.headerActions}
           </Inline>
-          <Stack gap="var(--ig-space-3px)" style={SECTION_BODY_STYLE}>{s.body}</Stack>
+          <Stack gap="var(--ig-spacing-4)" style={SECTION_BODY_STYLE}>{s.body}</Stack>
         </Section>
       ))}
     </Stack>

@@ -44,11 +44,11 @@ export const Review: Story = {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                padding: 'var(--ig-space-5) var(--ig-space-6)',
+                padding: 'var(--ig-spacing-12) var(--ig-spacing-12)',
                 background: 'var(--ig-color-surface-raised)',
                 border: '1px solid var(--ig-color-border-subtle)',
                 borderRadius: 'var(--ig-radius-md)',
-                gap: 'var(--ig-space-4)',
+                gap: 'var(--ig-spacing-8)',
               }}
             >
               <strong style={{ color: 'var(--ig-color-text-primary)' }}>Dataset settings</strong>

@@ -24,7 +24,7 @@ export const Overview: Story = {
   render: () => (
     <StorybookPage title="Annotation SVG primitives" description="These primitives own SVG geometry only. Colors use theme tokens so the same examples remain meaningful in light and dark mode.">
       <StorybookSection title="Combined annotation" description="Bounding boxes, resize handles, labels, and point annotations share one coordinate space.">
-        <Stack gap="var(--ig-space-4)"><AnnotationCanvas label="Combined annotation primitive preview">
+        <Stack gap="var(--ig-spacing-8)"><AnnotationCanvas label="Combined annotation primitive preview">
           <SvgBboxRect x={120} y={72} w={220} h={150} color="var(--ig-color-accent)" fillOpacity={0.16} strokeWidth={3} vectorEffect="non-scaling-stroke" />
           <SvgShapeHandle cx={120} cy={72} rx={6} color="var(--ig-color-accent)" strokeWidth={2} vectorEffect="non-scaling-stroke" />
           <SvgShapeHandle cx={340} cy={72} rx={6} color="var(--ig-color-accent)" strokeWidth={2} vectorEffect="non-scaling-stroke" />

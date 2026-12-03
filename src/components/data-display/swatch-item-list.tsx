@@ -37,8 +37,8 @@ export function SwatchItemList({ items, onRemove, onHover, removeIcon, className
         leading: <ColorSwatch $color={it.color} $size="xs" />,
         content: (
           <>
-            <Text size="var(--ig-font-size-sm)" title={it.label} style={LABEL_STYLE}>{it.label}</Text>
-            {typeof it.count === 'number' ? <Text size="var(--ig-font-size-xs)" tone="muted" tabularNums>{it.count}</Text> : null}
+            <Text size="var(--ig-text-body-sm)" title={it.label} style={LABEL_STYLE}>{it.label}</Text>
+            {typeof it.count === 'number' ? <Text size="var(--ig-text-caption)" tone="muted" tabularNums>{it.count}</Text> : null}
           </>
         ),
       }))}

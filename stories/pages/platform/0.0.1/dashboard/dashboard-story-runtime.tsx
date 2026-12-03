@@ -21,7 +21,7 @@ export interface DashboardStoryArgs extends DashboardStoryActions {
 const EmptyState = styled.div`
   ${stateTitleText}
   ${stateCenteredLayout}
-  padding: var(--ig-space-7);
+  padding: var(--ig-spacing-16);
 `
 
 function toIso(value: Date | undefined) {

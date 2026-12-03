@@ -65,9 +65,9 @@ export const Review: Story = {
             <InteractiveList defaultOpen initial={new Set(['alice@example.com', 'carol@example.com'])} />
           </StorybookCard>
           <StorybookCard title="Empty" subtitle="users=[] → 미렌더">
-            <div style={{ width: 280, padding: 'var(--ig-space-3)', border: '1px dashed var(--ig-color-border-subtle)', borderRadius: 'var(--ig-radius-sm)' }}>
+            <div style={{ width: 280, padding: 'var(--ig-spacing-8)', border: '1px dashed var(--ig-color-border-subtle)', borderRadius: 'var(--ig-radius-sm)' }}>
               <UserPoolList users={[]} selectedIds={new Set()} onToggle={() => undefined} />
-              <span style={{ fontSize: 'var(--ig-font-size-xs)', color: 'var(--ig-color-text-muted)' }}>
+              <span style={{ fontSize: 'var(--ig-text-caption)', color: 'var(--ig-color-text-muted)' }}>
                 (no render — wrapper 점선만 표시)
               </span>
             </div>

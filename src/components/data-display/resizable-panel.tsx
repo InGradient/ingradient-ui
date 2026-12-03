@@ -19,8 +19,8 @@ const Handle = styled.div<{ $direction: 'horizontal' | 'vertical' }>`
   flex-shrink: 0;
   ${(p) =>
     p.$direction === 'horizontal'
-      ? 'width: var(--ig-space-1); cursor: col-resize;'
-      : 'height: var(--ig-space-1); cursor: row-resize;'}
+      ? 'width: var(--ig-spacing-4); cursor: col-resize;'
+      : 'height: var(--ig-spacing-4); cursor: row-resize;'}
   background: transparent;
   transition: background var(--ig-motion-fast);
   &:hover, &:active {

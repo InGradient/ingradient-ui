@@ -68,7 +68,7 @@ export const Review: Story = {
                 selected={false}
                 thumbnailUrl={thumbnailUrl}
                 renderCellFooter={() => (
-                  <span style={{ fontSize: 'var(--ig-font-size-xs)', color: 'var(--ig-color-text-muted)' }}>
+                  <span style={{ fontSize: 'var(--ig-text-caption)', color: 'var(--ig-color-text-muted)' }}>
                     wafer-line-a-batch-04.jpg
                   </span>
                 )}
@@ -104,7 +104,7 @@ export const Review: Story = {
                 )}
                 renderCellTopRight={() => <Badge $tone="success">Labeled</Badge>}
                 renderCellFooter={() => (
-                  <span style={{ fontSize: 'var(--ig-font-size-xs)', color: 'var(--ig-color-text-muted)' }}>
+                  <span style={{ fontSize: 'var(--ig-text-caption)', color: 'var(--ig-color-text-muted)' }}>
                     256 × 256 · 184 KB
                   </span>
                 )}

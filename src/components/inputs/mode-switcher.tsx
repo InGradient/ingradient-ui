@@ -14,13 +14,13 @@ const Row = styled.div<{ $size: 'sm' | 'md'; $shape: 'rounded' | 'pill' }>`
 const OptionBtn = styled.button<{ $active: boolean; $size: 'sm' | 'md' }>`
   display: inline-flex;
   align-items: center;
-  gap: var(--ig-space-2);
-  padding: ${(p) => (p.$size === 'sm' ? 'var(--ig-space-1) var(--ig-space-3)' : 'var(--ig-space-2) var(--ig-space-4)')};
+  gap: var(--ig-spacing-8);
+  padding: ${(p) => (p.$size === 'sm' ? 'var(--ig-spacing-4) var(--ig-spacing-8)' : 'var(--ig-spacing-8) var(--ig-spacing-8)')};
   border: none;
   background: ${(p) => (p.$active ? 'var(--ig-color-accent-soft-surface)' : 'transparent')};
   color: ${(p) => (p.$active ? 'var(--ig-color-accent)' : 'var(--ig-color-text-muted)')};
-  font-size: ${(p) => (p.$size === 'sm' ? 'var(--ig-font-size-2xs)' : 'var(--ig-font-size-xs)')};
-  line-height: ${(p) => (p.$size === 'sm' ? 'var(--ig-leading-2xs)' : 'var(--ig-leading-xs)')};
+  font-size: ${(p) => (p.$size === 'sm' ? 'var(--ig-text-micro)' : 'var(--ig-text-caption)')};
+  line-height: ${(p) => (p.$size === 'sm' ? 'var(--ig-text-micro-leading)' : 'var(--ig-text-caption-leading)')};
   font-weight: ${(p) => (p.$active ? 'var(--ig-font-weight-semibold)' : 'var(--ig-font-weight-regular)')};
   cursor: pointer;
   white-space: nowrap;

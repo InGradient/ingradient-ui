@@ -15,14 +15,14 @@ export function StatCard({
   meta?: React.ReactNode
 }) {
   return (
-    <Card elevation="card" radius="var(--ig-radius-xl)" padding="var(--ig-space-8)">
-      <Stack gap="var(--ig-space-3px)">
+    <Card elevation="card" radius="var(--ig-radius-xl)" padding="var(--ig-spacing-16)">
+      <Stack gap="var(--ig-spacing-4)">
         <ActionBar>
-          <Text size="var(--ig-font-size-xs)" tone="soft" uppercase letterSpacing="wide">{label}</Text>
+          <Text size="var(--ig-text-caption)" tone="soft" uppercase letterSpacing="wide">{label}</Text>
           {meta}
         </ActionBar>
-        <Text size="var(--ig-font-size-3xl)" weight="black">{value}</Text>
-        {hint ? <Text size="var(--ig-font-size-sm)" tone="muted">{hint}</Text> : null}
+        <Text size="var(--ig-text-title)" weight="black">{value}</Text>
+        {hint ? <Text size="var(--ig-text-body-sm)" tone="muted">{hint}</Text> : null}
       </Stack>
     </Card>
   )

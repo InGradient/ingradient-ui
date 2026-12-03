@@ -16,20 +16,20 @@ export const StyledTable = styled.table`
 
 export const Th = styled.th<{ $numeric?: boolean }>`
   text-align: ${(p) => (p.$numeric ? 'right' : 'left')};
-  padding: var(--ig-space-4) var(--ig-space-5);
+  padding: var(--ig-spacing-8) var(--ig-spacing-12);
   color: var(--ig-color-text-muted);
-  font-size: var(--ig-font-size-xs);
-  line-height: var(--ig-leading-xs);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   font-weight: var(--ig-font-weight-medium);
   box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle);
 `
 
 export const Td = styled.td<{ $numeric?: boolean; $muted?: boolean; $mono?: boolean }>`
-  padding: var(--ig-space-5);
+  padding: var(--ig-spacing-12);
   color: ${(p) => (p.$muted ? 'var(--ig-color-text-muted)' : 'var(--ig-color-text-secondary)')};
   box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle);
   ${(p) => p.$numeric && 'text-align: right; font-variant-numeric: tabular-nums;'}
-  ${(p) => p.$mono && 'font-family: var(--ig-font-mono); font-size: var(--ig-font-size-xs); line-height: var(--ig-leading-xs);'}
+  ${(p) => p.$mono && 'font-family: var(--ig-font-mono); font-size: var(--ig-text-caption); line-height: var(--ig-text-caption-leading);'}
 `
 
 export const Tfoot = styled.tfoot`
@@ -41,8 +41,8 @@ export const Tfoot = styled.tfoot`
   }
 `
 
-export const DragTh = styled(Th)`width: var(--ig-control-height-md); padding: var(--ig-space-4) var(--ig-space-2);`
-export const DragTd = styled(Td)`width: var(--ig-control-height-md); padding: var(--ig-space-3) var(--ig-space-2);`
+export const DragTh = styled(Th)`width: var(--ig-control-height-md); padding: var(--ig-spacing-8) var(--ig-spacing-8);`
+export const DragTd = styled(Td)`width: var(--ig-control-height-md); padding: var(--ig-spacing-8) var(--ig-spacing-8);`
 
 export const VisuallyHidden = styled.span`
   position: absolute;

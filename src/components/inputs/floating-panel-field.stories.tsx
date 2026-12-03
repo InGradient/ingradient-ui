@@ -16,14 +16,14 @@ type Story = StoryObj<typeof meta>
 
 const PANEL_STYLE = {
   width: 'var(--ig-popup-md)',
-  padding: 'var(--ig-space-5)',
+  padding: 'var(--ig-spacing-12)',
   background: 'var(--ig-color-surface-raised)',
   border: 'var(--ig-border-1px) solid var(--ig-color-border-subtle)',
   borderRadius: 'var(--ig-radius-md)',
   boxShadow: 'var(--ig-shadow-menu)',
   zIndex: 'var(--ig-z-popover)',
   color: 'var(--ig-color-text-secondary)',
-  fontSize: 'var(--ig-font-size-sm)',
+  fontSize: 'var(--ig-text-body-sm)',
 } as const
 
 function Demo() {

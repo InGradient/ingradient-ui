@@ -18,7 +18,7 @@ export const Success: Story = { args: { status: 'success' } }
 export const AllStates: Story = {
   args: { status: 'success' },
   render: () => (
-    <Inline gap="var(--ig-space-4)" align="center">
+    <Inline gap="var(--ig-spacing-8)" align="center">
       {(['success', 'warning', 'failed', 'running', 'skipped', 'unknown', 'pending'] as StatusKind[])
         .map((status) => <StatusIcon key={status} status={status} />)}
     </Inline>

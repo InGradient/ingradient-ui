@@ -8,7 +8,7 @@ import { SelectableListItem } from './selectable-list-item'
 
 const LIST_STYLE = {
   listStyle: 'none' as const,
-  margin: 'var(--ig-space-2) 0 0',
+  margin: 'var(--ig-spacing-8) 0 0',
   padding: 0,
   maxHeight: 'var(--ig-popup-xs)',
   overflowY: 'auto' as const,
@@ -77,9 +77,9 @@ export function UserPoolList({
                 onMouseLeave={() => onHover?.(null)}
                 style={active ? undefined : ROW_INACTIVE_STYLE}
               >
-                <Inline as="span" gap="var(--ig-space-3px)" style={ROW_CONTENT_STYLE}>
+                <Inline as="span" gap="var(--ig-spacing-4)" style={ROW_CONTENT_STYLE}>
                   <User size={iconSizeNumbers.sm} />
-                  <Text as="span" size="var(--ig-font-size-sm)" title={user.tooltip ?? user.label} style={ROW_TEXT_STYLE}>{user.label}</Text>
+                  <Text as="span" size="var(--ig-text-body-sm)" title={user.tooltip ?? user.label} style={ROW_TEXT_STYLE}>{user.label}</Text>
                 </Inline>
               </SelectableListItem>
             )

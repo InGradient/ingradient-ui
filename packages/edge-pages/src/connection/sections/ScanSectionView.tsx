@@ -9,8 +9,8 @@ import {
 import type { ScanSectionViewProps, GigEDevice, USBDevice, NicBadge } from '../types'
 
 const SubTitle = styled.div`
-  font-size: var(--ig-text-micro);
-  line-height: var(--ig-text-micro-leading);
+  font-size: var(--ig-text-caption);
+  line-height: var(--ig-text-caption-leading);
   font-weight: var(--ig-font-weight-semibold);
   text-transform: uppercase;
   letter-spacing: var(--ig-letter-spacing-normal);
@@ -44,7 +44,7 @@ export function ScanSectionView(props: ScanSectionViewProps): JSX.Element {
           {isLoading ? <Spinner size="sm" tone="muted" /> : <RefreshIcon size={iconSizeNumbers.sm} />}
           {isLoading ? labels.scanning : labels.scan}
         </Button>
-        <Text size="var(--ig-text-micro)" tone="soft">{labels.scanHint}</Text>
+        <Text size="var(--ig-text-caption)" tone="soft">{labels.scanHint}</Text>
       </Inline>
 
       {!isScanning && discoveredDevices.length > 0 && (

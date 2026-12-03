@@ -25,10 +25,10 @@ export const Review: Story = {
         <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-sm), 1fr))">
           <StorybookCard title="Plain content" subtitle="title + description">
             <PopoverCard>
-              <div style={{ fontSize: 'var(--ig-font-size-sm)', fontWeight: 'var(--ig-font-weight-semibold)', marginBottom: 'var(--ig-space-2)' }}>
+              <div style={{ fontSize: 'var(--ig-text-body-sm)', fontWeight: 'var(--ig-font-weight-semibold)', marginBottom: 'var(--ig-spacing-8)' }}>
                 Quick tip
               </div>
-              <div style={{ fontSize: 'var(--ig-font-size-xs)', color: 'var(--ig-color-text-muted)' }}>
+              <div style={{ fontSize: 'var(--ig-text-caption)', color: 'var(--ig-color-text-muted)' }}>
                 Use Cmd+K to open the global search palette.
               </div>
             </PopoverCard>
@@ -67,7 +67,7 @@ export const Review: Story = {
         <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-md), 1fr))">
           <StorybookCard title="Profile preview" subtitle="hover preview pattern">
             <HoverCard>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--ig-space-3)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--ig-spacing-8)' }}>
                 <div
                   style={{
                     width: 40,
@@ -77,13 +77,13 @@ export const Review: Story = {
                   }}
                 />
                 <div>
-                  <div style={{ fontSize: 'var(--ig-font-size-sm)', fontWeight: 'var(--ig-font-weight-semibold)' }}>Jane Doe</div>
-                  <div style={{ fontSize: 'var(--ig-font-size-xs)', color: 'var(--ig-color-text-muted)' }}>
+                  <div style={{ fontSize: 'var(--ig-text-body-sm)', fontWeight: 'var(--ig-font-weight-semibold)' }}>Jane Doe</div>
+                  <div style={{ fontSize: 'var(--ig-text-caption)', color: 'var(--ig-color-text-muted)' }}>
                     jane@example.com
                   </div>
                 </div>
               </div>
-              <div style={{ fontSize: 'var(--ig-font-size-xs)', color: 'var(--ig-color-text-secondary)' }}>
+              <div style={{ fontSize: 'var(--ig-text-caption)', color: 'var(--ig-color-text-secondary)' }}>
                 ML engineer · joined 2024-09 · 142 datasets labeled
               </div>
             </HoverCard>
@@ -100,11 +100,11 @@ function MenuItem({ children, $danger }: { children: React.ReactNode; $danger?: 
       type="button"
       style={{
         width: '100%',
-        padding: 'var(--ig-space-3) var(--ig-space-4)',
+        padding: 'var(--ig-spacing-8) var(--ig-spacing-8)',
         background: 'none',
         border: 'none',
         textAlign: 'left',
-        fontSize: 'var(--ig-font-size-sm)',
+        fontSize: 'var(--ig-text-body-sm)',
         color: $danger ? 'var(--ig-color-danger)' : 'var(--ig-color-text-primary)',
         cursor: 'pointer',
         borderRadius: 'var(--ig-radius-sm)',
@@ -147,7 +147,7 @@ function AnchoredMenuPopoverDemo() {
         }}
         style={{
           alignSelf: 'flex-start',
-          padding: 'var(--ig-space-2) var(--ig-space-5)',
+          padding: 'var(--ig-spacing-8) var(--ig-spacing-12)',
           fontSize: 13,
           borderRadius: 6,
           border: '1px solid var(--ig-color-border-subtle)',

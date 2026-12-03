@@ -52,8 +52,8 @@ export type ProgressTone = keyof typeof TONE_FILL
 export type ProgressSize = 'sm' | 'md'
 
 const TRACK_HEIGHT: Record<ProgressSize, string> = {
-  sm: 'var(--ig-space-3px)',
-  md: 'var(--ig-space-3)',
+  sm: 'var(--ig-spacing-4)',
+  md: 'var(--ig-spacing-8)',
 }
 
 export const ProgressTrack = styled.div<{ $size: ProgressSize }>`

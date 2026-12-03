@@ -7,12 +7,12 @@ export type TextareaVariant = 'default' | 'monospace'
 const variantStyles = {
   default: css`
     font-family: inherit;
-    font-size: var(--ig-font-size-sm);
+    font-size: var(--ig-text-body-sm);
     line-height: var(--ig-text-body-sm-leading);
   `,
   monospace: css`
     font-family: var(--ig-font-mono);
-    font-size: var(--ig-font-size-2xs);
+    font-size: var(--ig-text-micro);
     line-height: var(--ig-text-caption-leading);
   `,
 }

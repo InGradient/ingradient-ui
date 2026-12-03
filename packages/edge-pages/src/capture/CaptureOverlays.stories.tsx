@@ -25,7 +25,7 @@ function OverlayOnImage({ state, reason }: { state: DerivedCalcState; reason?: s
     <div style={{
       position: 'relative', height: 280,
       display: 'grid', placeItems: 'center',
-      background: 'var(--ig-color-surface-sunken)', color: 'var(--ig-color-text-muted)',
+      background: 'var(--ig-color-surface-muted)', color: 'var(--ig-color-text-muted)',
     }}>
       촬영 이미지 자리
       <DerivedCalculateOverlayView

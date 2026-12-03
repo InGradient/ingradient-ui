@@ -51,7 +51,7 @@ export const Review: Story = {
         >
           <StorybookGrid columns="repeat(auto-fit, minmax(var(--ig-popup-sm), 1fr))">
             <StorybookCard title="Active thread" subtitle="comments + composer">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-7)' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-16)' }}>
                 <CommentThread>
                   {comments.map((comment) => (
                     <CommentItem
@@ -82,7 +82,7 @@ export const Review: Story = {
               </div>
             </StorybookCard>
             <StorybookCard title="Empty thread" subtitle="no comments yet">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-space-7)' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ig-spacing-16)' }}>
                 <CommentThread>{null}</CommentThread>
                 <CommentInput
                   value=""

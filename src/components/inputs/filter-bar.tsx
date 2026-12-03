@@ -5,7 +5,7 @@ import { TextButton } from './text-button'
 const Bar = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   flex-wrap: wrap;
 `
 

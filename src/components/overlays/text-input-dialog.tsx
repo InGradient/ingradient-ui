@@ -3,7 +3,7 @@ import { Button } from '../inputs/button'
 import { TextField } from '../inputs/text-fields'
 import { DialogShell } from './dialog-shell'
 
-const INPUT_STYLE = { marginBottom: 'var(--ig-space-7)' }
+const INPUT_STYLE = { marginBottom: 'var(--ig-spacing-16)' }
 
 export interface TextInputDialogProps {
   open: boolean

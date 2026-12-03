@@ -13,8 +13,8 @@ export interface InfoSectionProps {
  */
 export function InfoSection({ title, children, className }: InfoSectionProps) {
   return (
-    <Stack as="section" gap="var(--ig-space-3px)" className={className}>
-      <Text as="h3" tone="muted" size="var(--ig-font-size-xs)" weight="semibold" uppercase letterSpacing="normal">{title}</Text>
+    <Stack as="section" gap="var(--ig-spacing-4)" className={className}>
+      <Text as="h3" tone="muted" size="var(--ig-text-caption)" weight="semibold" uppercase letterSpacing="normal">{title}</Text>
       {children}
     </Stack>
   )

@@ -13,7 +13,7 @@ const FIXED_TOP_STYLE = { flexShrink: 0 }
 const GROW_SECTION_STYLE = {
   flex: '1 1 0',
   overflowY: 'auto' as const,
-  padding: 'var(--ig-space-5)',
+  padding: 'var(--ig-spacing-12)',
   boxShadow: 'inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle)',
 }
 
@@ -21,8 +21,8 @@ const FixedSection = styled.div`
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--ig-space-3);
-  padding: var(--ig-space-5);
+  gap: var(--ig-spacing-8);
+  padding: var(--ig-spacing-12);
   box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle);
   &:last-child {
     border-bottom: none;
@@ -55,8 +55,8 @@ export function DetailPanelSidebar({
     <Stack as="div" gap="var(--ig-space-0)" className={className} style={SIDEBAR_ROOT_STYLE}>
       <Box style={FIXED_TOP_STYLE}>{headerSlot}</Box>
       {bodySlot ? (
-        <Stack gap="var(--ig-space-3px)" tabIndex={0} style={GROW_SECTION_STYLE}>
-          <Text size="var(--ig-font-size-sm)" weight="semibold" tone="muted" uppercase letterSpacing="normal">{bodySectionTitle}</Text>
+        <Stack gap="var(--ig-spacing-4)" tabIndex={0} style={GROW_SECTION_STYLE}>
+          <Text size="var(--ig-text-body-sm)" weight="semibold" tone="muted" uppercase letterSpacing="normal">{bodySectionTitle}</Text>
           {bodySlot}
         </Stack>
       ) : null}

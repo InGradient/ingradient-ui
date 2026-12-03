@@ -22,14 +22,14 @@ const Root = styled.div<{ $variant: MediaOverlayVariant }>`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--ig-space-3);
+  gap: var(--ig-spacing-8);
   pointer-events: none;
   ${(p) => overlayVariantStyles[p.$variant]}
 `
 
 const Label = styled.span`
-  font-size: var(--ig-font-size-2xs);
-  line-height: var(--ig-leading-2xs);
+  font-size: var(--ig-text-micro);
+  line-height: var(--ig-text-micro-leading);
   font-weight: var(--ig-font-weight-medium);
   text-transform: uppercase;
   letter-spacing: var(--ig-letter-spacing-wide);

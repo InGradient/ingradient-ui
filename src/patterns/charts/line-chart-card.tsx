@@ -20,6 +20,11 @@ const SrOnly = styled.div`
   border: 0;
 `
 
+/** Right margin leaves room for the last X label, which Recharts centres on the plot edge and would otherwise clip. */
+const CHART_MARGIN = { top: 8, right: 16, bottom: 4, left: 4 }
+const FIT_Y_DOMAIN: ['auto', 'auto'] = ['auto', 'auto']
+const FIT_Y_PADDING = { top: 8, bottom: 8 }
+
 export function LineChartCard<T extends Record<string, string | number>>({
   title,
   description,
@@ -33,6 +38,7 @@ export function LineChartCard<T extends Record<string, string | number>>({
   secondaryAxisKeys,
   tooltipContent,
   headerExtra,
+  fitY = false,
 }: {
   title?: string
   description?: string
@@ -47,6 +53,8 @@ export function LineChartCard<T extends Record<string, string | number>>({
   secondaryAxisKeys?: string[]
   tooltipContent?: React.ReactElement
   headerExtra?: React.ReactNode
+  /** Scale the Y axis to the data's lowest and highest values instead of starting at 0, with room above and below the lines. */
+  fitY?: boolean
 }) {
   const legend = (
     <ChartLegend
@@ -76,6 +84,7 @@ export function LineChartCard<T extends Record<string, string | number>>({
               width={width}
               height={chartHeight}
               data={data}
+              margin={CHART_MARGIN}
               onClick={onPointClick ? (state: any) => { if (state?.activePayload?.[0]) onPointClick(state.activePayload[0].payload as T, state.activeTooltipIndex ?? 0) } : undefined}
             >
               <CartesianGrid stroke="var(--ig-color-chart-grid)" strokeDasharray="3 3" />
@@ -86,7 +95,8 @@ export function LineChartCard<T extends Record<string, string | number>>({
                   <YAxis yAxisId="right" orientation="right" stroke="var(--ig-color-text-soft)" tick={chartAxisTick} tickLine={false} axisLine={false} />
                 </>
               ) : (
-                <YAxis stroke="var(--ig-color-text-soft)" tick={chartAxisTick} tickLine={false} axisLine={false} />
+                <YAxis stroke="var(--ig-color-text-soft)" tick={chartAxisTick} tickLine={false} axisLine={false}
+                  domain={fitY ? FIT_Y_DOMAIN : undefined} padding={fitY ? FIT_Y_PADDING : undefined} />
               )}
               <Tooltip
                 content={tooltipContent ?? <ChartTooltipContent />}

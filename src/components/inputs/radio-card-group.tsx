@@ -5,13 +5,13 @@ export type RadioCardGroupOrientation = 'vertical' | 'horizontal'
 const Stack = styled.div<{ $orientation: RadioCardGroupOrientation }>`
   display: flex;
   flex-direction: ${(p) => (p.$orientation === 'horizontal' ? 'row' : 'column')};
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
 `
 
 const OptionBtn = styled.button<{ $active: boolean; $orientation: RadioCardGroupOrientation }>`
   width: ${(p) => (p.$orientation === 'horizontal' ? 'auto' : '100%')};
   ${(p) => (p.$orientation === 'horizontal' ? 'flex: 1;' : '')}
-  padding: calc(var(--ig-space-3) - var(--ig-border-1px)) calc(var(--ig-space-5) - var(--ig-border-1px));
+  padding: calc(var(--ig-spacing-8) - var(--ig-border-1px)) calc(var(--ig-spacing-12) - var(--ig-border-1px));
   text-align: ${(p) => (p.$orientation === 'horizontal' ? 'center' : 'left')};
   border-radius: var(--ig-radius-md);
   border: var(--ig-border-1px) solid
@@ -19,8 +19,8 @@ const OptionBtn = styled.button<{ $active: boolean; $orientation: RadioCardGroup
   background: ${(p) =>
     p.$active ? 'var(--ig-color-accent-soft-surface)' : 'var(--ig-color-surface-muted)'};
   color: ${(p) => (p.$active ? 'var(--ig-color-accent)' : 'var(--ig-color-text-primary)')};
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   font-weight: ${(p) => (p.$active ? 'var(--ig-font-weight-semibold)' : 'var(--ig-font-weight-regular)')};
   font-family: inherit;
   cursor: pointer;

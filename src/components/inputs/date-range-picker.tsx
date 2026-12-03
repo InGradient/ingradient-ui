@@ -8,23 +8,23 @@ import { SmallText } from '../feedback/status'
 
 const Popover = styled(MenuPopover)`
   position: absolute;
-  top: calc(100% + var(--ig-space-4));
+  top: calc(100% + var(--ig-spacing-8));
   right: 0;
   z-index: var(--ig-z-overlay);
   width: min(var(--ig-popup-lg), calc(100vw - var(--ig-control-height-mid-plus)));
-  padding: var(--ig-space-7);
+  padding: var(--ig-spacing-16);
   border-radius: var(--ig-radius-2xl);
 `
 
 const PRESET_BTN_STYLE = {
-  padding: 'var(--ig-space-2) var(--ig-space-4)',
-  fontSize: 'var(--ig-font-size-xs)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-8)',
+  fontSize: 'var(--ig-text-caption)',
   fontWeight: 'var(--ig-font-weight-semibold)',
 }
 
 const Calendar = styled.div`
   ${calendarNavigation}
-  padding: var(--ig-space-5);
+  padding: var(--ig-spacing-12);
   border-radius: var(--ig-radius-xl);
   background: linear-gradient(180deg, var(--ig-color-surface-calendar-top) 0%, var(--ig-color-surface-calendar-bottom) 100%);
   border: var(--ig-border-1px) solid var(--ig-color-white-06);
@@ -37,20 +37,20 @@ const Calendar = styled.div`
   .rdp-months { justify-content: center; }
   .rdp-month { width: 100%; }
   .rdp-caption_label {
-    font-size: var(--ig-font-size-md);
+    font-size: var(--ig-text-body);
     font-weight: var(--ig-font-weight-bold);
     color: var(--ig-color-text-primary);
   }
-  .rdp-day { padding: 0; width: var(--ig-control-height-sm); height: var(--ig-control-height-sm); border-radius: var(--ig-radius-sm); font-size: var(--ig-font-size-sm); color: var(--ig-color-text-secondary); }
+  .rdp-day { padding: 0; width: var(--ig-control-height-sm); height: var(--ig-control-height-sm); border-radius: var(--ig-radius-sm); font-size: var(--ig-text-body-sm); color: var(--ig-color-text-secondary); }
   .rdp-day_button { width: var(--ig-control-height-sm); height: var(--ig-control-height-sm); border-radius: var(--ig-radius-sm); }
 
   ${calendarDayStates}
 `
 
-const HEADER_STYLE = { marginBottom: 'var(--ig-space-6)' }
-const PRESET_ROW_STYLE = { marginBottom: 'var(--ig-space-6)' }
-const SUMMARY_STYLE = { marginTop: 'var(--ig-space-5)' }
-const FOOTER_STYLE = { marginTop: 'var(--ig-space-6)' }
+const HEADER_STYLE = { marginBottom: 'var(--ig-spacing-12)' }
+const PRESET_ROW_STYLE = { marginBottom: 'var(--ig-spacing-12)' }
+const SUMMARY_STYLE = { marginTop: 'var(--ig-spacing-12)' }
+const FOOTER_STYLE = { marginTop: 'var(--ig-spacing-12)' }
 
 export type DateRangePickerValue = Date | DateRange | undefined
 
@@ -106,13 +106,13 @@ export function DateRangePicker({
   return (
     <Popover className={className} role="dialog" aria-label={typeof title === 'string' ? title : undefined}>
       {(title || subtitle) ? (
-        <Stack gap="var(--ig-space-2px)" style={HEADER_STYLE}>
-          {title ? <Text size="var(--ig-font-size-sm)" weight="bold">{title}</Text> : null}
-          {subtitle ? <Text size="var(--ig-font-size-xs)" tone="soft">{subtitle}</Text> : null}
+        <Stack gap="var(--ig-spacing-2)" style={HEADER_STYLE}>
+          {title ? <Text size="var(--ig-text-body-sm)" weight="bold">{title}</Text> : null}
+          {subtitle ? <Text size="var(--ig-text-caption)" tone="soft">{subtitle}</Text> : null}
         </Stack>
       ) : null}
       {presets && presets.length > 0 ? (
-        <Inline gap="var(--ig-space-3px)" wrap="wrap" style={PRESET_ROW_STYLE}>
+        <Inline gap="var(--ig-spacing-4)" wrap="wrap" style={PRESET_ROW_STYLE}>
           {presets.map((p) => (
             <Button
               key={p.id}
@@ -148,11 +148,11 @@ export function DateRangePicker({
           />
         )}
       </Calendar>
-      {summaryLabel ? <Text size="var(--ig-font-size-xs)" tone="soft" style={SUMMARY_STYLE}>{summaryLabel}</Text> : null}
+      {summaryLabel ? <Text size="var(--ig-text-caption)" tone="soft" style={SUMMARY_STYLE}>{summaryLabel}</Text> : null}
       {(footerHint || onApply || onReset) ? (
-        <Inline justify="space-between" gap="var(--ig-space-1)" style={FOOTER_STYLE}>
+        <Inline justify="space-between" gap="var(--ig-spacing-4)" style={FOOTER_STYLE}>
           {footerHint ? <SmallText>{footerHint}</SmallText> : <span />}
-          <Inline gap="var(--ig-space-3px)">
+          <Inline gap="var(--ig-spacing-4)">
             {onReset ? (
               <Button type="button" variant="secondary" size="sm" onClick={onReset} style={PRESET_BTN_STYLE}>
                 Reset

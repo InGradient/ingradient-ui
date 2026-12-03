@@ -5,13 +5,13 @@ export const controlField = css`
   min-width: 0;
   box-sizing: border-box;
   height: var(--ig-control-height-md);
-  padding: 0 var(--ig-space-5);
+  padding: 0 var(--ig-spacing-12);
   border-radius: var(--ig-radius-md);
   border: var(--ig-border-1px) solid var(--ig-color-border-strong);
   background: var(--ig-color-surface-muted);
   color: var(--ig-color-text-primary);
-  font-size: var(--ig-font-size-md);
-  line-height: var(--ig-leading-md);
+  font-size: var(--ig-text-body);
+  line-height: var(--ig-text-body-leading);
   transition:
     border-color var(--ig-motion-fast),
     box-shadow var(--ig-motion-fast),
@@ -40,19 +40,19 @@ export const controlField = css`
      render n rows at n × 20px + 16px, on the 4px grid. */
   &:where(textarea) {
     height: auto;
-    padding: calc(var(--ig-spacing-8) - var(--ig-border-1px)) calc(var(--ig-space-5) - var(--ig-border-1px));
+    padding: calc(var(--ig-spacing-8) - var(--ig-border-1px)) calc(var(--ig-spacing-12) - var(--ig-border-1px));
     line-height: var(--ig-text-body-leading);
   }
 
   &:where([type='date']),
   &:where([type='datetime-local']),
   &:where([type='time']) {
-    padding-right: var(--ig-space-4);
+    padding-right: var(--ig-spacing-8);
 
     &::-webkit-calendar-picker-indicator {
       filter: invert(0.8) brightness(1.2);
       cursor: pointer;
-      padding: var(--ig-space-1);
+      padding: var(--ig-spacing-4);
       border-radius: var(--ig-radius-xs);
       opacity: var(--ig-opacity-subtle);
       transition: opacity var(--ig-motion-fast);
@@ -64,7 +64,7 @@ export const controlField = css`
 
     &::-webkit-datetime-edit {
       color: var(--ig-color-text-primary);
-      font-size: var(--ig-font-size-sm);
+      font-size: var(--ig-text-body-sm);
     }
 
     &::-webkit-datetime-edit-fields-wrapper {
@@ -75,7 +75,7 @@ export const controlField = css`
     &::-webkit-datetime-edit-day-field,
     &::-webkit-datetime-edit-year-field {
       color: var(--ig-color-text-primary);
-      padding: var(--ig-space-2px);
+      padding: var(--ig-spacing-2);
       border-radius: var(--ig-radius-xs);
     }
 
@@ -96,12 +96,12 @@ export const controlField = css`
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
-    padding-right: calc(var(--ig-space-7) * 2.5);
+    padding-right: calc(var(--ig-spacing-16) * 2.5);
     border-radius: var(--ig-radius-md);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%2398A2B3' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: calc(100% - var(--ig-space-7)) center;
-    background-size: var(--ig-space-4) var(--ig-space-2);
+    background-position: calc(100% - var(--ig-spacing-16)) center;
+    background-size: var(--ig-spacing-8) var(--ig-spacing-8);
     box-shadow: var(--ig-shadow-control-elevated);
   }
 `

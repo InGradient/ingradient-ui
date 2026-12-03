@@ -24,7 +24,7 @@ const baseImage = { id: 'img-1', name: '20230808-wafer-001.jpg', thumb_url: samp
 
 const DemoChip = ({ label }: { label: string }) => (
   <span style={{
-    padding: 'var(--ig-space-2px) var(--ig-space-2)',
+    padding: 'var(--ig-spacing-2) var(--ig-spacing-8)',
     borderRadius: 'var(--ig-radius-pill)',
     background: 'var(--ig-color-surface-raised)',
     color: 'var(--ig-color-text-primary)',
@@ -66,7 +66,7 @@ export const KeyboardActivation: Story = {
 
 export const Grid3x3: Story = {
   render: () => (
-    <Grid columns="repeat(3, 1fr)" gap="var(--ig-space-3px)" style={{ width: 720 }}>
+    <Grid columns="repeat(3, 1fr)" gap="var(--ig-spacing-4)" style={{ width: 720 }}>
       <ImageCard image={{ id: '1', name: 'A.jpg', thumb_url: sample1 as string }} topRightSlot={<DemoChip label="Synced" />} />
       <ImageCard image={{ id: '2', name: 'B.jpg', thumb_url: sample2 as string }} topRightSlot={<DemoChip label="Uploading" />} selected />
       <ImageCard image={{ id: '3', name: 'C.jpg', thumb_url: sample3 as string }} topRightSlot={<DemoChip label="Failed" />} />

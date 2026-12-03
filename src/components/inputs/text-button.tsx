@@ -7,8 +7,8 @@ export type TextButtonSize = 'xs' | 'sm'
 export type TextButtonUnderline = 'hover' | 'always'
 
 const FONT_SIZE_MAP: Record<TextButtonSize, string> = {
-  xs: 'var(--ig-font-size-xs)',
-  sm: 'var(--ig-font-size-sm)',
+  xs: 'var(--ig-text-caption)',
+  sm: 'var(--ig-text-body-sm)',
 }
 
 const COLOR_MAP: Record<TextButtonTone, string> = {
@@ -24,7 +24,7 @@ const Btn = styled.button<{ $tone: TextButtonTone; $size: TextButtonSize; $under
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
   text-align: left;
   font-family: inherit;
   font-size: ${(p) => FONT_SIZE_MAP[p.$size]};
@@ -36,7 +36,7 @@ const Btn = styled.button<{ $tone: TextButtonTone; $size: TextButtonSize; $under
   }
   &:focus-visible {
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-2px);
+    outline-offset: var(--ig-spacing-2);
     border-radius: var(--ig-radius-xs);
   }
   &:disabled {

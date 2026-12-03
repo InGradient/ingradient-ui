@@ -16,8 +16,8 @@ const BACKDROP_STYLE = {
 
 const PANEL_BASE_STYLE = {
   minWidth: popupSizeNumbers.sm,
-  maxWidth: 'min(var(--ig-popup-2xl-narrow), calc(100vw - var(--ig-space-11)))',
-  padding: 'var(--ig-space-4)',
+  maxWidth: 'min(var(--ig-popup-2xl-narrow), calc(100vw - var(--ig-spacing-24)))',
+  padding: 'var(--ig-spacing-8)',
   overflow: 'visible' as const,
   zIndex: 'var(--ig-z-tooltip)' as unknown as number,
 }
@@ -25,17 +25,17 @@ const PANEL_BASE_STYLE = {
 const Trigger = styled.button<{ $active: boolean; $iconOnly: boolean }>`
   display: inline-flex;
   align-items: center;
-  gap: ${(p) => (p.$iconOnly ? '0' : 'var(--ig-space-2)')};
+  gap: ${(p) => (p.$iconOnly ? '0' : 'var(--ig-spacing-8)')};
   height: var(--ig-control-height-sm);
   width: ${(p) => (p.$iconOnly ? 'var(--ig-control-height-sm)' : 'auto')};
-  padding: ${(p) => (p.$iconOnly ? '0' : '0 var(--ig-space-4)')};
+  padding: ${(p) => (p.$iconOnly ? '0' : '0 var(--ig-spacing-8)')};
   justify-content: center;
   border-radius: var(--ig-radius-xs);
   border: var(--ig-border-1px) solid ${(p) => (p.$active ? 'var(--ig-color-accent-border-strong)' : 'var(--ig-color-border-subtle)')};
   background: ${(p) => (p.$active ? 'var(--ig-color-focus-bg-soft)' : 'var(--ig-color-surface-interactive)')};
   color: ${(p) => (p.$active ? 'var(--ig-color-accent)' : 'var(--ig-color-text-secondary)')};
-  font-size: var(--ig-font-size-sm);
-  line-height: var(--ig-leading-sm);
+  font-size: var(--ig-text-body-sm);
+  line-height: var(--ig-text-body-sm-leading);
   font-weight: var(--ig-font-weight-medium);
   cursor: pointer;
   transition: background var(--ig-motion-fast), border-color var(--ig-motion-fast), color var(--ig-motion-fast);

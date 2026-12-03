@@ -15,7 +15,7 @@ import { iconSizeNumbers } from '../../tokens/core'
 const Row = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
 `
 
 const HelpTrigger = styled.span`

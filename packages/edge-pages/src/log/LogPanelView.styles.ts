@@ -12,54 +12,24 @@ export const Container = styled.div`
 export const Header = styled.div`
   padding: var(--ig-spacing-12);
   box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle);
-  font-size: var(--ig-text-body-sm);
-  line-height: var(--ig-text-body-sm-leading);
-  font-weight: var(--ig-font-weight-semibold);
-  color: var(--ig-color-text-muted);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-shrink: 0;
 `;
 
+/** Same type as Platform's PanelTitle. Kept off Header so the filter popover inside it does not inherit bold. */
+export const HeaderTitle = styled.span`
+  font-size: var(--ig-text-body);
+  line-height: var(--ig-text-body-leading);
+  font-weight: var(--ig-font-weight-bold);
+  color: var(--ig-color-text-primary);
+`;
+
 /** 헤더 오른쪽 — 필터 버튼과 접기 버튼을 나란히 둔다. */
 
 export const FilterButtonWrap = styled.div`
   position: relative;
-`;
-
-const FilterPopoverBase = styled.div`
-  position: absolute;
-  top: 100%;
-  right: 0;
-  margin-top: var(--ig-spacing-8);
-  min-width: var(--ig-popup-xs-tight);
-  padding: calc(var(--ig-spacing-12) - var(--ig-border-1px));
-  background: var(--ig-color-surface-raised);
-  border: var(--ig-border-1px) solid var(--ig-color-border-strong);
-  border-radius: var(--ig-radius-sm);
-  box-shadow: var(--ig-shadow-panel);
-  z-index: var(--ig-z-dropdown);
-  font-size: var(--ig-text-caption);
-  line-height: var(--ig-text-caption-leading);
-  font-weight: normal;
-  color: var(--ig-color-text-secondary);
-`;
-export const FilterPopover = withSurfaceDepth(FilterPopoverBase, { floating: true, displayName: 'FilterPopover' })
-
-export const FilterSection = styled.div`
-  margin-bottom: var(--ig-spacing-12);
-  &:last-child { margin-bottom: 0; }
-`;
-
-export const FilterSectionTitle = styled.div`
-  font-weight: var(--ig-font-weight-semibold);
-  color: var(--ig-color-text-muted);
-  margin-bottom: var(--ig-spacing-8);
-  font-size: var(--ig-text-micro);
-  line-height: var(--ig-text-micro-leading);
-  text-transform: uppercase;
-  letter-spacing: var(--ig-letter-spacing-wider);
 `;
 
 export const FilterRow = styled.div`
@@ -112,6 +82,8 @@ export const LogItem = styled.div<{ type: 'error' | 'info' | 'success' }>`
     outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
     outline-offset: var(--ig-space-neg-2px);
   }
+  /* A long message must not squeeze the status icon; without this only short rows keep its size. */
+  & > svg { flex-shrink: 0; }
 `;
 
 export const LogTime = styled.span`

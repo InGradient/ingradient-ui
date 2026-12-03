@@ -11,7 +11,7 @@ const SplitLayoutRoot = styled.div<{
   display: grid;
   grid-template-columns: ${(p) =>
     `${p.$hasSidebar ? `minmax(0, ${p.$sidebarWidth}) ` : ''}minmax(0, 1fr)${p.$hasInspector ? ` minmax(0, ${p.$inspectorWidth})` : ''}`};
-  gap: var(--ig-space-7);
+  gap: var(--ig-spacing-16);
   min-width: 0;
 
   ${media.lg} {
@@ -49,13 +49,13 @@ export function SplitLayout({
 export const DashboardGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(var(--ig-popup-sm-narrow), 1fr));
-  gap: var(--ig-space-7);
+  gap: var(--ig-spacing-16);
 `
 
 export const ListDetailLayout = styled.div`
   display: grid;
   grid-template-columns: minmax(var(--ig-popup-sm), var(--ig-popup-lg)) minmax(0, 1fr);
-  gap: var(--ig-space-7);
+  gap: var(--ig-spacing-16);
   min-width: 0;
 
   ${media.lg} {
@@ -66,7 +66,7 @@ export const ListDetailLayout = styled.div`
 export const SettingsShell = styled.div`
   display: grid;
   grid-template-columns: minmax(var(--ig-popup-xs), var(--ig-popup-sm)) minmax(0, 1fr);
-  gap: var(--ig-space-7);
+  gap: var(--ig-spacing-16);
   min-width: 0;
 
   ${media.lg} {
@@ -77,7 +77,7 @@ export const SettingsShell = styled.div`
 export const InspectorLayout = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(var(--ig-popup-sm), var(--ig-popup-lg));
-  gap: var(--ig-space-7);
+  gap: var(--ig-spacing-16);
   min-width: 0;
 
   ${media.lg} {

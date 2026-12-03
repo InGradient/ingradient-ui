@@ -19,10 +19,10 @@ export type ButtonProps = React.ComponentPropsWithoutRef<'button'> & {
 }
 
 export const buttonPadding = {
-  xs: 'var(--ig-space-1) var(--ig-space-3)',
-  sm: 'var(--ig-space-3) var(--ig-space-6)',
-  md: 'var(--ig-space-4) var(--ig-space-5)',
-  lg: 'var(--ig-space-5) var(--ig-space-7)',
+  xs: 'var(--ig-spacing-4) var(--ig-spacing-8)',
+  sm: 'var(--ig-spacing-8) var(--ig-spacing-12)',
+  md: 'var(--ig-spacing-8) var(--ig-spacing-12)',
+  lg: 'var(--ig-spacing-12) var(--ig-spacing-16)',
 } as const
 
 export function normalizeVariant(variant?: ButtonVariant, legacyVariant?: LegacyButtonVariant): ButtonVariant {
