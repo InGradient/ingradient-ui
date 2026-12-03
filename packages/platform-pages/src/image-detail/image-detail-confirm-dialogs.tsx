@@ -1,8 +1,7 @@
-import { useId, type ReactNode } from 'react'
-import { Button } from '@ingradient/ui/components'
-import {
-  ConfirmActions, ConfirmCard, ConfirmError, ConfirmOverlay, ConfirmText, ConfirmTitle,
-} from './image-detail-confirm-dialogs.styles'
+import type { ReactNode } from 'react'
+import { Alert, Button, DialogShell } from '@ingradient/ui/components'
+
+const CONFIRM_WIDTH = 'min(var(--ig-popup-2xl-narrow), 100%)'
 
 /** `image` is the opened image only; `group` is every image in its group. */
 export type ImageDetailDeleteScope = 'image' | 'group'
@@ -29,6 +28,11 @@ export interface ImageDetailConfirmDialogsProps {
   deleteImage?: ImageDetailDeleteImageConfirm
 }
 
+/**
+ * Shared DialogShell (DESIGN.md "Dialogs"): labelled title, Escape closes, focus moves in on open and
+ * returns on close, Tab stays inside. `onDismiss` is omitted while work is running, so Escape, the
+ * backdrop and the close button cannot cancel it.
+ */
 function ConfirmDialog({ title, text, error, onDismiss, children }: {
   title: string
   text: string
@@ -36,16 +40,10 @@ function ConfirmDialog({ title, text, error, onDismiss, children }: {
   onDismiss?: () => void
   children: ReactNode
 }) {
-  const titleId = useId()
   return (
-    <ConfirmOverlay onClick={onDismiss}>
-      <ConfirmCard role="alertdialog" aria-modal="true" aria-labelledby={titleId} onClick={(event) => event.stopPropagation()}>
-        <ConfirmTitle id={titleId}>{title}</ConfirmTitle>
-        <ConfirmText>{text}</ConfirmText>
-        {error ? <ConfirmError role="alert">{error}</ConfirmError> : null}
-        <ConfirmActions>{children}</ConfirmActions>
-      </ConfirmCard>
-    </ConfirmOverlay>
+    <DialogShell title={title} description={text} onClose={onDismiss} width={CONFIRM_WIDTH} actions={children}>
+      {error ? <Alert $tone="danger" role="alert">{error}</Alert> : null}
+    </DialogShell>
   )
 }
 
@@ -59,8 +57,8 @@ export function ImageDetailConfirmDialogs({ archiveComment, deleteImage }: Image
           text="This will remove the selected comment from this image thread."
           onDismiss={archiveComment.saving ? undefined : archiveComment.onCancel}
         >
-          <Button type="button" size="sm" variant="secondary" onClick={archiveComment.onCancel} disabled={archiveComment.saving}>Cancel</Button>
-          <Button type="button" size="sm" variant="secondary" tone="danger" onClick={archiveComment.onConfirm} disabled={archiveComment.saving}>
+          <Button type="button" variant="secondary" onClick={archiveComment.onCancel} disabled={archiveComment.saving}>Cancel</Button>
+          <Button type="button" tone="danger" onClick={archiveComment.onConfirm} disabled={archiveComment.saving}>
             {archiveComment.saving ? 'Archiving…' : 'Archive'}
           </Button>
         </ConfirmDialog>
@@ -72,18 +70,16 @@ export function ImageDetailConfirmDialogs({ archiveComment, deleteImage }: Image
             ? 'Choose whether to delete only the currently opened image or every image in this group.'
             : 'This will permanently remove the current image from the dataset.'}
           error={deleteImage.error}
-          onDismiss={deleteImage.onCancel}
+          onDismiss={deleteImage.deleting ? undefined : deleteImage.onCancel}
         >
-          <Button type="button" size="sm" variant="secondary" onClick={deleteImage.onCancel} disabled={deleteImage.deleting}>Cancel</Button>
+          <Button type="button" variant="secondary" onClick={deleteImage.onCancel} disabled={deleteImage.deleting}>Cancel</Button>
           {deleteImage.grouped ? (
-            <Button type="button" size="sm" variant="secondary" tone="danger" onClick={() => deleteImage.onConfirm('image')} disabled={deleteImage.deleting}>
+            <Button type="button" variant="secondary" tone="danger" onClick={() => deleteImage.onConfirm('image')} disabled={deleteImage.deleting}>
               {deleteImage.deleting ? 'Deleting…' : 'This image'}
             </Button>
           ) : null}
           <Button
             type="button"
-            size="sm"
-            variant="secondary"
             tone="danger"
             onClick={() => deleteImage.onConfirm(deleteImage.grouped ? 'group' : 'image')}
             disabled={deleteImage.deleting}
