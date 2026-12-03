@@ -54,7 +54,7 @@ export function ClassHoverCard({ item, top, left, resolveAssetUrl }: ClassHoverC
             style={IMAGE_STYLE}
           />
         ) : null}
-        {description ? <Text as="span" size="var(--ig-font-size-xs)" tone="muted" style={DESCRIPTION_STYLE}>{description}</Text> : null}
+        {description ? <Text as="span" size="var(--ig-text-caption)" tone="muted" style={DESCRIPTION_STYLE}>{description}</Text> : null}
       </Stack>
     </FloatingOverlay>
   )

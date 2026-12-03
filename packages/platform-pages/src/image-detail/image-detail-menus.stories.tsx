@@ -97,7 +97,7 @@ export const ArchiveCommentConfirm: Story = { args: { archiveCommentOpen: true }
 export const DeleteImageConfirm: Story = {
   args: { deleteImageOpen: true },
   play: async ({ args, canvasElement }) => {
-    const dialog = within(within(canvasElement).getByRole('alertdialog', { name: 'Delete image?' }))
+    const dialog = within(within(canvasElement.ownerDocument.body).getByRole('dialog', { name: 'Delete image?' }))
     await userEvent.click(dialog.getByRole('button', { name: 'Delete' }))
     await expect(args.onConfirmDelete).toHaveBeenCalledWith('image')
   },
@@ -105,7 +105,7 @@ export const DeleteImageConfirm: Story = {
 export const DeleteFromGroupConfirm: Story = {
   args: { deleteImageOpen: true, grouped: true },
   play: async ({ args, canvasElement }) => {
-    const dialog = within(within(canvasElement).getByRole('alertdialog', { name: 'Delete from group?' }))
+    const dialog = within(within(canvasElement.ownerDocument.body).getByRole('dialog', { name: 'Delete from group?' }))
     await userEvent.click(dialog.getByRole('button', { name: 'Entire group' }))
     await expect(args.onConfirmDelete).toHaveBeenCalledWith('group')
   },
