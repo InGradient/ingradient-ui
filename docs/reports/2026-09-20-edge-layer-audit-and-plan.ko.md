@@ -261,7 +261,7 @@ Settings는 실제 탭 버튼을 클릭해 10개 탭을 기록했다. [General](
 
 ### 12.1 환경·계약·증거 수준
 
-- primary checkout `/home/homebodify/Projects/ingradient-ui`, `main`, HEAD `c2b2606706f9f24e996d2f187325838328bc9b6e`. 기존 Storybook listener PID 79855의 cwd가 이 checkout임을 `lsof`로 확인했다. 별도 서버·worktree를 만들지 않았다.
+- primary checkout `/home/user/Projects/ingradient-ui`, `main`, HEAD `c2b2606706f9f24e996d2f187325838328bc9b6e`. 기존 Storybook listener PID 79855의 cwd가 이 checkout임을 `lsof`로 확인했다. 별도 서버·worktree를 만들지 않았다.
 - [README](../../README.md), [DESIGN](../../DESIGN.md), [리팩터링 규칙](../../ui-refactoring-rule.md), [레이어 계약](../reference/components-vs-patterns.md), [감사 절차](../guides/ui-audit.md), [작업 절차](../guides/ui-workflow.md), [0.0.5 Story 계약](../../stories/pages/edge/0.0.5/README.md), 기존 보고서 §11과 agent handoff를 읽었다. `packages/edge-pages/README.md`는 현재 존재하지 않는다.
 - browser-use/로컬 storybook-mcp-review 절차를 읽고, 공식 HTTP `/mcp`의 tool·documentation 목록을 다시 조회했다. TwoColumnDialog, DialogShell, ChartTooltipContent, FieldRow/FormField, DateRangeField, StatCard 6개 문서를 **순차** 조회했다. [MCP 원문](assets/2026-09-20-edge-phase0/supplemental-mcp.json), [재실행 스크립트](assets/2026-09-20-edge-phase0/supplemental-mcp.cjs). 일부 응답은 Story 예제만 있으므로 타입 전체 검증으로 해석하지 않는다.
 - macOS, 설치된 Playwright의 **격리된 headless Chromium**, 1280×800 / 768×800. 사용자 Chrome·열린 탭은 건드리지 않았다. 실제 장치·OS·API·파일 삭제는 실행하지 않았다.
