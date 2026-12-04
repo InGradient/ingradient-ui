@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-const root = '/home/homebodify/Projects/ingradient-ui'
+const root = new URL('../../../../../', import.meta.url).pathname.replace(/\/$/, '') // repository root
 const scale = { '0':0,'1px':1,'2px':2,'3px':3,'neg-1px':-1,'neg-2px':-2,'1':4,'1-plus':5,'2':6,'2-plus':7,'3':8,'4':10,'5':12,'6':14,'7':16,'8':18,'9':20,'10':22,'11':24,'12':28,'13':32 }
 const idxToVar = {0:'0',1:'1',2:'2',3:'3',4:'4',5:'5',6:'6',7:'7',8:'8',9:'9',10:'10',11:'11',12:'12',13:'13'}
 const roots = ['src/components','src/patterns','src/primitives','packages/platform-pages/src','packages/edge-pages/src']

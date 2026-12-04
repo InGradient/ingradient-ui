@@ -42,7 +42,7 @@ const tight=f.filter(o=>/gap/i.test(o.prop)&&px(o)>0&&px(o)<=4&&o.kind!=='jsx-in
 const tightRows=tight.map(o=>`<tr><td>${link(o)}</td><td><code>${esc(o.prop)}: ${esc(o.value)}</code></td><td>${o.px}px</td><td>${sbLink(o.file)}</td></tr>`).join('')
 const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2026-10-17 간격(spacing) 토큰 위계 점검</title>
 <style>
-${fs.readFileSync('/home/homebodify/Projects/ingradient-ui/docs/reports/2026-10-05-work-report.ko.html','utf8').match(/<style>([\s\S]*?)<\/style>/)[1]}
+${fs.readFileSync(new URL('../../../../../', import.meta.url).pathname + 'docs/reports/2026-10-05-work-report.ko.html','utf8').match(/<style>([\s\S]*?)<\/style>/)[1]}
 </style></head><body><main>
 <h1>2026-10-17 간격(spacing) 토큰 위계 점검</h1>
 <p class="muted">검사만 수행했고 코드는 수정하지 않았다. 기준 커밋 <code>${SHA}</code>, 대상 544개 파일(src/primitives·components·patterns, platform-pages, edge-pages. stories·test 제외), 간격 선언 ${f.length}건.</p>
@@ -90,5 +90,5 @@ ${fs.readFileSync('/home/homebodify/Projects/ingradient-ui/docs/reports/2026-10-
 <li>이 리포트는 Omarchy에서 제공하며 Tailscale 안에서만 열린다.</li>
 </ul>
 </main></body></html>`
-fs.writeFileSync('/home/homebodify/Projects/ingradient-ui/docs/reports/2026-10-17-spacing-audit.ko.html',html)
+fs.writeFileSync(new URL('../../../../../', import.meta.url).pathname + 'docs/reports/2026-10-17-spacing-audit.ko.html',html)
 console.log('ok', jsx.length, bare.length, tight.length, top.length)
