@@ -3,7 +3,7 @@
 - recommendation: REJECT
 - blockers:
   - violatedCriterion: C5 — No blocking visual defect in supplied states
-    evidencePointer: `/tmp/ingradient-merge-20260908/catalog-mobile.png`; `/home/homebodify/Projects/ingradient-platform/node_modules/@ingradient/platform-pages/src/catalog/CatalogView.styles.ts:5`; `/home/homebodify/Projects/ingradient-platform/frontend/app/ProtectedAppShell.styles.ts:32`
+    evidencePointer: `/tmp/ingradient-merge-20260908/catalog-mobile.png`; `/home/user/Projects/ingradient-platform/node_modules/@ingradient/platform-pages/src/catalog/CatalogView.styles.ts:5`; `/home/user/Projects/ingradient-platform/frontend/app/ProtectedAppShell.styles.ts:32`
     observation: The mobile bottom toolbar is rendered below the clipped viewport because the Catalog page consumes `100vh` inside a mobile main region that already adds 52px top padding; View, Filter, Sort, Export, and Upload are therefore not visually reachable in the supplied 375x812 state.
 - platformSha: `540e2f34962cded9ddbb9dacea19d5e770df5de4`
 - uiSha: `c210de1` (provided merge input)
@@ -40,9 +40,9 @@ The evidence directory did not contain a separate code-review report, so there i
 
 ## Checked artifacts
 
-- `/home/homebodify/Projects/ingradient-platform/frontend/modules/catalog/state/use-catalog-page-scene.tsx`
-- `/home/homebodify/Projects/ingradient-platform/frontend/pages/CatalogPage.tsx`
-- `/home/homebodify/Projects/ingradient-platform/frontend/vite.config.ts`
+- `/home/user/Projects/ingradient-platform/frontend/modules/catalog/state/use-catalog-page-scene.tsx`
+- `/home/user/Projects/ingradient-platform/frontend/pages/CatalogPage.tsx`
+- `/home/user/Projects/ingradient-platform/frontend/vite.config.ts`
 - `git diff origin/main --` for the three scoped files
 - `/tmp/ingradient-merge-20260908/catalog-desktop.png` — PNG 2560x1600, fresh after source
 - `/tmp/ingradient-merge-20260908/catalog-mobile.png` — PNG 750x1624, fresh after source

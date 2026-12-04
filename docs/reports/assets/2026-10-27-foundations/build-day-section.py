@@ -1,7 +1,7 @@
 """Builds the 2026-10-27 daytime section of the foundations report (inserted at the top)."""
 import html, json
 
-ROOT = '/home/homebodify/Projects/ingradient-ui'
+ROOT = str(__import__('pathlib').Path(__file__).resolve().parents[4])  # repository root
 A = 'assets/2026-10-27-foundations/'
 e = html.escape
 cmp = json.load(open(f'{ROOT}/docs/reports/{A}detailed/compare.json'))

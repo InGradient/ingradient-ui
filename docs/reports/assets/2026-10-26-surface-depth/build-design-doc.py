@@ -1,6 +1,6 @@
 import json, re, html
 
-ROOT = '/home/homebodify/Projects/ingradient-ui'
+ROOT = str(__import__('pathlib').Path(__file__).resolve().parents[4])  # repository root
 A = 'assets/2026-10-26-surface-depth/'
 css = re.search(r'<style>([\s\S]*?)</style>', open(f'{ROOT}/docs/reports/2026-10-05-work-report.ko.html').read()).group(1)
 nest = json.load(open(f'{ROOT}/docs/reports/{A}nesting-all-platform-stories.json'))
