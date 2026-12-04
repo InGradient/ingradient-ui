@@ -158,7 +158,7 @@ baseline 근거: [기본 캡처](assets/2026-09-20-edge-phase0/capture-manifest.
 
 ## 13. 확인 범위와 한계
 
-- primary 경로 `/home/homebodify/Projects/ingradient-ui`, HEAD `4c414bf`, 6015 listener PID 79855의 cwd를 확인했다. 6016/worktree 화면은 사용하지 않았다. 새 worktree·의존성 설치·UI 소스 변경·commit/push 없음.
+- primary 경로 `/home/user/Projects/ingradient-ui`, HEAD `4c414bf`, 6015 listener PID 79855의 cwd를 확인했다. 6016/worktree 화면은 사용하지 않았다. 새 worktree·의존성 설치·UI 소스 변경·commit/push 없음.
 - fresh 원본 17개, 전후 패널 10개, 추가 동작 결과 7개. 기존 캡처는 수정하지 않고 사본 위에 Pillow/Apple SD Gothic Neo로 번호·범례를 합성했다. 원본 이미지 비율과 픽셀 크기를 유지했다.
 - readiness는 실제 컨트롤/문구·font ready·Images img.complete로 확인했다. 768은 중앙 최소폭을 지키는 desktop scroll 정책이며 화면 밖 패널이 사라진 것이 아니다.
 - PS는 기존 모니터 선택 진입면과 신규 named Story의 비교다. 기존 UI 안에서 같은 버튼을 눌러 동일 모달로 간 전후 비교가 아니다. Export/system/inspector의 모든 신규 분기를 이번 10쌍에 담지는 않았다.
