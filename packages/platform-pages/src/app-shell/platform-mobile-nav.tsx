@@ -53,7 +53,7 @@ export function PlatformMobileNav({
   }))
 
   const bottomItems: MobileNavShellItem[] = [
-    ...(onOpenNotices ? [{ key: 'notice', label: 'Notice', icon: <BellIcon size={ROW_ICON_SIZE} aria-hidden />, badge: noticeCount, onClick: () => onOpenNotices() }] : []),
+    ...(onOpenNotices ? [{ key: 'notice', label: 'Notice', icon: <BellIcon size={ROW_ICON_SIZE} aria-hidden />, badge: noticeCount, badgeLabel: `${noticeCount} unseen`, onClick: () => onOpenNotices() }] : []),
     ...(onOpenComments ? [{ key: 'comment', label: 'Comment', icon: <CommentIcon size={ROW_ICON_SIZE} aria-hidden />, onClick: () => onOpenComments() }] : []),
     ...(onOpenSettings ? [{ key: 'settings', label: 'Settings', icon: <SettingsIcon size={ROW_ICON_SIZE} aria-hidden />, onClick: () => onOpenSettings() }] : []),
     ...(onOpenUser ? [{ key: 'user', label: 'User', icon: <UserCircleIcon size={ROW_ICON_SIZE} aria-hidden />, onClick: (event: React.MouseEvent<HTMLButtonElement>) => onOpenUser(event.currentTarget) }] : []),

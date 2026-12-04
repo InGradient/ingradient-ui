@@ -26,4 +26,17 @@ describe('PlatformMobileNav', () => {
     fireEvent.click(user)
     expect(onOpenUser).toHaveBeenCalledWith(user)
   })
+
+  it('names the notice row with its count and keeps a closed drawer out of reach', () => {
+    // jsdom has no media queries, so the mobile shell stays display:none: query hidden elements.
+    const props = { ...base, noticeCount: 3, onOpenNotices: () => undefined }
+    const { container, rerender } = render(<PlatformMobileNav {...props} />)
+    expect(screen.getByRole('button', { name: 'Notice, 3 unseen', hidden: true })).toBeInTheDocument()
+    const drawer = container.querySelector('[role="dialog"][aria-label="Navigation menu"]')
+    expect(drawer).not.toHaveAttribute('inert')
+    // Closed: the off-screen drawer is inert, so its rows leave the tab order and the accessibility tree.
+    rerender(<PlatformMobileNav {...props} open={false} />)
+    // jsdom does not apply inert's effects; the browser check (0 focusable rows when closed) lives in the report.
+    expect(drawer).toHaveAttribute('inert')
+  })
 })

@@ -46,7 +46,8 @@ const Backdrop = styled.div<{ $visible: boolean }>`
   }
 `
 
-const DrawerPanel = styled.aside<{ $open: boolean }>`
+// A div, not an aside: role="dialog" is not allowed on <aside> (axe aria-allowed-role).
+const DrawerPanel = styled.div<{ $open: boolean }>`
   display: none;
   ${media.md} {
     display: flex;
@@ -56,8 +57,8 @@ const DrawerPanel = styled.aside<{ $open: boolean }>`
     max-height: 85vh;
     overflow-y: auto;
     background: var(--ig-color-surface-header);
-    border-bottom: var(--ig-border-1px) solid var(--ig-color-border-subtle);
-    box-shadow: var(--ig-shadow-drawer-lift);
+    /* Bottom line drawn inside the box (inset shadow) so the drawer height stays on the 4px grid. */
+    box-shadow: inset 0 calc(-1 * var(--ig-border-1px)) 0 var(--ig-color-border-subtle), var(--ig-shadow-drawer-lift);
     z-index: var(--ig-z-mobile-nav);
     transform: translateY(${(p) => (p.$open ? '0' : '-105%')});
     /* Material standard ease — slow tier 의 360ms ease 보다 specific 한 곡선 의도 */
@@ -68,8 +69,9 @@ const DrawerPanel = styled.aside<{ $open: boolean }>`
 `
 
 const DRAWER_HEADER_STYLE = {
-  padding: 'var(--ig-space-5) var(--ig-space-6) var(--ig-space-4)',
-  borderBottom: 'var(--ig-border-1px) solid var(--ig-color-white-07)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-12)',
+  // Inner line instead of a border: a border adds 1px and pushes the header off the 4px grid.
+  boxShadow: 'inset 0 calc(-1 * var(--ig-border-1px)) 0 var(--ig-color-white-07)',
 }
 
 const DrawerTitleRow = styled.button`
@@ -91,7 +93,15 @@ const DrawerTitleRow = styled.button`
   }
 `
 
-const SECTION_STYLE = { padding: 'var(--ig-space-3) var(--ig-space-4)', gap: 'var(--ig-space-2px)' }
+const SECTION_STYLE = { padding: 'var(--ig-spacing-8)', gap: 'var(--ig-spacing-4)' }
+/** The line between the two sections is painted on the bottom section (no element of its own), inset like the rows. */
+const BOTTOM_SECTION_STYLE = {
+  ...SECTION_STYLE,
+  backgroundImage: 'linear-gradient(var(--ig-color-white-07), var(--ig-color-white-07))',
+  backgroundSize: 'calc(100% - 2 * var(--ig-spacing-8)) var(--ig-border-1px)',
+  backgroundPosition: 'center top',
+  backgroundRepeat: 'no-repeat',
+}
 
 const Item = styled.button<{ $active?: boolean }>`
   display: flex;
@@ -116,11 +126,6 @@ const Item = styled.button<{ $active?: boolean }>`
   svg { width: var(--ig-icon-2xl); height: var(--ig-icon-2xl); flex-shrink: 0; }
 `
 
-const DIVIDER_STYLE = {
-  height: 'var(--ig-space-1px)',
-  background: 'var(--ig-color-white-07)',
-  margin: 'var(--ig-space-1) var(--ig-space-4)',
-}
 
 const BADGE_STYLE = {
   marginLeft: 'auto',
@@ -142,8 +147,10 @@ export interface MobileNavShellItem {
   label: string
   icon: ReactNode
   active?: boolean
-  /** When provided and > 0, shown as a red badge at row end. */
+  /** When provided and > 0, shown as a red badge at row end. Drawn for sight only; the row's name carries it. */
   badge?: number
+  /** Accessible wording for the badge, e.g. "3 unseen". Default: the number. */
+  badgeLabel?: string
   onClick: (event: MouseEvent<HTMLButtonElement>) => void
 }
 
@@ -180,6 +187,23 @@ export interface MobileNavShellProps {
   className?: string
 }
 
+function NavRow({ item }: { item: MobileNavShellItem }) {
+  const badge = item.badge != null && item.badge > 0 ? item.badge : null
+  return (
+    <Item
+      type="button"
+      $active={item.active}
+      aria-current={item.active ? 'page' : undefined}
+      aria-label={badge != null ? `${item.label}, ${item.badgeLabel ?? badge}` : undefined}
+      onClick={item.onClick}
+    >
+      {item.icon}
+      <span>{item.label}</span>
+      {badge != null ? <span style={BADGE_STYLE} aria-hidden>{badge}</span> : null}
+    </Item>
+  )
+}
+
 /**
  * Mobile app shell: fixed top header with hamburger + drop-down drawer with
  * main nav and bottom actions. Platform 의 SidebarShell 의 mobile counterpart.
@@ -204,7 +228,13 @@ export function MobileNavShell({
   navLabel = 'Main navigation',
   className,
 }: MobileNavShellProps) {
-  const drawerRef = useRef<HTMLElement>(null)
+  const drawerRef = useRef<HTMLDivElement>(null)
+
+  // A closed drawer is only slid off screen; keep its rows out of the tab order and the
+  // accessibility tree until it opens (React 18 has no `inert` prop).
+  useEffect(() => {
+    drawerRef.current?.toggleAttribute('inert', !open)
+  }, [open])
 
   // 드로어가 열릴 때 포커스를 패널로 이동, Escape로 닫기, 닫힐 때 원위치 복원.
   useEffect(() => {
@@ -267,23 +297,13 @@ export function MobileNavShell({
 
         <Stack as="nav" gap="var(--ig-space-0)" aria-label={navLabel} style={SECTION_STYLE}>
           {mainItems.map((it) => (
-            <Item key={it.key} type="button" $active={it.active} aria-current={it.active ? 'page' : undefined} onClick={it.onClick}>
-              {it.icon}
-              <span>{it.label}</span>
-              {it.badge != null && it.badge > 0 ? <span style={BADGE_STYLE}>{it.badge}</span> : null}
-            </Item>
+            <NavRow key={it.key} item={it} />
           ))}
         </Stack>
 
-        <div style={DIVIDER_STYLE} />
-
-        <Stack gap="var(--ig-space-0)" style={SECTION_STYLE}>
+        <Stack gap="var(--ig-space-0)" style={BOTTOM_SECTION_STYLE}>
           {bottomItems.map((it) => (
-            <Item key={it.key} type="button" $active={it.active} aria-current={it.active ? 'page' : undefined} onClick={it.onClick}>
-              {it.icon}
-              <span>{it.label}</span>
-              {it.badge != null && it.badge > 0 ? <span style={BADGE_STYLE}>{it.badge}</span> : null}
-            </Item>
+            <NavRow key={it.key} item={it} />
           ))}
         </Stack>
       </DrawerPanel>
