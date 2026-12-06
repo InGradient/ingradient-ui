@@ -57,7 +57,7 @@ export const fontLeading = {
 } as const
 
 /**
- * Text roles (DESIGN.md §3). Components pick a role instead of a size; each role pairs a size
+ * Text roles (docs/design-system TY-01). Components pick a role instead of a size; each role pairs a size
  * with a px line height on the 4px grid. Values equal the current size tiers, so moving from
  * `--ig-font-size-*` to `--ig-text-*` changes no pixels.
  */

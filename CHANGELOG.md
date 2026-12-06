@@ -1,11 +1,12 @@
 # Changelog
 
-이 저장소의 상세 릴리즈 노트는 `docs-legacy/releases/`에서 관리한다.
+이 저장소의 상세 릴리즈 노트는 [`docs/releases/`](./docs/releases/README.md)에서 관리한다.
 
 ## Unreleased
 
 ### Changed
 
+- 흩어진 디자인 시스템 문서를 [`docs/design-system/`](./docs/design-system/README.md)(규칙 12개 파일 + 검토 체크리스트)으로 통합하고, 끝난 계획·감사 문서(`docs-legacy/`, `docs/reference/`)를 지웠다. 원문은 커밋 `7c2988ba`에 있다.
 - Platform `0.0.1`의 Auth, Dataset Catalog, Class Management, Create Project, Settings Modal, Dashboard 문서를 purpose group 기반 executable contract로 통합했다.
 - page-level JSX와 controlled prop contract를 `@ingradient/platform-pages`에 두고, operational stories는 fixture/runtime adapter로 축소했다.
 - Controls, explicit Actions, named workflows, blocking accessibility, static production probes, canonical visual IDs를 같은 story contract에 연결했다.
@@ -25,4 +26,4 @@ Delivery: [`c197991`](https://github.com/InGradient/ingradient-ui/commit/c197991
 
 ## Versions
 
-- [0.0.1](./docs-legacy/releases/0.0.1.md)
+- [0.0.1](./docs/releases/0.0.1.md)

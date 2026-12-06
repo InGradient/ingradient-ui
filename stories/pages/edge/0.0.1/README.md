@@ -71,4 +71,4 @@ images·statics·labeling·labeling-panel·log → 탭/패널 content, settings�
 
 상위 index: [Storybook Pages](../../README.md)
 
-Historical context: [Storybook architecture](../../../../docs-legacy/storybook_architecture_restructure.md)
+Historical context: [Storybook architecture](https://github.com/InGradient/ingradient-ui/blob/7c2988ba/docs-legacy/storybook_architecture_restructure.md)

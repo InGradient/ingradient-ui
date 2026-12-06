@@ -4,7 +4,7 @@ import styled from 'styled-components'
  * Monospace 코드/식별자 표시 박스. fingerprint, 파일 경로, 토큰 등 사용자가
  * 선택-복사하는 읽기 전용 텍스트를 담는다. `user-select: all` 로 클릭 시 전체 선택.
  *
- * pages 가 각자 mono 박스를 재구현하지 않도록 components 계층에 제공 (ui-refactoring-rule §0).
+ * pages 가 각자 mono 박스를 재구현하지 않도록 components 계층에 제공 (docs/design-system LAY-04).
  */
 export const CodeBlock = styled.div`
   font-family: var(--ig-font-mono);

@@ -8,4 +8,4 @@ Storybook-only mock data와 deterministic UX scenario를 서비스/버전별로 
 
 Fixture registry는 점진적 typed access를 제공하며 explicit fixture import도 허용한다. Runtime reset은 반복 play와 static iframe 실행에서 동일한 시작 상태를 만들어야 한다.
 
-Historical context: [multi-service fixture plan](../../docs-legacy/plan/storybook-restructure-phase-6-multi-service.md).
+Historical context: [multi-service fixture plan](https://github.com/InGradient/ingradient-ui/blob/7c2988ba/docs-legacy/plan/storybook-restructure-phase-6-multi-service.md).

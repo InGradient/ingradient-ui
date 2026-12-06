@@ -1,5 +1,5 @@
 /**
- * 4px grid check (DESIGN.md "Borders stay inside the grid" and "What the grid applies to").
+ * 4px grid check (docs/design-system/rules/03-spacing.md SP-02, SP-03, SP-04).
  *
  * Runs after each story's play function in automated runs (`navigator.webdriver`) for page stories
  * that opt in — by default Platform 0.0.1 and Edge 0.0.6. A story turns it off with
@@ -125,5 +125,5 @@ export async function gridCheckAfterEach({ title, parameters, canvasElement }: {
   if (issues.length === 0) return
   const lines = issues.slice(0, 20).map((i) => `  ${i.owner} <${i.tag}> h=${i.height} border=${i.border} cause=${i.cause} "${i.text}"`)
   const more = issues.length > 20 ? `\n  …and ${issues.length - 20} more` : ''
-  throw new Error(`${issues.length} box(es) off the 4px grid (DESIGN.md "Borders stay inside the grid"):\n${lines.join('\n')}${more}`)
+  throw new Error(`${issues.length} box(es) off the 4px grid (docs/design-system SP-03):\n${lines.join('\n')}${more}`)
 }

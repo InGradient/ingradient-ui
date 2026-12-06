@@ -7,7 +7,7 @@ import { CaptureContent } from './workspace/build-capture-content'
  * Edge 캡처 뷰 (`packages/edge-pages/src/capture/CaptureView`).
  * Workspace/Capture 탭에서만 보이던 부품을 셔터 버튼 링 상태별로 분리 검수.
  * 셔터 링은 파란 accent 버튼 위 on-accent 흰 장식이라 #0.3 page 전용 유지 항목.
- * ui-refactoring-rule §11(상태 문서화), §0.3(edge 전용 → pages 계층).
+ * docs/design-system SB-02(상태 문서화), LAY-06(edge 전용 → pages 계층).
  */
 const meta = {
   title: 'Pages/Edge/0.0.1/CaptureView',

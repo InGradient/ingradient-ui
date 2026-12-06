@@ -6,7 +6,7 @@ import { StorybookCard, StorybookGrid, StorybookPage, StorybookSection } from '@
  * Edge 로그 디테일 테이블 (`packages/edge-pages/src/log/LogDetailTableView`).
  * 로그 엔트리 펼침 detail — raw text 를 줄 단위 parse 하거나 key-value 객체를 mono 표로.
  * 카탈로그 Table(컬럼 그리드)과 구조가 달라 edge 전용 유지(#0.3) 한 부품.
- * ui-refactoring-rule §11(상태 문서화), §0.3(edge 전용 → pages 계층).
+ * docs/design-system SB-02(상태 문서화), LAY-06(edge 전용 → pages 계층).
  */
 const meta = {
   title: 'Pages/Edge/0.0.1/LogDetailTable',

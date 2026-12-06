@@ -9,4 +9,4 @@
 
 Production composition은 `@ingradient/platform-pages` 또는 `@ingradient/edge-pages`가 소유한다. 이 폴더는 fixture/runtime, Controls, Actions, Interactions, accessibility, probe, visual review를 연결한다.
 
-Historical context: [multi-service page plan](../../docs-legacy/plan/storybook-restructure-phase-6-multi-service.md).
+Historical context: [multi-service page plan](https://github.com/InGradient/ingradient-ui/blob/7c2988ba/docs-legacy/plan/storybook-restructure-phase-6-multi-service.md).

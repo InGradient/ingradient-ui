@@ -1,70 +1,62 @@
-# Docs
+# 문서 목차
 
-이 폴더는 현재 코드와 운영 계약을 설명하는 활성 문서의 시작점이다.
+`ingradient-ui`의 모든 문서는 여기서 시작한다.
 
-기존에 누적돼 있던 문서는 보존을 위해 [`docs-legacy/`](../docs-legacy/README.md)로 이동했다.
-새 `docs/`는 기준을 다시 정리하면서 필요한 문서부터 순서대로 다시 쓴다.
+## 누가 무엇을 읽는가
 
-## Current Scope
+| 하려는 일 | 읽을 문서 |
+|---|---|
+| UI를 만들거나 고친다 | [디자인 시스템 규칙](./design-system/README.md) |
+| UI PR을 올리거나 검토한다 | [PR 검토 체크리스트](./design-system/review/checklist.md), [검사 실행 방법](./design-system/review/verify.md) |
+| 큰 UI 작업을 기획한다 | [UI 작업 문서와 요청 템플릿](./guides/ui-workflow.md) |
+| 패키지를 배포한다 | [배포 가이드](./guides/publishing.md), [릴리스 노트](./releases/README.md) |
+| 저장소를 처음 본다 | [README](../README.md) |
 
-활성 문서는 다음 계약을 다룬다.
+## 구조
 
-1. `@ingradient/ui`의 token → primitive → component → pattern 경계
-2. `@ingradient/platform-pages`와 `@ingradient/edge-pages`의 controlled product view 경계
-3. Storybook의 executable documentation 계약
-4. package build, unit, accessibility, probe, visual validation
-5. `docs-legacy/`에 보존된 audit/plan의 역사적 판단 기록으로 가는 index
+```text
+docs/
+├── README.md                이 문서
+├── design-system/           만들 때와 검토할 때 같은 기준
+│   ├── README.md            목차, 규칙 번호 체계
+│   ├── rules/01–12          규칙 (유일한 출처)
+│   └── review/              체크리스트, 검사 실행 방법
+├── guides/                  작업 절차 (기획 템플릿, 배포)
+├── releases/                버전별 릴리스 노트
+└── reports/                 날짜별 작업 리포트 (당시 기록, 현재 기준 아님)
+```
 
-## Reading Order
+## 코드 옆 문서
 
-1. [Root Architecture](../README.md)
-2. [Design Contract](../DESIGN.md)
-3. [Reference Index](./reference/README.md)
-4. [Components Vs Patterns](./reference/components-vs-patterns.md)
-5. [UI Refactoring Rules](../ui-refactoring-rule.md)
-6. [UI Workflow Guide](./guides/ui-workflow.md)
-7. [UI Audit Guide](./guides/ui-audit.md)
-8. [Platform Pages Package](../packages/platform-pages/README.md)
-9. [Platform Story Contract](../stories/pages/platform/0.0.1/README.md)
-10. [Platform Migration and Verification](../stories/pages/platform/0.0.1/MIGRATION.md)
+해당 폴더의 사용법이라 코드 옆에 둔다.
 
-## Integration Validation
+| 문서 | 내용 |
+|---|---|
+| [`DESIGN.md`](../DESIGN.md) | `design-system/`으로 가는 안내 |
+| [`CLAUDE.md`](../CLAUDE.md) | AI 작업 규칙 |
+| [`CHANGELOG.md`](../CHANGELOG.md) | 변경 기록 |
+| [`src/tokens/README.md`](../src/tokens/README.md) | 토큰 폴더 구조 |
+| [`src/components/README.md`](../src/components/README.md), [`src/patterns/README.md`](../src/patterns/README.md) | 계층 폴더 안내 |
+| [`packages/platform-pages/README.md`](../packages/platform-pages/README.md) | Platform 화면 패키지 계약 |
+| [`packages/platform-pages/src/catalog/README.md`](../packages/platform-pages/src/catalog/README.md) | Catalog 화면 |
+| [`stories/pages/README.md`](../stories/pages/README.md) | 페이지 스토리 |
+| [`stories/pages/platform/0.0.1/README.md`](../stories/pages/platform/0.0.1/README.md), [`MIGRATION.md`](../stories/pages/platform/0.0.1/MIGRATION.md) | Platform 0.0.1 스토리 계약과 검증 기록 |
+| [`stories/pages/edge/0.0.1`](../stories/pages/edge/0.0.1/README.md), [`0.0.5`](../stories/pages/edge/0.0.5/README.md), [`0.0.6`](../stories/pages/edge/0.0.6/README.md) | Edge 버전별 스토리 |
+| [`stories/builders/README.md`](../stories/builders/README.md), [`stories/fixtures/README.md`](../stories/fixtures/README.md) | 스토리 도구와 fixture |
 
-- [2026-09-08 접근성·화면 기준·패키지 통합 검증](./reports/2026-09-08-integration-readiness.md)
+## 날짜별 리포트
 
-## Work Reports
+`reports/`는 그날 작업의 검증·전달 기록이다. 현재 기준은 `design-system/`과 코드를 따른다. 주요 결정의 배경:
 
-날짜별 작업 리포트는 완료된 변경의 검증·전달 상태를 보존하는 historical snapshot이다. 현재 설계 authority는 코드와 위의 active docs를 따른다.
+- [2026-10-26 표면 깊이 설계](./reports/2026-10-26-surface-depth-design.ko.html)
+- [2026-10-27 기반(4px, 글자, 크기) 결정 D1–D13](./reports/2026-10-27-foundations-report.ko.html)
+- [2026-11-16 Edge 실제 앱과 4px](./reports/2026-11-16-edge-real-app-4px.ko.html)
 
-- [2026-10-05 작업 리포트 — CI 복구·Edge 접근성·공용 버튼·로고·F-07 (HTML, 전후 이미지 주석)](./reports/2026-10-05-work-report.ko.html)
-- [2026-09-21 Edge AS-IS / TO-BE — 변경 영역 표시 이미지 비교](./reports/2026-09-21-edge-as-is-to-be.ko.md)
-- [2026-09-20 Edge 0.0.5 레이어 감사·구현·검증](./reports/2026-09-20-edge-layer-audit-and-plan.ko.md)
-- [2026-09-08 오늘 작업 상세 리포트 — 항목별 비교 이미지](./reports/2026-09-08-daily-work-report.ko.md)
-- [2026-09-08 UI·Platform 통합 진행 리포트 — 전체 성과와 남은 과제](./reports/2026-09-08-consolidated-progress-report.ko.md)
-- [2026-09-02 디자인 시스템 탐색·접근성 기준선 복구](./reports/2026-09-02-token-discovery-and-primitive-boundary-review.md)
-- [2026-08-24 디자인 시스템·Edge 화면 정리](./reports/2026-08-24-design-system-review-and-edge-pages.md)
-- [2026-08-19 Platform 품질·접근성 개선](./reports/2026-08-19-platform-quality-accessibility.md)
+## 지운 문서
 
-## Legacy Docs
+2026-12-06에 끝난 계획·감사·옛 참조 문서(`docs-legacy/` 207개, `docs/reference/`, `ui-refactoring-rule.md`, `docs/guides/ui-audit.md`)를 지웠다. 쓸 만한 내용은 `design-system/`과 `guides/`로 옮겼다. 원문은 커밋 [`7c2988ba`](https://github.com/InGradient/ingradient-ui/tree/7c2988ba)에 있다.
 
-기존 운영 문서, 계획 문서, 릴리즈 노트, 상세 reference는 당분간 `docs-legacy/`에 유지한다.
-
-- [Legacy Docs Index](../docs-legacy/README.md)
-- [Legacy Reference](../docs-legacy/reference/README.md)
-- [Legacy Releases](../docs-legacy/releases/README.md)
-
-## Rewrite Principle
-
-새 문서는 이전 문서를 그대로 복사하지 않는다.
-
-- 먼저 현재 팀이 실제로 쓰는 판단 기준을 정리한다
-- 중복된 설명은 줄인다
-- Storybook과 코드 구조를 기준으로 다시 쓴다
-- reference와 rule을 분리해서 유지한다
-
-## Current Documentation Strategy
-
-- 코드, public exports, Storybook IDs, probes, visual targets, 문서를 하나의 contract migration으로 취급한다.
-- package-owned view가 바뀌면 소비 story와 검증 경로를 같은 변경에서 갱신한다.
-- 완료된 audit/plan은 `docs-legacy/`에 보존하고, 현재 authority 문서로 오해되지 않도록 status banner와 최신 문서 링크를 둔다.
-- 새 운영 기준은 active docs에 기록하고, 더 이상 현재 구조를 설명하지 않는 문서는 `docs-legacy/`에 보존한다.
+```bash
+git show 7c2988ba:docs-legacy/README.md     # 예: 지운 문서 보기
+git ls-tree -r --name-only 7c2988ba docs-legacy
+```

@@ -112,51 +112,27 @@ const requiredStoryFiles = [
   'src/components/icons/icon-gallery.stories.tsx',
 ]
 
+/**
+ * Design-system documentation: the single source for build and review rules.
+ * The legacy markdown reference (docs-legacy/) was removed on 2026-12-06; see docs/README.md.
+ */
 const requiredReferenceFiles = [
-  'docs-legacy/reference/getting-started.md',
-  'docs-legacy/reference/foundations.md',
-  'docs-legacy/reference/troubleshooting.md',
-  'docs-legacy/reference/coverage-matrix.md',
-  'docs-legacy/reference/components/button.md',
-  'docs-legacy/reference/components/file-input.md',
-  'docs-legacy/reference/components/text-field.md',
-  'docs-legacy/reference/components/select.md',
-  'docs-legacy/reference/components/checkbox-switch.md',
-  'docs-legacy/reference/components/avatar-badge.md',
-  'docs-legacy/reference/components/notification-badge.md',
-  'docs-legacy/reference/components/navigation.md',
-  'docs-legacy/reference/components/vertical-tabs.md',
-  'docs-legacy/reference/components/tabs.md',
-  'docs-legacy/reference/components/table.md',
-  'docs-legacy/reference/components/image-grid.md',
-  'docs-legacy/reference/components/charts.md',
-  'docs-legacy/reference/components/feedback.md',
-  'docs-legacy/reference/components/toast.md',
-  'docs-legacy/reference/components/progress.md',
-  'docs-legacy/reference/components/alert.md',
-  'docs-legacy/reference/components/empty-loading.md',
-  'docs-legacy/reference/components/icons.md',
-  'docs-legacy/reference/components/surfaces.md',
-  'docs-legacy/reference/components/overlays.md',
-  'docs-legacy/reference/components/drawer.md',
-  'docs-legacy/reference/components/tooltip.md',
-  'docs-legacy/reference/components/menus-and-overlays.md',
-  'docs-legacy/reference/components/workspace-blocks.md',
-  'docs-legacy/reference/components/dialog-shell.md',
-  'docs-legacy/reference/patterns/app-shell.md',
-  'docs-legacy/reference/patterns/sidebar-shell.md',
-  'docs-legacy/reference/patterns/toolbar.md',
-  'docs-legacy/reference/patterns/layouts.md',
-  'docs-legacy/reference/patterns/split-layout.md',
-  'docs-legacy/reference/patterns/settings-shell.md',
-  'docs-legacy/reference/patterns/dashboard-grid.md',
-  'docs-legacy/reference/patterns/list-detail.md',
-  'docs-legacy/reference/patterns/forms.md',
-  'docs-legacy/reference/patterns/form-section.md',
-  'docs-legacy/reference/recipes/auth-page.md',
-  'docs-legacy/reference/recipes/table-page.md',
-  'docs-legacy/reference/recipes/settings-page.md',
-  'docs-legacy/reference/recipes/gallery-like-browser.md',
+  'docs/README.md',
+  'docs/design-system/README.md',
+  'docs/design-system/rules/01-layers.md',
+  'docs/design-system/rules/02-tokens.md',
+  'docs/design-system/rules/03-spacing.md',
+  'docs/design-system/rules/04-typography.md',
+  'docs/design-system/rules/05-color.md',
+  'docs/design-system/rules/06-shape-depth.md',
+  'docs/design-system/rules/07-size-icon.md',
+  'docs/design-system/rules/08-components.md',
+  'docs/design-system/rules/09-component-api.md',
+  'docs/design-system/rules/10-states-motion.md',
+  'docs/design-system/rules/11-a11y.md',
+  'docs/design-system/rules/12-storybook-files.md',
+  'docs/design-system/review/checklist.md',
+  'docs/design-system/review/verify.md',
 ]
 
 const missingStoryFiles = requiredStoryFiles.filter((relativePath) => !fs.existsSync(path.join(repoRoot, relativePath)))
@@ -174,4 +150,4 @@ if (missingStoryFiles.length > 0 || missingReferenceFiles.length > 0) {
   process.exit(1)
 }
 
-console.log('Storybook seed and legacy markdown reference coverage checks passed.')
+console.log('Storybook seed and design-system documentation coverage checks passed.')
