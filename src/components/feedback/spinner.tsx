@@ -1,11 +1,7 @@
-import { rotations } from '../../tokens/core'
-import styled, { keyframes } from 'styled-components'
+import styled from 'styled-components'
+import { spinning } from '../../primitives/recipes/motion'
 import React from 'react'
 import { iconSizeNumbers } from '../../tokens/core'
-
-const spin = keyframes`
-  to { transform: rotate(${rotations.full}); }
-`
 
 const sizeMap = {
   sm: iconSizeNumbers.sm,
@@ -30,7 +26,7 @@ const SpinnerEl = styled.span<{ $px: number; $color: string }>`
   border: var(--ig-border-2px) solid var(--ig-color-border-subtle);
   border-top-color: ${(p) => p.$color};
   border-radius: 50%;
-  animation: ${spin} var(--ig-motion-spinner) linear infinite;
+  ${spinning()}
   vertical-align: middle;
 `
 

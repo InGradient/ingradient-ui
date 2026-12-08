@@ -1,6 +1,6 @@
-import { rotations } from '@ingradient/ui'
 import { IconButton } from '@ingradient/ui/components'
-import styled, { css, keyframes } from 'styled-components'
+import styled, { css } from 'styled-components'
+import { spinning } from '@ingradient/ui/primitives'
 
 export const Header = styled.div`
   display: flex;
@@ -12,11 +12,9 @@ export const Header = styled.div`
   flex-shrink: 0;
 `
 
-const spinAnim = keyframes`to { transform: rotate(${rotations.full}); }`
-
 export const RefreshBtn = styled(IconButton).attrs({ variant: 'secondary' as const, size: 'sm' as const })<{ $spinning?: boolean }>`
   svg {
-    ${(p) => p.$spinning && css`animation: ${spinAnim} var(--ig-motion-spinner) linear infinite;`}
+    ${(p) => p.$spinning && css`${spinning()}`}
   }
 `
 

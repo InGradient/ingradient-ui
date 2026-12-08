@@ -1,9 +1,8 @@
-import { rotations } from '@ingradient/ui'
-import styled, { css, keyframes } from 'styled-components';
+import styled, { css } from 'styled-components';
+import { spinning } from '@ingradient/ui/primitives';
 import { withSurfaceDepth } from '@ingradient/ui/primitives'
 import { edgeGeometry } from '../geometry'
 
-const captureSpinAnim = keyframes`to { transform: rotate(${rotations.full}); }`;
 
 export { Spinner as ConnectingSpinner } from '@ingradient/ui/components';
 
@@ -168,7 +167,7 @@ export const CaptureButton = styled.button<{ $capturing?: boolean }>`
           border-radius: 50%;
           border: var(--ig-border-2px) solid var(--ig-color-border-strong);
           border-top-color: var(--ig-color-white-90);
-          animation: ${captureSpinAnim} var(--ig-motion-spinner-fast) linear infinite;
+          ${spinning('var(--ig-motion-spinner-fast)')}
         }
       `
     : css`
