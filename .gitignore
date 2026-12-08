@@ -6,3 +6,6 @@ storybook-static/
 playwright-report/
 test-results/
 .DS_Store
+
+# npm pack output (publish workflow builds it fresh)
+*.tgz

@@ -27,10 +27,11 @@ page 코드는 공용 컴포넌트를 **조합**한다. 다시 스타일하거�
 | 대화상자 | `DialogShell`, `ConfirmDialog`, `ChoiceDialog`, `TextInputDialog`, `TwoColumnDialog`, `Drawer` |
 | 떠 있는 것 | `Menu`·`MenuItem`, `MenuPopover`, `PopoverCard`, `ContextMenuWithSubmenus`, `FilterPopover`, `Tooltip`, `HelpTooltip`, `Scrim` |
 | 표시 | `Table`, `SelectableListItem`, `TagList`, `Card`, `SectionPanel`, `CodeBlock`, `Divider` |
+| 이미지 | `ImageCard`(모든 이미지 그리드 카드, 4:3, 이름은 hover·focus 때), `ImageGrid`·`VirtualizedImageGrid`(배치만), `SyncStatusChip`(동기화 상태) |
 | 피드백 | `EmptyState`, `Skeleton`, `Spinner`, `ProgressBar`, `Alert`, `useToast`, `Badge`, `NotificationBadge`, `StatusDot` |
 | 구조 | `SidebarShell`, `SettingsSection`, `ResizableColumnsLayout`, `SidePanelLayout`, `BarChartCard`·`LineChartCard`·`PieChartCard`, `ImageGrid` |
 
-- 같은 역할을 하는 공용 컴포넌트가 있으면 그것을 쓴다. 모양이 조금 다르면 공용 컴포넌트에 variant·slot을 제안한다([LAY-04](./01-layers.md#lay-04-어디에-만들지-아래-계층부터)).
+- 같은 역할을 하는 공용 컴포넌트가 있으면 그것을 쓴다. 실제 사례: 이미지 카드가 `ImageCard`와 `SelectableGridCell` 두 개라 Platform Catalog와 Edge가 달랐다(2026-12, #40에서 `ImageCard` 하나로). 모양이 조금 다르면 공용 컴포넌트에 variant·slot을 제안한다([LAY-04](./01-layers.md#lay-04-어디에-만들지-아래-계층부터)).
 - 다른 제품(Platform ↔ Edge)이 같은 역할을 어떻게 했는지 먼저 본다. 같은 역할에 다른 아이콘·버튼을 쓰지 않는다.
 - 공용 컴포넌트를 page에서 `styled(Button)`으로 덮어써 색·크기·모서리를 바꾸지 않는다. 배치(margin, 정렬, 폭)만 caller가 정한다.
 - 모양이 비슷하다는 이유만으로 서로 다른 의미의 컴포넌트를 합치지 않는다. 합치기 전에 의미와 계층을 먼저 정한다.
