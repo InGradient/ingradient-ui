@@ -149,7 +149,7 @@ The six probes cover 89 cases in total.
 
 - [MIGRATION.md](./MIGRATION.md) — source/target code comparison, API adapters, coverage, and verification contract
 - [@ingradient/platform-pages](../../../../packages/platform-pages/README.md) — current package ownership and public-boundary contract
-- [DESIGN.md](../../../../DESIGN.md) — current visual, responsive, interaction, and accessibility contract
-- [platform-pages-package-plan.md](../../../../docs-legacy/plan/platform-pages-package-plan.md) — historical package plan
-- [platform-pages-extraction-roadmap.md](../../../../docs-legacy/plan/platform-pages-extraction-roadmap.md) — historical phase roadmap
-- [platform-pages-usage.md](../../../../docs-legacy/plan/platform-pages-usage.md) — historical consumer guide
+- [디자인 시스템 규칙](../../../../docs/design-system/README.md) — current visual, responsive, interaction, and accessibility contract
+- [platform-pages-package-plan.md](https://github.com/InGradient/ingradient-ui/blob/7c2988ba/docs-legacy/plan/platform-pages-package-plan.md) — historical package plan
+- [platform-pages-extraction-roadmap.md](https://github.com/InGradient/ingradient-ui/blob/7c2988ba/docs-legacy/plan/platform-pages-extraction-roadmap.md) — historical phase roadmap
+- [platform-pages-usage.md](https://github.com/InGradient/ingradient-ui/blob/7c2988ba/docs-legacy/plan/platform-pages-usage.md) — historical consumer guide

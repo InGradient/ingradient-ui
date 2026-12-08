@@ -14,7 +14,7 @@ export const Page = styled.div`
 
 export const Content = styled(Stack)`
   width: min(var(--ig-layout-size-form), calc(100vw - var(--ig-spacing-16) * 2));
-  /* Single-form page: generous spacing like Login and Signup (DESIGN.md §4). */
+  /* Single-form page: generous spacing like Login and Signup (docs/design-system SP-07). */
   gap: var(--ig-spacing-24);
   margin: auto;
 `
@@ -52,7 +52,7 @@ export const Form = styled.form`
 
 /**
  * A form section is a heading and its fields, not a box: sections are separated by a 1px line
- * so fields sit at the same 32px inset as Login and Signup (DESIGN.md §4).
+ * so fields sit at the same 32px inset as Login and Signup (docs/design-system SP-07).
  */
 export const Section = styled.section`
   display: flex;

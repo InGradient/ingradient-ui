@@ -1,6 +1,6 @@
 # UI 작업 문서와 요청 템플릿
 
-UI 변경을 계획하고 phase별 구현 범위를 고정하는 절차다. 핵심 layer/package 규칙은 [`ui-refactoring-rule.md`](../../ui-refactoring-rule.md)를 따른다.
+UI 변경을 계획하고 phase별 구현 범위를 고정하는 절차다. 규칙은 [디자인 시스템 규칙](../design-system/README.md)을 따르고, 검증은 [검사 실행 방법](../design-system/review/verify.md)을 따른다.
 
 ## 언제 문서가 필요한가
 

@@ -78,7 +78,7 @@ export interface SidebarShellProps {
 const DEFAULT_WIDTH_EXPANDED = 180
 const DEFAULT_WIDTH_COLLAPSED = 72
 
-// Panel collapse/expand uses the shared panel icon pair (DESIGN.md §9, IconButton rule).
+// Panel collapse/expand uses the shared panel icon pair (docs/design-system CMP-03).
 function CollapseIcon() {
   return <PanelLeftCloseIcon size={iconSizeNumbers.md} aria-hidden />
 }

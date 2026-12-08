@@ -14,5 +14,5 @@ Storybook 안에서 layout, page composition, theme preset을 조정하고 결�
 
 Historical context:
 
-- [Storybook architecture](../../docs-legacy/storybook_architecture_restructure.md)
-- [Builder implementation plan](../../docs-legacy/plan/storybook-restructure-phase-5-builders.md)
+- [Storybook architecture](https://github.com/InGradient/ingradient-ui/blob/7c2988ba/docs-legacy/storybook_architecture_restructure.md)
+- [Builder implementation plan](https://github.com/InGradient/ingradient-ui/blob/7c2988ba/docs-legacy/plan/storybook-restructure-phase-5-builders.md)

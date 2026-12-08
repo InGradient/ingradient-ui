@@ -11,7 +11,7 @@ const TONE_COLOR: Record<StatusDotTone, string> = {
 
 /**
  * 색 상태 점(dot). 연결/동기화 등 상태를 색으로만 표시하는 작은 인디케이터.
- * 도메인 무관 — caller 가 자기 상태를 `$tone` 으로 매핑한다 (ui-refactoring-rule §3).
+ * 도메인 무관 — caller 가 자기 상태를 `$tone` 으로 매핑한다 (docs/design-system API-01).
  */
 export const StatusDot = styled.button<{ $tone: StatusDotTone }>`
   width: var(--ig-size-dot-lg);

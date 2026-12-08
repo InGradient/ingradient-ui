@@ -23,4 +23,4 @@ Platform `0.0.1`의 deterministic mock data와 UX scenario를 제공한다.
 
 - [Platform Story Contract](../../../../stories/pages/platform/0.0.1/README.md)
 - [Platform Migration and Verification](../../../../stories/pages/platform/0.0.1/MIGRATION.md)
-- [Historical Phase 2 Plan](../../../../docs-legacy/plan/storybook-restructure-phase-2-platform-pages.md)
+- [Historical Phase 2 Plan](https://github.com/InGradient/ingradient-ui/blob/7c2988ba/docs-legacy/plan/storybook-restructure-phase-2-platform-pages.md)

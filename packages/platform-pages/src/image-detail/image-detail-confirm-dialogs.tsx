@@ -29,7 +29,7 @@ export interface ImageDetailConfirmDialogsProps {
 }
 
 /**
- * Shared DialogShell (DESIGN.md "Dialogs"): labelled title, Escape closes, focus moves in on open and
+ * Shared DialogShell (docs/design-system CMP-04): labelled title, Escape closes, focus moves in on open and
  * returns on close, Tab stays inside. `onDismiss` is omitted while work is running, so Escape, the
  * backdrop and the close button cannot cancel it.
  */

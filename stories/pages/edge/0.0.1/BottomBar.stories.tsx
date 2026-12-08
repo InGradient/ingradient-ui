@@ -8,7 +8,7 @@ import { BOTTOM_BAR_LABELS } from './shared/labels'
 /**
  * Edge 하단 상태바 (`packages/edge-pages/src/chrome/BottomBarView`).
  * Workspace 셸 안에서만 보이던 부품을 상태별로 분리 검수 — SyncChip / StatChip /
- * 연결 상태 / 삭제 진행. ui-refactoring-rule §11(상태 문서화), §0.3(edge 전용 → pages 계층).
+ * 연결 상태 / 삭제 진행. docs/design-system SB-02(상태 문서화), LAY-06(edge 전용 → pages 계층).
  */
 const meta = {
   title: 'Pages/Edge/0.0.1/BottomBar',

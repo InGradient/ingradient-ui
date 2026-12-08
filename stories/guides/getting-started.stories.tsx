@@ -44,7 +44,7 @@ export const Overview: Story = {
       </StorybookSection>
       <StorybookSection title="Authoring Rule">
         <p style={{ margin: 0, lineHeight: 1.7, color: 'var(--ig-color-text-muted)' }}>
-          New public exports should ship with a `Playground` story, a `Review` story, and any required `Scenario` or `Page` stories. If users need the surface often, keep the matching Markdown companion in `docs/reference/**` in sync.
+          New public exports should ship with a `Playground` story, a `Review` story, and any required `Scenario` or `Page` stories. Rules for stories and components live in `docs/design-system/` (start with `rules/12-storybook-files.md`).
         </p>
       </StorybookSection>
     </StorybookPage>

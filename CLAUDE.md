@@ -13,7 +13,7 @@
 - page package와 Storybook은 API, router, global store를 직접 소유하지 않고 props/callback으로 앱과 연결한다
 - operational page story는 package-owned view를 렌더하고 fixture/runtime만 조정한다
 - 파일 하나는 200줄 미만
-- 하드코딩 금지 — 상수 또는 환경변수 사용
+- 하드코딩 금지 — 디자인 값은 토큰으로(`docs/design-system/rules/02-tokens.md`). 파일 상수로 숨기는 것도 하드코딩이다. 설정 값은 상수 또는 환경변수
 - 기존 코드 패턴을 따른다. 새 패턴을 도입하지 않는다
 - 요청받은 것만 구현한다. 요청하지 않은 기능, 추상화, "향후 확장성"을 미리 넣지 않는다
 
@@ -24,9 +24,9 @@
 - package build, unit, focused Storybook MCP, static probe를 통과한 뒤 완료로 기록한다
 
 ## UI 작업 문서
-- 핵심 계층 규칙은 `ui-refactoring-rule.md`를 따른다
+- 디자인 시스템 규칙(계층, 토큰, 4px, 컴포넌트 위계, 접근성, Storybook)은 `docs/design-system/`을 따른다. 규칙을 바꾸면 같은 변경에서 `docs/design-system/rules/`를 고친다
+- UI PR은 `docs/design-system/review/checklist.md`로 검토하고, 검사는 `docs/design-system/review/verify.md`대로 돌린다
 - 기획/Phase/구현 요청 템플릿은 `docs/guides/ui-workflow.md`를 사용한다
-- lint/source/Storybook 감사 절차는 `docs/guides/ui-audit.md`를 사용한다
 
 ## 커밋
 - 커밋 메시지는 한국어로 작성한다

@@ -106,5 +106,5 @@ For affected UI, also run focused Storybook MCP tests and the relevant script un
 ## Focused boundary notes
 
 - [Catalog public/responsive boundary](./src/catalog/README.md)
-- [Design contract](../../DESIGN.md)
-- [Components vs patterns](../../docs/reference/components-vs-patterns.md)
+- [디자인 시스템 규칙](../../docs/design-system/README.md)
+- [계층과 component·pattern 구분](../../docs/design-system/rules/01-layers.md)

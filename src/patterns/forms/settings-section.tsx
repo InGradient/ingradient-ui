@@ -6,7 +6,7 @@ type SettingsSectionTone = 'default' | 'danger'
 
 /**
  * A settings section is a heading plus its rows, separated from the previous section by a 1px line
- * (24px above and below with the 8px stack gap), not a box inside the modal (DESIGN.md §5).
+ * (24px above and below with the 8px stack gap), not a box inside the modal (docs/design-system CMP-08).
  * The danger tone keeps an alert box: it marks a real boundary around irreversible actions.
  */
 const SectionBase = styled.section<{ $tone: SettingsSectionTone }>`

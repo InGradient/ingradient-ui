@@ -1,15 +1,17 @@
 # Tokens Layer
 
-이 폴더는 디자인 값의 source of truth를 가진다. 현재 시각 계약은 [`DESIGN.md`](../../DESIGN.md)를 따른다.
+이 폴더는 디자인 값의 source of truth를 가진다. 사용 규칙은 [`docs/design-system/`](../../docs/design-system/README.md)을 따른다(특히 [02 토큰](../../docs/design-system/rules/02-tokens.md)).
 
 ## Layers
 
 - `core/` (17 카테고리)
   - raw 절대값:
     - **Color**: `colors.ts` (foundationColors 다크/라이트), `chart-colors.ts` (Recharts palette)
-    - **Spacing**: `spacing.ts` (1px/2px/3px/-1px/-2px/-4 + 1Plus(5)/2Plus(7) + 1~13 scale + hoverLiftY)
-    - **Typography**: `typography.ts` (fontFamily + 11-tier size + 5-tier weight + 7-tier letter-spacing + 6-tier line-height)
-    - **Radius**: `radius.ts`
+    - **Spacing**: `spacing.ts` — `spacing4` (`--ig-spacing-{px}` 4px 척도), `spacingRoles` (`--ig-gap-*`·`--ig-inset-*`), 레거시 `spacingScale` (`--ig-space-*`; 새 코드는 0·1px·음수만)
+    - **Typography**: `typography.ts` (font family, weight, letter-spacing, 텍스트 역할 `--ig-text-<role>` + `-leading`; 레거시 `--ig-font-size-*`)
+    - **Radius**: `radius.ts` (깊이별 `--ig-depth-1|2|3-radius` 포함)
+    - **Component sizes**: `component-sizes.ts` (`--ig-size-*`, 4배수 테스트)
+    - **Layout sizes**: `layout-sizes.ts` (`--ig-layout-size-*`, 4배수 테스트)
     - **Shadow**: `shadows.ts` (dark + light)
     - **Border**: `borders.ts` (1px/2px/3px)
     - **Effects**: `effects.ts` (blur 2xs/xs/sm/md/lg/xl)

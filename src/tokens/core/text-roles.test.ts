@@ -3,7 +3,7 @@ import { renderTokensCss } from '../globals/css-contract'
 import { fontLeading, textRoles, typographyScale } from './typography'
 
 describe('text roles', () => {
-  it('match DESIGN.md §3 sizes and line heights', () => {
+  it('match docs/design-system TY-01 sizes and line heights', () => {
     const table = Object.fromEntries(Object.entries(textRoles).map(([k, v]) => [k, `${v.size}/${v.leading}`]))
     expect(table).toEqual({
       micro: '11px/16px',

@@ -36,7 +36,6 @@ ingradient-ui/
 ├─ apps/
 ├─ tests/probes/
 ├─ docs/
-├─ docs-legacy/
 └─ lib/  # generated only
 ```
 
@@ -45,11 +44,10 @@ ingradient-ui/
 - `packages/edge-pages`: Edge 제품 view와 controlled prop contract
 - `.storybook`, `stories`: Storybook configuration and executable docs
 - `apps/storybook-smoke-consumer`: package 소비 smoke 검증 앱
-- `docs`: 새 문서 체계
-- `docs-legacy`: 이전 문서 아카이브
+- `docs`: 모든 문서의 시작점 ([목차](./docs/README.md))
 - `lib`: 빌드 산출물
 
-사용자-facing 포털은 Storybook을 우선하고, 새 운영 기준은 `docs/`에서 다시 쌓는다. 이전 문서는 `docs-legacy/`에 보존한다.
+사용자-facing 포털은 Storybook이다. UI를 만들거나 검토하는 기준은 [`docs/design-system/`](./docs/design-system/README.md)에 있다.
 
 ## Token Source Strategy
 
@@ -105,21 +103,11 @@ Visual snapshots are platform-specific. Checked-in baselines use `chromium-linux
 ## Docs
 
 - user-facing Storybook: `npm run storybook` 후 `http://localhost:6006`
-- [Docs Index](./docs/README.md)
-- [Design Contract](./DESIGN.md)
+- [문서 목차](./docs/README.md)
+- [디자인 시스템 규칙](./docs/design-system/README.md) — 만들 때와 검토할 때 같은 기준
+- [PR 검토 체크리스트](./docs/design-system/review/checklist.md)
 - [Platform Pages Package](./packages/platform-pages/README.md)
 - [Platform Story Contract](./stories/pages/platform/0.0.1/README.md)
-- [Components Vs Patterns](./docs/reference/components-vs-patterns.md)
-- [Reference Docs](./docs/reference/README.md)
-- [Legacy Docs Index](./docs-legacy/README.md)
-- [Legacy Philosophy](./docs-legacy/concepts/PHILOSOPHY.md)
-- [Legacy Architecture](./docs-legacy/concepts/ARCHITECTURE.md)
-- [Legacy Boundaries](./docs-legacy/concepts/BOUNDARIES.md)
-- [Legacy Documentation Strategy](./docs-legacy/guides/DOCUMENTATION_STRATEGY.md)
-- [Legacy Storybook Guide](./docs-legacy/guides/STORYBOOK_GUIDE.md)
-- [Legacy File Rules](./docs-legacy/rules/FILE_RULES.md)
-- [Legacy Reference Docs](./docs-legacy/reference/README.md)
-- [Legacy Releases](./docs-legacy/releases/README.md)
 - [Changelog](./CHANGELOG.md)
 
 ## Package Consumer Validation
