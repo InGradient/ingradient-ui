@@ -93,6 +93,22 @@ export const ModalHeader = styled.div`
   width: 100%;
   flex-shrink: 0;
   gap: var(--ig-spacing-8);
+  /* Leave room for the shell's top-right close button. */
+  padding-right: calc(var(--ig-control-height-md) + var(--ig-spacing-16));
+`;
+
+export const ModalTitle = styled.h2`
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  order: -1;
+  font-size: var(--ig-text-body);
+  line-height: var(--ig-text-body-leading);
+  font-weight: var(--ig-font-weight-semibold);
+  color: var(--ig-color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `;
 
 export const ModalHeaderCenter = styled.div`

@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { popupSizeNumbers } from '../../tokens/core'
+import { useDialogFocus } from '../../components/overlays/use-dialog-focus'
 import {
   MediaDialogBackdrop,
   MediaDialogContent,
@@ -11,7 +12,7 @@ import {
 } from './media-dialog-shell.styles'
 
 export interface MediaDialogShellProps {
-  /** Backdrop 클릭 시 호출. 없으면 backdrop click 이 무시됩니다. */
+  /** Backdrop 클릭과 Escape에서 호출. 없으면 둘 다 무시된다. */
   onClose?: () => void
   /** 메인 영역 — 보통 toolbar + canvas 같은 column layout. */
   main: React.ReactNode
@@ -65,13 +66,17 @@ export function MediaDialogShell({
   ariaLabel,
   positioning = 'fixed',
 }: MediaDialogShellProps) {
+  const dialogRef = useRef<HTMLDivElement>(null)
+  // Same keyboard contract as DialogShell: focus in/out, Escape closes, Tab stays inside.
+  useDialogFocus(dialogRef, onClose)
+
   const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget) return
     onClose?.()
   }
 
   return (
-    <MediaDialogOverlay role="dialog" aria-modal="true" aria-label={ariaLabel} $positioning={positioning}>
+    <MediaDialogOverlay ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={ariaLabel} $positioning={positioning}>
       <MediaDialogBackdrop onClick={handleBackdropClick} aria-hidden />
       {overlay}
       <MediaDialogContent

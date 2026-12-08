@@ -2,9 +2,10 @@ import { popupSizeNumbers } from '@ingradient/ui'
 import { iconSizeNumbers } from '@ingradient/ui'
 import { useEffect, useId, useRef } from 'react'
 import {
-  Button, Checkbox, ConfirmDialog, DialogShell, EmptyState, FilterPopover, FilterPopoverSection,
+  Button, Checkbox, ConfirmDialog, EmptyState, FilterPopover, FilterPopoverSection, IconButton,
 } from '@ingradient/ui'
-import { TextField, DropdownSelect, EyeIcon, EyeOffIcon, FilterIcon, ExpandIcon, CollapseIcon, PointerIcon, SquareIcon, MenuIconButton } from '@ingradient/ui/components'
+import { MediaDialogShell } from '@ingradient/ui/patterns'
+import { TextField, DropdownSelect, ClosePanelIcon, EyeIcon, EyeOffIcon, FilterIcon, ExpandIcon, CollapseIcon, PointerIcon, SquareIcon, MenuIconButton } from '@ingradient/ui/components'
 import {
   ImagesFilterDateLabel, ImagesFilterDateRow,
   ImagesFilterWrap,
@@ -13,7 +14,7 @@ import {
   ModalBBoxCanvasWrap, ModalBBoxToolbar,
   ModalHeader, ModalHeaderLeft,
   ModalToolbarSpacer, ModalBboxCount,
-  ModalHint, ModalInner,
+  ModalHint, ModalInner, ModalTitle,
 } from './ImagesView.styles'
 import { EdgeImagesGridView } from './EdgeImagesGridView'
 import type { ImagesViewProps } from './types'
@@ -187,9 +188,19 @@ export function ImagesView(props: ImagesViewProps): JSX.Element {
           />
         )}
         {modalOpen && modalActiveImage && (
-          <DialogShell title={modalActiveImage.label} onClose={onCloseModal}
+          // Same image-detail frame as Platform (MediaDialogShell): close at the top right, Escape, focus return.
+          <MediaDialogShell
+            ariaLabel={modalActiveImage.label}
+            onClose={onCloseModal}
             width={modalIsFullscreen ? '100vw' : 'min(var(--ig-popup-3xl-mid), 95vw)'}
-            height={modalIsFullscreen ? '100dvh' : '85dvh'}>
+            height={modalIsFullscreen ? '100dvh' : '85dvh'}
+            topRight={(
+              <IconButton variant="secondary" aria-label={labels.modal.close} title={labels.modal.close}
+                onClick={(e) => { e.stopPropagation(); onCloseModal() }}>
+                <ClosePanelIcon size={iconSizeNumbers.lg} />
+              </IconButton>
+            )}
+            main={(
           <ModalInner ref={modalContentRef}
             onTouchStart={(e) => { touchStartY.current = e.touches[0]?.clientY ?? null }}
             onTouchEnd={(e) => {
@@ -202,6 +213,7 @@ export function ImagesView(props: ImagesViewProps): JSX.Element {
             }}
           >
               <ModalHeader>
+                <ModalTitle title={modalActiveImage.label}>{modalActiveImage.label}</ModalTitle>
                 {onModalSwipeNavigate && <>
                   <Button size="sm" variant="secondary" onClick={() => onModalSwipeNavigate(-1)}>{props.modalPreviousLabel ?? 'Previous image'}</Button>
                   <Button size="sm" variant="secondary" onClick={() => onModalSwipeNavigate(1)}>{props.modalNextLabel ?? 'Next image'}</Button>
@@ -261,7 +273,8 @@ export function ImagesView(props: ImagesViewProps): JSX.Element {
                 </ModalBBoxToolbar>
               )}
             </ModalInner>
-          </DialogShell>
+            )}
+          />
         )}
       </ImagesWrapper>
     </>
