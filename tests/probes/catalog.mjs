@@ -73,6 +73,8 @@ const cases = [
     id: STORY.activeFilters,
     name: 'active-filtered-results',
     check: async (page) => {
+      // Count after the filtered grid renders; counting right after navigation read 0.
+      await page.locator('[data-image-id]').first().waitFor({ state: 'visible' })
       const cards = await page.locator('[data-image-id]').count()
       assert(cards === 2, `active-filtered-results: expected 2 matching images, got ${cards}`)
     },

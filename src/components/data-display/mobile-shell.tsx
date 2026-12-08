@@ -10,9 +10,10 @@ const ROOT_STYLE = {
 }
 
 const TOP_BAR_STYLE = {
-  padding: 'var(--ig-space-4) var(--ig-space-6)',
+  padding: 'var(--ig-spacing-8) var(--ig-spacing-12)',
   background: 'var(--ig-color-surface-raised)',
-  borderBottom: 'var(--ig-border-1px) solid var(--ig-color-border-subtle)',
+  // Bottom divider drawn inside the box so the bar stays on the 4px grid (docs/design-system SP-03).
+  boxShadow: 'inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle)',
   flexShrink: 0,
   position: 'relative' as const,
   zIndex: 'var(--ig-z-header)' as unknown as number,
