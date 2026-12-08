@@ -430,6 +430,8 @@ export interface CaptureOptimizeLabels {
   notOk: string
   current: string
   next: string
+  /** Accessible name of the row-label column in the current/next table. Default "Setting". */
+  setting?: string
   exposure: string
   avg: string
   brightnessMax: string

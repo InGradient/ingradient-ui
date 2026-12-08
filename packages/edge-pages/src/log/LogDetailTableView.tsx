@@ -1,30 +1,14 @@
 import styled from 'styled-components'
+import { InfoRow, InfoRowLabel, InfoRowValue } from '@ingradient/ui/components'
 import type { LogDetailTableViewProps } from './types'
 
-const Table = styled.table`
-  width: 100%;
+// Key/value detail of a log entry: the shared InfoRow list (same as Platform image metadata),
+// not a data table — there are no column headers (docs/design-system CMP-01).
+const List = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: var(--ig-spacing-4);
   font-family: var(--ig-font-mono);
-  font-size: var(--ig-text-caption);
-  line-height: var(--ig-text-caption-leading);
-  border-collapse: collapse;
-`
-
-const Th = styled.th`
-  text-align: left;
-  padding: var(--ig-spacing-8) var(--ig-spacing-8);
-  font-weight: var(--ig-font-weight-bold);
-  color: var(--ig-color-text-muted);
-  box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle);
-  vertical-align: top;
-  white-space: nowrap;
-`
-
-const Td = styled.td`
-  padding: var(--ig-spacing-8) var(--ig-spacing-8);
-  color: var(--ig-color-text-secondary);
-  box-shadow: inset 0 var(--ig-space-neg-1px) 0 var(--ig-color-border-subtle);
-  vertical-align: top;
-  word-break: break-word;
 `
 
 function renderValue(v: unknown): string {
@@ -51,30 +35,26 @@ export function LogDetailTableView(props: LogDetailTableViewProps): JSX.Element 
     const rows = parseTextToRows(text)
     if (rows.length === 0) return null
     return (
-      <Table>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i}>
-              {row.key ? <Th>{row.key}</Th> : <Td colSpan={2}>{row.value}</Td>}
-              {row.key && <Td>{row.value}</Td>}
-            </tr>
-          ))}
-        </tbody>
-      </Table>
+      <List>
+        {rows.map((row, i) => (
+          <InfoRow key={i}>
+            {row.key ? <InfoRowLabel>{row.key}</InfoRowLabel> : null}
+            <InfoRowValue>{row.value}</InfoRowValue>
+          </InfoRow>
+        ))}
+      </List>
     )
   }
   if (!details) return null
   const entries = Object.entries(details)
   return (
-    <Table>
-      <tbody>
-        {entries.map(([k, v]) => (
-          <tr key={k}>
-            <Th>{k}</Th>
-            <Td>{renderValue(v)}</Td>
-          </tr>
-        ))}
-      </tbody>
-    </Table>
+    <List>
+      {entries.map(([k, v]) => (
+        <InfoRow key={k}>
+          <InfoRowLabel>{k}</InfoRowLabel>
+          <InfoRowValue>{renderValue(v)}</InfoRowValue>
+        </InfoRow>
+      ))}
+    </List>
   )
 }

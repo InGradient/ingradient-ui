@@ -54,6 +54,10 @@ export type TableProps<T> = {
   minWidth?: string | number
   /** Footer row (tfoot). Length should match columns.length. 각 column 의 numeric/mono prop 이 그대로 적용됨. */
   footer?: React.ReactNode[]
+  /** `compact`: control-height-xs rows and caption text, for dense result tables inside dialogs and panels. */
+  density?: 'default' | 'compact'
+  /** Row emphasis: `highlight` (e.g. the recommended row) or `muted` (e.g. rejected rows). */
+  getRowTone?: (row: T, index: number) => 'default' | 'highlight' | 'muted'
 }
 
 export function Table<T>({
@@ -68,6 +72,8 @@ export function Table<T>({
   ariaLabel = 'Data table',
   minWidth,
   footer,
+  density = 'default',
+  getRowTone,
 }: TableProps<T>) {
   const { dragState, fromIdx, getOffset, onDragStart } = useTableDrag<T>({ rows, rowHeight, onReorder })
 
@@ -105,7 +111,7 @@ export function Table<T>({
   if (!draggable) {
     return (
       <TableWrap aria-label={ariaLabel}>
-        <StyledTable style={{ minWidth }}>
+        <StyledTable style={{ minWidth }} data-density={density}>
           <thead>
             <tr>
               {columns.map((col) => (
@@ -128,6 +134,7 @@ export function Table<T>({
                 onKeyDown={(event) => handleRowKeyDown(event, row, i)}
                 tabIndex={onRowClick ? 0 : undefined}
                 aria-label={onRowClick ? getRowAriaLabel?.(row, i) : undefined}
+                data-tone={getRowTone?.(row, i)}
               >
                 {columns.map((col) => (
                   <Td
@@ -151,7 +158,7 @@ export function Table<T>({
 
   return (
     <TableWrap aria-label={ariaLabel} style={{ userSelect: dragState ? 'none' : undefined }}>
-      <StyledTable style={{ minWidth }}>
+      <StyledTable style={{ minWidth }} data-density={density}>
         <thead>
           <tr>
             <DragTh scope="col">
@@ -180,6 +187,7 @@ export function Table<T>({
               onKeyDown={(event) => handleRowKeyDown(event, row, i)}
               tabIndex={onRowClick ? 0 : undefined}
               aria-label={onRowClick ? getRowAriaLabel?.(row, i) : undefined}
+              data-tone={getRowTone?.(row, i)}
             >
               <DragTd>
                 <HandleBtn onMouseDown={(e) => onDragStart(e, i)}>
