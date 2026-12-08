@@ -32,7 +32,7 @@ export const DerivedRetryWorkflow: Story = {
   args: { initialBranch: 'derived' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole('radio', { name: 'Derived' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Derived' }))
     await expect(canvas.getByRole('button', { name: 'Gradient X' })).toHaveAttribute('aria-pressed', 'true')
     await userEvent.click(canvas.getByRole('button', { name: 'Calculate synthetic derived view' }))
     await expect(canvas.getByRole('button', { name: 'Calculating simulation' })).toBeDisabled()

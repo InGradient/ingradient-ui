@@ -1,4 +1,4 @@
-import { Card, LineChartCard, ModeSwitcher } from '@ingradient/ui'
+import { Card, LineChartCard, SegmentedControl } from '@ingradient/ui'
 import { Inline, Text } from '@ingradient/ui/primitives'
 import { ChartGrid, LiveGrid, LiveHead, SummaryLabel } from './StaticsView.styles'
 import type { LiveCount, LiveDuration, LiveRange, LiveStatsViewProps } from './types'
@@ -48,7 +48,7 @@ export function LiveStatsView({ stats: s, range, labels: l, onRangeChange, forma
     <LiveHead>
       <Text as="div" size="var(--ig-text-micro)" tone="soft">{s ? l.note(formatTime(s.generated_at)) : l.loading}</Text>
       <Inline gap="var(--ig-spacing-8)" wrap="nowrap" role="group" aria-label={l.rangeAriaLabel}>
-        <ModeSwitcher size="sm" value={range} onChange={(v) => onRangeChange(v as LiveRange)}
+        <SegmentedControl size="sm" value={range} onChange={(v) => onRangeChange(v as LiveRange)}
           options={RANGES.map((r) => ({ value: r, label: l.range[r] }))} />
       </Inline>
     </LiveHead>
