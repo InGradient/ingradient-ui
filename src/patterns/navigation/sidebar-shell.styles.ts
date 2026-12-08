@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import { media } from '../../tokens/core/breakpoints'
+import { countPill } from '../../components/feedback/notification-badge'
 
 export const SidebarShellWrap = styled.aside<{ $expanded: boolean; $widthExpanded: number; $widthCollapsed: number }>`
   width: ${(p) => (p.$expanded ? p.$widthExpanded : p.$widthCollapsed)}px;
@@ -193,20 +194,9 @@ export const SidebarIconHolder = styled.span`
  */
 export const SidebarCount = styled.span`
   && {
+    ${countPill('danger')}
     flex: none;
     margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: var(--ig-size-badge-sm);
-    height: var(--ig-size-badge-sm);
-    padding: 0 var(--ig-spacing-4);
-    border-radius: var(--ig-radius-pill);
-    background: var(--ig-color-danger);
-    color: var(--ig-color-text-primary);
-    font-size: var(--ig-text-micro);
-    font-weight: var(--ig-font-weight-bold);
-    line-height: var(--ig-text-micro-leading);
     overflow: visible;
   }
 `

@@ -1,5 +1,5 @@
 import React from 'react'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 const Root = styled.span`
   position: relative;
@@ -10,24 +10,32 @@ const Root = styled.span`
   flex-shrink: 0;
 `
 
+/**
+ * The count pill shared by every alert count (NotificationBadge bubble, SidebarShell row count):
+ * 16px high, circular at one digit and growing with 4px padding beyond it (docs/design-system CMP-09).
+ */
+export const countPill = (tone: 'accent' | 'danger' = 'danger') => css`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ig-size-badge-sm);
+  height: var(--ig-size-badge-sm);
+  padding: 0 var(--ig-spacing-4);
+  border-radius: var(--ig-radius-pill);
+  background: ${tone === 'accent' ? 'var(--ig-color-accent)' : 'var(--ig-color-danger)'};
+  color: var(--ig-color-text-primary);
+  font-size: var(--ig-text-micro);
+  line-height: var(--ig-text-micro-leading);
+  font-weight: var(--ig-font-weight-bold);
+  white-space: nowrap;
+`
+
 export const NotificationBubble = styled.span<{ $tone: 'accent' | 'danger' }>`
+  ${(p) => countPill(p.$tone)}
   position: absolute;
   top: 0;
   right: 0;
   transform: translate(42%, -42%);
-  min-width: var(--ig-size-badge-sm);
-  height: var(--ig-size-badge-sm);
-  padding: 0 var(--ig-space-2);
-  border-radius: var(--ig-radius-pill);
-  background: ${(p) => (p.$tone === 'accent' ? 'var(--ig-color-accent)' : 'var(--ig-color-danger)')};
-  color: var(--ig-color-text-primary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--ig-font-size-2xs);
-  font-weight: var(--ig-font-weight-bold);
-  line-height: var(--ig-leading-2xs);
-  white-space: nowrap;
   box-shadow: 0 0 0 var(--ig-space-2px) var(--ig-color-bg-canvas);
   pointer-events: none;
 `
