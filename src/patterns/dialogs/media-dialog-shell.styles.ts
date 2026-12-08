@@ -10,6 +10,10 @@ export const MediaDialogOverlay = styled.div<{ $positioning: 'fixed' | 'absolute
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  /* Focus lands on the dialog itself on open (programmatic); the controls inside show their own ring. */
+  &:focus {
+    outline: none;
+  }
   ${media.md} {
     justify-content: flex-start;
   }
