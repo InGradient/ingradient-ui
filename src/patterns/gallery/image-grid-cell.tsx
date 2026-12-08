@@ -1,29 +1,18 @@
 import React from 'react'
-import { Stack } from '../../primitives'
-import { SelectableGridCell } from '../../components/data-display/selectable-grid-cell'
-import { AspectRatioImage } from '../../components/data-display/aspect-ratio-image'
+import { ImageCard } from '../../components/data-display/image-card'
 import type { AspectRatio } from '../../components/data-display/aspect-ratio-image'
-import { OverlayLayer } from '../../components/data-display/overlay-layer'
 import { classifySelectionAction, type GridSelectionAction } from '../../components/data-display/use-grid-selection'
-
-const TOP_RIGHT_STYLE = {
-  position: 'absolute' as const,
-  top: 'var(--ig-space-3)',
-  right: 'var(--ig-space-3)',
-  display: 'flex' as const,
-  gap: 'var(--ig-space-2)',
-}
-
-const FOOTER_STYLE = {
-  padding: 'var(--ig-space-4) var(--ig-space-5)',
-  minWidth: 0,
-}
 
 export interface ImageGridCellProps<T extends { id: string }> {
   item: T
   index: number
   selected: boolean
   thumbnailUrl: string
+  /** 화면 읽기 이름, 툴팁, hover 이름에 쓰인다. 기본은 `item.id`. */
+  name?: string
+  /** 같은 묶음(시퀀스, 파일 이름 그룹)의 이미지 수. 2 이상이면 좌상단 배지. */
+  groupCount?: number
+  /** @deprecated 카드는 4:3 하나다(`ImageCard`). 값은 무시된다. */
   aspectRatio?: AspectRatio
   onItemClick?: (item: T, index: number, event: React.MouseEvent) => void
   onItemDoubleClick?: (item: T, index: number, event: React.MouseEvent) => void
@@ -33,57 +22,40 @@ export interface ImageGridCellProps<T extends { id: string }> {
   onCellMouseEnter?: (item: T, index: number, event: React.MouseEvent) => void
   onCellMouseLeave?: (item: T, index: number) => void
   renderCellOverlay?: (item: T, index: number) => React.ReactNode
+  /** hover 이름 자리에 보여 줄 내용. 없으면 `name`. */
   renderCellFooter?: (item: T, index: number) => React.ReactNode
   renderCellTopRight?: (item: T, index: number) => React.ReactNode
 }
 
+/** Grid cell = the shared `ImageCard` plus grid selection and drag/context-menu wiring. */
 export function ImageGridCell<T extends { id: string }>(props: ImageGridCellProps<T>) {
   const {
-    item,
-    index,
-    selected,
-    thumbnailUrl,
-    aspectRatio,
-    onItemClick,
-    onItemDoubleClick,
-    onSelectionChange,
-    onDragStart,
-    onContextMenu,
-    onCellMouseEnter,
-    onCellMouseLeave,
-    renderCellOverlay,
-    renderCellFooter,
-    renderCellTopRight,
+    item, index, selected, thumbnailUrl, name = item.id, groupCount,
+    onItemClick, onItemDoubleClick, onSelectionChange, onDragStart, onContextMenu,
+    onCellMouseEnter, onCellMouseLeave, renderCellOverlay, renderCellFooter, renderCellTopRight,
   } = props
 
   const handleClick = (event: React.MouseEvent) => {
-    if (onSelectionChange) {
-      onSelectionChange(classifySelectionAction(event), item.id, index)
-    }
+    if (onSelectionChange) onSelectionChange(classifySelectionAction(event), item.id, index)
     onItemClick?.(item, index, event)
   }
 
-  const overlay = renderCellOverlay?.(item, index)
-  const topRight = renderCellTopRight?.(item, index)
-  const footer = renderCellFooter?.(item, index)
-
   return (
-    <SelectableGridCell
+    <ImageCard
+      image={{ id: item.id, name, thumb_url: thumbnailUrl, group_count: groupCount }}
       selected={selected}
+      showKebab={false}
+      caption={renderCellFooter?.(item, index) ?? undefined}
+      overlay={renderCellOverlay?.(item, index)}
+      topRightSlot={renderCellTopRight?.(item, index)}
+      onPrimaryAction={handleClick}
+      onPrimaryDoubleClick={(event) => onItemDoubleClick?.(item, index, event)}
       data-grid-id={item.id}
-      draggable={!!onDragStart}
-      onClick={handleClick}
-      onDoubleClick={(event) => onItemDoubleClick?.(item, index, event)}
+      draggable={Boolean(onDragStart)}
       onDragStart={onDragStart ? (event) => onDragStart(item, index, event) : undefined}
       onContextMenu={onContextMenu ? (event) => onContextMenu(item, index, event) : undefined}
       onMouseEnter={onCellMouseEnter ? (event) => onCellMouseEnter(item, index, event) : undefined}
       onMouseLeave={onCellMouseLeave ? () => onCellMouseLeave(item, index) : undefined}
-    >
-      <AspectRatioImage src={thumbnailUrl} ratio={aspectRatio}>
-        {overlay ? <OverlayLayer>{overlay}</OverlayLayer> : null}
-        {topRight ? <div style={TOP_RIGHT_STYLE}>{topRight}</div> : null}
-      </AspectRatioImage>
-      {footer ? <Stack gap="var(--ig-space-2px)" style={FOOTER_STYLE}>{footer}</Stack> : null}
-    </SelectableGridCell>
+    />
   )
 }

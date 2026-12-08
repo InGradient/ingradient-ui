@@ -1,30 +1,28 @@
-import type { ReactNode } from 'react'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { ClassManageImageGrid } from './ClassManageImageGrid'
-
-vi.mock('@ingradient/ui/components', () => ({
-  Badge: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
-}))
 
 vi.mock('@ingradient/ui/patterns', () => ({
   AnnotationOverlay: () => null,
   ImageGrid: ({
     items,
     layout,
-    renderCellTopRight,
+    getGroupCount,
+    getItemName,
   }: {
     items: Array<{ id: string }>
-    layout?: { minWidth?: number; fixedWidth?: boolean; aspectRatio?: string }
-    renderCellTopRight?: (item: never) => ReactNode
+    layout?: { minWidth?: number; fixedWidth?: boolean }
+    getGroupCount?: (item: never) => number
+    getItemName?: (item: never) => string
   }) => (
     <div
       data-testid="class-image-grid"
       data-min-width={layout?.minWidth}
       data-fixed-width={layout?.fixedWidth}
-      data-aspect-ratio={layout?.aspectRatio}
     >
-      {items.map((item) => <div key={item.id}>{renderCellTopRight?.(item as never)}</div>)}
+      {items.map((item) => (
+        <div key={item.id} data-name={getItemName?.(item as never)}>{getGroupCount?.(item as never)}</div>
+      ))}
     </div>
   ),
 }))
@@ -43,7 +41,6 @@ describe('ClassManageImageGrid', () => {
 
     expect(screen.getByTestId('class-image-grid')).toHaveAttribute('data-min-width', '140')
     expect(screen.getByTestId('class-image-grid')).toHaveAttribute('data-fixed-width', 'true')
-    expect(screen.getByTestId('class-image-grid')).toHaveAttribute('data-aspect-ratio', '4/3')
   })
 
   it('shows the number of images that share each non-empty sequence', () => {
@@ -71,7 +68,9 @@ describe('ClassManageImageGrid', () => {
       />,
     )
 
+    // Shared ImageCard draws the group badge only for counts above 1.
     expect(screen.getAllByText('3')).toHaveLength(3)
+    expect(screen.getAllByText('1')).toHaveLength(1)
     expect(screen.queryByText('4')).not.toBeInTheDocument()
   })
 })

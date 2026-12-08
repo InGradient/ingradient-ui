@@ -31,6 +31,10 @@ export interface SelectableGridCellProps extends React.HTMLAttributes<HTMLDivEle
   children: React.ReactNode
 }
 
+/**
+ * @deprecated 이미지 그리드 카드는 `ImageCard`(또는 `ImageGrid`/`VirtualizedImageGrid`)를 쓴다.
+ * 이 셀은 떠 있는 패널 그림자와 hover 들림을 써서 카드 규칙(docs/design-system SH-05, ST-05)과 맞지 않는다.
+ */
 export const SelectableGridCell = React.forwardRef<HTMLDivElement, SelectableGridCellProps>(
   function SelectableGridCell({ selected, draggable, ariaLabel = 'Grid item', children, onClick, onKeyDown, ...rest }, ref) {
     const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {

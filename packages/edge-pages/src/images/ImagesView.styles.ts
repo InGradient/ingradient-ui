@@ -1,16 +1,6 @@
-import { rotations } from '@ingradient/ui'
 import styled from 'styled-components';
 
 
-export const GroupBadgeWrap = styled.div`
-  position: absolute;
-  top: var(--ig-spacing-8);
-  right: var(--ig-spacing-8);
-  display: flex;
-  align-items: center;
-  gap: var(--ig-spacing-8);
-  z-index: var(--ig-z-capture-high);
-`;
 
 // ImageCell / ImageCellCheckbox / ImageLabel / ImageThumbWrap:
 // @ingradient/ui ImageGrid + EdgeImagesGrid 로 이동 (PR-1.5, 2026-05-09)
@@ -150,25 +140,6 @@ export const SelectionToolbar = styled.div`
   flex-shrink: 0;
 `;
 
-export const SyncStateIcon = styled.div<{ $state: string }>`
-  position: absolute;
-  bottom: var(--ig-spacing-32);
-  left: var(--ig-spacing-8);
-  z-index: var(--ig-z-raised-plus);
-  width: var(--ig-icon-2xl);
-  height: var(--ig-icon-2xl);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--ig-color-overlay-mid);
-  color: ${(p) =>
-    p.$state === 'upload_failed' ? 'var(--ig-color-danger)' :
-    p.$state === 'uploading' ? 'var(--ig-color-accent)' :
-    'var(--ig-color-white-70)'};
-  @keyframes sync-spin { to { transform: rotate(${rotations.full}); } }
-  ${(p) => p.$state === 'uploading' ? '& > svg { animation: sync-spin var(--ig-motion-sync-spin) linear infinite; }' : ''}
-`;
 
 export const SyncSummary = styled.div`
   display: flex;

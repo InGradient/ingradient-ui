@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { LoaderIcon, AlertTriangleIcon, CloudOffIcon, TrashIcon, Badge, IconButton } from '@ingradient/ui/components'
+import { TrashIcon, IconButton, SyncStatusChip } from '@ingradient/ui/components'
 import { AnnotationOverlay, VirtualizedImageGrid, iconSizeNumbers } from '@ingradient/ui'
-import {
-  GroupBadgeWrap, ImagesContainer, SyncStateIcon,
-} from './ImagesView.styles'
+import { layoutSizeNumbers } from '@ingradient/ui/tokens'
+import { ImagesContainer } from './ImagesView.styles'
 import { getGroupKey, type ImageItem } from './image-helpers'
 import type { EdgeImagesGridViewProps } from './types'
 
-const CELL_MIN_PX = 140
-const GAP_PX = 8
-const CELL_HEIGHT_PX = 192
-const PADDING_PX = 12
+// Same card and rhythm as Platform Catalog: ImageCard (4:3), 140px minimum cell, 12px gap.
+const CELL_MIN_PX = layoutSizeNumbers.gridCellMin
+const GAP_PX = 12
+const GAP = 'var(--ig-spacing-12)'
+const PADDING_PX = 16
 
 export function EdgeImagesGridView(props: EdgeImagesGridViewProps): JSX.Element {
   const {
@@ -21,6 +21,7 @@ export function EdgeImagesGridView(props: EdgeImagesGridViewProps): JSX.Element 
 
   const containerRef = useRef<HTMLDivElement>(null)
   const [columns, setColumns] = useState(4)
+  const [cellHeight, setCellHeight] = useState(Math.round((CELL_MIN_PX * 3) / 4))
 
   useEffect(() => {
     const update = () => {
@@ -28,6 +29,7 @@ export function EdgeImagesGridView(props: EdgeImagesGridViewProps): JSX.Element 
       const usable = Math.max(CELL_MIN_PX, width - PADDING_PX * 2)
       const next = Math.max(1, Math.floor((usable + GAP_PX) / (CELL_MIN_PX + GAP_PX)))
       setColumns(next)
+      setCellHeight(Math.round((((usable - GAP_PX * (next - 1)) / next) * 3) / 4))
     }
     update()
     const observer = new ResizeObserver(update)
@@ -44,13 +46,7 @@ export function EdgeImagesGridView(props: EdgeImagesGridViewProps): JSX.Element 
     return Math.max(groupSize, sequenceGroupSize)
   }
 
-  const getSyncIconState = (img: ImageItem) => {
-    const isProcessing = img.syncState === 'uploading' || img.conversionStatus === 'pending'
-    return { isProcessing, state: isProcessing ? 'uploading' : img.syncState }
-  }
-
-  const getSyncIconTitle = (img: ImageItem): string | undefined => {
-    if (img.syncState === 'upload_failed') return labels.uploadFailed(img.uploadError)
+  const getSyncLabel = (img: ImageItem): string | undefined => {
     if (img.conversionStatus === 'pending') return labels.conversionPending
     if (img.syncState === 'uploading') return labels.uploading
     return undefined
@@ -69,9 +65,11 @@ export function EdgeImagesGridView(props: EdgeImagesGridViewProps): JSX.Element 
       <VirtualizedImageGrid<ImageItem>
         items={items}
         getThumbnailUrl={(img) => img.src}
+        getItemName={(img) => img.label}
+        getGroupCount={getBadgeCount}
         columns={columns}
-        layout={{ gap: 2 }}
-        estimatedItemHeight={CELL_HEIGHT_PX + GAP_PX}
+        layout={{ gap: GAP }}
+        estimatedItemHeight={cellHeight + GAP_PX}
         selectedIds={selectedIds}
         hasMore={hasMore}
         isLoadingMore={loadingMore}
@@ -88,30 +86,21 @@ export function EdgeImagesGridView(props: EdgeImagesGridViewProps): JSX.Element 
             imageHeight={img.height}
           />
         )}
+        // Same chip as Platform Catalog: every state, collapsed to a dot until the card is hovered.
         renderCellTopRight={(img) => {
-          const badgeCount = getBadgeCount(img)
-          const { isProcessing, state } = getSyncIconState(img)
-          const showSync = isProcessing || (img.syncState && img.syncState !== 'synced')
-          const showBadge = badgeCount > 1
-          if (!showSync && !showBadge) return null
+          const state = img.conversionStatus === 'pending' ? 'uploading' : img.syncState
+          if (!state) return null
           return (
-            <>
-              {showSync && (
-                <SyncStateIcon $state={state ?? 'synced'} title={getSyncIconTitle(img)}>
-                  {!isProcessing && img.syncState === 'local_only' && <CloudOffIcon size={iconSizeNumbers.xs} />}
-                  {isProcessing && <LoaderIcon size={iconSizeNumbers.xs} />}
-                  {!isProcessing && img.syncState === 'upload_failed' && <AlertTriangleIcon size={iconSizeNumbers.xs} />}
-                </SyncStateIcon>
-              )}
-              {showBadge && (
-                <GroupBadgeWrap>
-                  <Badge>{badgeCount}</Badge>
-                </GroupBadgeWrap>
-              )}
-            </>
+            <SyncStatusChip
+              state={state}
+              label={getSyncLabel(img)}
+              title={img.syncState === 'upload_failed' ? labels.uploadFailed(img.uploadError) : undefined}
+              variant="opaque"
+              showDot={false}
+              collapseUntilHover
+            />
           )
         }}
-        renderCellFooter={(img) => <span title={img.label}>{img.label}</span>}
       />
     </ImagesContainer>
   )

@@ -127,7 +127,7 @@ const cases = [
     name: 'mobile-sort-sheet',
     viewport: { width: 375, height: 812 },
     check: async (page) => {
-      await page.waitForFunction(() => document.querySelector('[data-image-id] img')?.getAttribute('alt')?.startsWith('very-long-image'))
+      await page.waitForFunction(() => document.querySelector('[data-image-id] button[title]')?.getAttribute('title')?.startsWith('very-long-image'))
     },
   },
   {

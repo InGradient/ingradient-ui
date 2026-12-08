@@ -14,7 +14,8 @@ const SENTINEL_ROOT_MARGIN = '200px'
 export interface ImageGridLayout {
   minWidth?: number
   columns?: number
-  gap?: number
+  /** 숫자는 레거시 척도 번호(`--ig-space-N`). 새 코드는 토큰 문자열(`'var(--ig-spacing-12)'`)을 쓴다. VirtualizedImageGrid만 문자열을 받는다. */
+  gap?: number | string
   fixedWidth?: boolean
   aspectRatio?: AspectRatio
 }
@@ -22,6 +23,10 @@ export interface ImageGridLayout {
 export interface ImageGridProps<T extends { id: string }> {
   items: T[]
   getThumbnailUrl: (item: T) => string
+  /** 카드의 화면 읽기 이름, 툴팁, hover 이름. 기본은 `item.id`. */
+  getItemName?: (item: T) => string
+  /** 같은 묶음의 이미지 수. 2 이상이면 카드 좌상단 배지. */
+  getGroupCount?: (item: T) => number
   layout?: ImageGridLayout
   /** 그리드 둘레에 var(--ig-space-7) 패딩 래퍼(스크롤 영역 안). simon GalleryImageGrid `padded` 대응. */
   padded?: boolean
@@ -48,6 +53,8 @@ export function ImageGrid<T extends { id: string }>(props: ImageGridProps<T>) {
   const {
     items,
     getThumbnailUrl,
+    getItemName,
+    getGroupCount,
     layout,
     padded = false,
     onItemClick,
@@ -95,7 +102,7 @@ export function ImageGrid<T extends { id: string }>(props: ImageGridProps<T>) {
       ref={rootRef}
       minWidth={layout?.minWidth ?? 180}
       columns={layout?.columns}
-      gap={layout?.gap ?? 5}
+      gap={typeof layout?.gap === 'number' ? layout.gap : 5}
       fixedWidth={layout?.fixedWidth}
     >
       {items.map((item, index) => (
@@ -105,7 +112,8 @@ export function ImageGrid<T extends { id: string }>(props: ImageGridProps<T>) {
           index={index}
           selected={selectedIds.has(item.id)}
           thumbnailUrl={getThumbnailUrl(item)}
-          aspectRatio={layout?.aspectRatio}
+          name={getItemName?.(item)}
+          groupCount={getGroupCount?.(item)}
           onItemClick={onItemClick}
           onItemDoubleClick={onItemDoubleClick}
           onSelectionChange={onSelectionChange}

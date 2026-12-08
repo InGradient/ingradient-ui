@@ -29,9 +29,10 @@ export async function playMobileSort({ args, canvas, canvasElement, step }: Play
     await waitFor(() => {
       expect(canvas.queryByRole('listbox', { name: 'Sort images' })).not.toBeInTheDocument()
     })
-    const firstImage = canvasElement.querySelector('[data-image-id] img')
+    // The card's primary button carries the image name (title + accessible name); the thumbnail is decorative.
+    const firstImage = canvasElement.querySelector('[data-image-id] button[title]')
     await expect(firstImage).toHaveAttribute(
-      'alt',
+      'title',
       'very-long-image-filename-2024-q4-batch-3-wafer-line-a-013-cropped-and-aligned.jpg',
     )
   })
@@ -64,8 +65,8 @@ export async function playWorkspaceOverview({ args, canvas, canvasElement, step 
     await userEvent.click(await body.findByRole('option', { name: 'Name (Z-A)' }))
     await expect(args.onSortChange).toHaveBeenLastCalledWith('name-desc')
     await waitFor(() => {
-      expect(canvasElement.querySelector('[data-image-id] img')).toHaveAttribute(
-        'alt',
+      expect(canvasElement.querySelector('[data-image-id] button[title]')).toHaveAttribute(
+        'title',
         'very-long-image-filename-2024-q4-batch-3-wafer-line-a-013-cropped-and-aligned.jpg',
       )
     })

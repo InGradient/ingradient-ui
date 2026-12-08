@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, fn } from 'storybook/test'
+import { expect, fn, waitFor } from 'storybook/test'
 import { ImageCard } from './image-card'
 import { Grid } from '../../primitives'
 import sample1 from '../../../stories/assets/20230808.jpg'
@@ -75,4 +75,30 @@ export const Grid3x3: Story = {
       <ImageCard image={{ id: '6', name: 'F.jpg', thumb_url: sample3 as string, group_count: 12 }} topRightSlot={<DemoChip label="Synced" />} />
     </Grid>
   ),
+}
+
+/** Name appears over the image bottom on hover or keyboard focus (default), with the full name as a tooltip. */
+export const NameOnFocus: Story = {
+  args: { image: { ...baseImage, name: '2026-05-20_capture_3.png' }, onOpen: fn() },
+  play: async ({ canvas }) => {
+    const card = canvas.getByRole('button', { name: 'Open image 2026-05-20_capture_3.png' })
+    await expect(card).toHaveAttribute('title', '2026-05-20_capture_3.png')
+    card.focus()
+    await waitFor(() => expect(canvas.getByText('2026-05-20_capture_3.png')).toBeVisible())
+  },
+}
+
+export const NameAlways: Story = { args: { image: baseImage, nameDisplay: 'always' } }
+
+/** Annotation boxes (Edge Images, Class Management) sit over the image and never take the click. */
+export const WithOverlay: Story = {
+  args: {
+    image: { ...baseImage, group_count: 3 },
+    onOpen: fn(),
+    overlay: (
+      <svg viewBox="0 0 1 1" preserveAspectRatio="none" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+        <rect x="0.2" y="0.25" width="0.35" height="0.4" fill="none" stroke="var(--ig-color-success)" strokeWidth="0.01" />
+      </svg>
+    ),
+  },
 }
