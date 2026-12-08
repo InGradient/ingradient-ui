@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 import { ChevronDown } from 'lucide-react'
-import { Box, Text } from '../../primitives'
+import { Box, Text, paddingInsideBorder } from '../../primitives'
 import { MenuItem } from '../overlays/menu-item'
 import { iconSizeNumbers } from '../../tokens/core'
 
@@ -13,7 +13,8 @@ const Trigger = styled.button<{ $loading?: boolean }>`
   background: var(--ig-color-white-06);
   border: var(--ig-border-1px) solid var(--ig-color-white-10);
   border-radius: var(--ig-radius-xs);
-  padding: var(--ig-space-3) var(--ig-space-6);
+  /* 8px / 12px inset with the 1px border inside it (docs/design-system SP-03). */
+  padding: ${paddingInsideBorder('var(--ig-spacing-8) var(--ig-spacing-12)')};
   color: var(--ig-color-text-primary);
   font-size: var(--ig-font-size-lg);
   font-weight: var(--ig-font-weight-semibold);
@@ -21,7 +22,7 @@ const Trigger = styled.button<{ $loading?: boolean }>`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--ig-space-2);
+  gap: var(--ig-spacing-8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
