@@ -71,6 +71,9 @@ export function ModeSwitcher({
   )
 }
 
+/** @deprecated Same component as `ModeSwitcher`; use that name (docs/design-system CMP-01). */
 export const SegmentedControl = ModeSwitcher
+/** @deprecated Use `ModeSwitcherOption`. */
 export type SegmentedControlOption = ModeSwitcherOption
+/** @deprecated Use `ModeSwitcherProps`. */
 export type SegmentedControlProps = ModeSwitcherProps
