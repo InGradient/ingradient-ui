@@ -12,6 +12,23 @@ export const StyledTable = styled.table`
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
+
+  /* Compact density: dense result tables (rows stay on the 4px grid at control-height-xs). */
+  &[data-density='compact'] th,
+  &[data-density='compact'] td {
+    height: var(--ig-control-height-xs);
+    padding: 0 var(--ig-spacing-8);
+    font-size: var(--ig-text-caption);
+    line-height: var(--ig-text-caption-leading);
+  }
+
+  /* Row tones. */
+  & tr[data-tone='highlight'] td {
+    background: var(--ig-color-accent-soft-surface);
+  }
+  & tr[data-tone='muted'] td {
+    color: var(--ig-color-text-soft);
+  }
 `
 
 export const Th = styled.th<{ $numeric?: boolean }>`
