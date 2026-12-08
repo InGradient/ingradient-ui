@@ -42,10 +42,10 @@ export const GroupSelectionWorkflow: Story = {
   play: async ({ canvasElement }) => {
     const page = within(canvasElement.ownerDocument.body)
     await userEvent.click(page.getByText('Select individual images'))
-    await userEvent.click(page.getAllByRole('button', { name: 'Grid item' })[0])
+    await userEvent.click(page.getAllByRole('button', { name: /^Open image / })[0])
     await expect(page.getByRole('button', { name: 'Delete (3)' })).toBeEnabled()
     await expect(page.getByRole('checkbox', { name: 'Select all' })).not.toBeChecked()
-    await userEvent.click(page.getAllByRole('button', { name: 'Grid item' })[0])
+    await userEvent.click(page.getAllByRole('button', { name: /^Open image / })[0])
     await expect(page.getByRole('button', { name: 'Delete' })).toBeDisabled()
     await userEvent.click(page.getByRole('button', { name: /^Delete group:/ }))
     await expect(page.getByRole('dialog')).toHaveTextContent('3 synthetic fixture images')
@@ -80,7 +80,7 @@ export const FilterDateWorkflow: Story = {
 export const InspectorWorkflow: Story = {
   play: async ({ canvasElement }) => {
     const page = within(canvasElement.ownerDocument.body)
-    const image = page.getAllByRole('button', { name: 'Grid item' })[0]
+    const image = page.getAllByRole('button', { name: /^Open image / })[0]
     image.focus()
     await userEvent.keyboard('{Enter}')
     const dialog = page.getByRole('dialog')

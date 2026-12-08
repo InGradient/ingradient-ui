@@ -40,7 +40,8 @@ describe('ImageGrid', () => {
     const { container } = render(
       <ImageGrid items={items} getThumbnailUrl={getThumb} onItemClick={onItemClick} />,
     )
-    const cell = container.querySelector('[data-grid-id="b"]') as HTMLElement
+    // The card's primary button covers the whole cell, so real clicks land on it.
+    const cell = container.querySelector('[data-grid-id="b"] button') as HTMLElement
     fireEvent.click(cell)
     expect(onItemClick).toHaveBeenCalledTimes(1)
     expect(onItemClick.mock.calls[0][0]).toEqual(items[1])
@@ -52,7 +53,7 @@ describe('ImageGrid', () => {
     const { container } = render(
       <ImageGrid items={items} getThumbnailUrl={getThumb} onSelectionChange={onSelectionChange} />,
     )
-    const cellA = container.querySelector('[data-grid-id="a"]') as HTMLElement
+    const cellA = container.querySelector('[data-grid-id="a"] button') as HTMLElement
     fireEvent.click(cellA)
     fireEvent.click(cellA, { ctrlKey: true })
     fireEvent.click(cellA, { shiftKey: true })
@@ -126,10 +127,11 @@ describe('ImageGrid', () => {
       />,
     )
     const cell = container.querySelector('[data-grid-id="a"]') as HTMLElement
-    const imageFrame = cell.querySelector('img')?.parentElement as HTMLElement
+    // Every grid cell is the shared 4:3 ImageCard; the card root owns the ratio.
+    const imageFrame = cell
     const grid = cell.parentElement as HTMLElement
 
     expect(getComputedStyle(grid).gridTemplateColumns).toBe('repeat(auto-fill, 140px)')
-    expect(getComputedStyle(imageFrame).aspectRatio).toBe('4/3')
+    expect(getComputedStyle(imageFrame).aspectRatio).toBe('var(--ig-aspect-landscape)')
   })
 })

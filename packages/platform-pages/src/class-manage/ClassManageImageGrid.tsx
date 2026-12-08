@@ -1,5 +1,4 @@
 import { opacityScale, popupSizeNumbers } from '@ingradient/ui/tokens'
-import { Badge } from '@ingradient/ui/components'
 import { AnnotationOverlay, ImageGrid } from '@ingradient/ui/patterns'
 import type { ClassImage, ClassImagesPaneProps } from './types'
 
@@ -12,7 +11,6 @@ const GRID_LAYOUT = {
   minWidth: popupSizeNumbers['2xs'],
   gap: 5,
   fixedWidth: true,
-  aspectRatio: '4/3' as const,
 }
 
 export function ClassManageImageGrid({
@@ -33,6 +31,8 @@ export function ClassManageImageGrid({
     <ImageGrid
       items={images}
       getThumbnailUrl={(img) => img.thumb_url}
+      getItemName={(img) => img.name}
+      getGroupCount={(img) => (img.sequence_id ? sequenceCounts.get(img.sequence_id) ?? 1 : 1)}
       layout={GRID_LAYOUT}
       padded
       onItemClick={(img) => onOpenImage(img)}
@@ -56,9 +56,6 @@ export function ClassManageImageGrid({
           emphasize
         />
       )}
-      renderCellTopRight={(img: ClassImage) =>
-        img.sequence_id ? <Badge $tone="neutral">{sequenceCounts.get(img.sequence_id)}</Badge> : null
-      }
     />
   )
 }

@@ -12,6 +12,8 @@ export interface StateChipProps<S extends string> {
   showDot?: boolean
   collapseUntilHover?: boolean
   className?: string
+  /** Native tooltip, e.g. the error behind a failed upload. */
+  title?: string
   'aria-label'?: string
 }
 
@@ -94,6 +96,7 @@ export function StateChip<S extends string>({
   showDot = true,
   collapseUntilHover = false,
   className,
+  title,
   'aria-label': ariaLabel,
 }: StateChipProps<S>) {
   const s = stateStyles[state]
@@ -103,6 +106,7 @@ export function StateChip<S extends string>({
       $color={s.color}
       $collapseUntilHover={collapseUntilHover}
       className={className}
+      title={title}
       aria-label={ariaLabel}
     >
       {showDot ? <Dot /> : null}

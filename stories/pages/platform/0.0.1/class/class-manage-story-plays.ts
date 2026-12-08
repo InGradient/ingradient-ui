@@ -72,7 +72,8 @@ export async function playImageReview({ args, canvas, canvasElement, step }: Pla
   const initialReferenceUrl = referenceImage.getAttribute('src')
 
   await step('Open and close the selected image', async () => {
-    await userEvent.click(imageCell)
+    // The shared ImageCard's primary button covers the whole cell.
+    await userEvent.click(within(imageCell).getByRole('button', { name: /^Open image / }))
     await expect(args.onImageAction).toHaveBeenLastCalledWith('open', 'img-cl1-2')
     await expect(await body.findByRole('dialog', { name: 'wafer-batch-002.jpg' })).toBeVisible()
     await userEvent.click(body.getByRole('button', { name: 'Close' }))

@@ -1,116 +1,11 @@
-import React, { type ReactNode } from 'react'
-import styled from 'styled-components'
-import { Text } from '../../primitives'
+import React, { type HTMLAttributes, type ReactNode } from 'react'
 import { iconSizeNumbers } from '../../tokens/core'
 import { GroupCountBadge } from '../feedback/group-count-badge'
 import { MediaOverlay } from '../feedback/media-overlay'
 import { KebabIcon } from '../icons/catalog-icons'
-
-const OptionButton = styled.button`
-  pointer-events: auto;
-  width: var(--ig-size-overlay-action);
-  height: var(--ig-size-overlay-action);
-  padding: 0;
-  border: none;
-  border-radius: var(--ig-radius-2xs);
-  background: var(--ig-color-image-option-bg);
-  color: var(--ig-color-on-accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background var(--ig-motion-fast);
-  &:hover {
-    background: var(--ig-color-image-option-bg-hover);
-  }
-`
-
-const Card = styled.div<{ $interactive: boolean; $selected: boolean }>`
-  position: relative;
-  width: 100%;
-  aspect-ratio: var(--ig-aspect-landscape);
-  background: var(--ig-color-surface-muted);
-  border: var(--ig-border-2px) solid transparent;
-  border-radius: var(--ig-radius-md);
-  overflow: hidden;
-  cursor: ${(p) => (p.$interactive ? 'pointer' : 'default')};
-  transition: border-color var(--ig-motion-fast), box-shadow var(--ig-motion-fast);
-  box-shadow: none;
-  &:hover {
-    border-color: ${(p) => (p.$selected ? 'transparent' : 'var(--ig-color-image-card-hover-border)')};
-  }
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: var(--ig-border-2px) solid ${(p) => (p.$selected ? 'var(--ig-color-accent)' : 'transparent')};
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: var(--ig-z-capture-high);
-  }
-`
-
-const PrimaryAction = styled.button`
-  position: absolute;
-  inset: 0;
-  z-index: var(--ig-z-base);
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: var(--ig-border-2px) solid var(--ig-color-accent-ring);
-    outline-offset: var(--ig-space-neg-2px);
-  }
-`
-
-const TopRightControls = styled.div`
-  position: absolute;
-  top: var(--ig-space-2);
-  right: var(--ig-space-2);
-  z-index: var(--ig-z-raised);
-  display: inline-flex;
-  gap: var(--ig-space-1);
-  pointer-events: none;
-
-  & :is(button, a, input, select, textarea, [role='button'], [tabindex]) {
-    pointer-events: auto;
-  }
-`
-
-const THUMB_STYLE = {
-  width: '100%',
-  height: '100%',
-  objectFit: 'cover' as const,
-  display: 'block' as const,
-}
-
-const GROUP_SLOT_STYLE = {
-  position: 'absolute' as const,
-  top: 'var(--ig-space-2)',
-  left: 'var(--ig-space-2)',
-  display: 'flex' as const,
-  alignItems: 'center' as const,
-  pointerEvents: 'none' as const,
-  zIndex: 'var(--ig-z-raised)' as unknown as number,
-}
-
-const FOOTER_STYLE = {
-  position: 'absolute' as const,
-  left: 0,
-  right: 0,
-  bottom: 0,
-  padding: 'var(--ig-space-3)',
-  background: 'linear-gradient(to top, var(--ig-color-overlay-strong), transparent)',
-  color: 'var(--ig-color-on-accent)',
-  overflow: 'hidden' as const,
-  textOverflow: 'ellipsis' as const,
-  whiteSpace: 'nowrap' as const,
-  pointerEvents: 'none' as const,
-}
+import {
+  Card, GroupSlot, ImageOverlay, NameCaption, OptionButton, PrimaryAction, Thumb, TopRightControls,
+} from './image-card.styles'
 
 export interface ImageCardImage {
   id: string
@@ -121,29 +16,55 @@ export interface ImageCardImage {
   group_count?: number
 }
 
-export interface ImageCardProps {
+/** `hover`: name shows over the image bottom on hover/focus (default). `always`: always shown. `none`: never. */
+export type ImageCardNameDisplay = 'hover' | 'always' | 'none'
+
+export interface ImageCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect' | 'children'> {
   image: ImageCardImage
   selected?: boolean
+  /** @deprecated `nameDisplay="always"`를 쓴다. */
   showName?: boolean
+  nameDisplay?: ImageCardNameDisplay
+  /** 이름 자리에 보여 줄 내용. 기본은 `image.name`. */
+  caption?: ReactNode
   showKebab?: boolean
   /** 우상단 슬롯 (kebab 좌측). sync 상태 칩 등을 외부 도메인에서 주입 */
   topRightSlot?: ReactNode
+  /** 이미지 위에 겹치는 층 (annotation 박스 등). 클릭을 받지 않는다. */
+  overlay?: ReactNode
   onSelect?: (id: string, e: React.MouseEvent) => void
   onOpen?: (id: string) => void
   onOpenMenu?: (id: string, anchor: HTMLElement) => void
+  /**
+   * 주 동작을 caller가 직접 처리한다 (이미지 그리드: 수정 키 선택, 범위 선택).
+   * 주면 `onOpen`/`onSelect`는 주 동작에서 호출되지 않는다.
+   */
+  onPrimaryAction?: (event: React.MouseEvent<HTMLButtonElement>) => void
+  onPrimaryDoubleClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
+}
+
+function primaryLabel(name: string, opens: boolean, selected: boolean, grid: boolean): string {
+  const base = opens ? `Open image ${name}` : `Select image ${name}`
+  return grid && selected ? `${base}, selected` : base
 }
 
 export function ImageCard({
-  image, selected = false, showName = false, showKebab = true,
-  topRightSlot,
-  onSelect, onOpen, onOpenMenu,
+  image, selected = false, showName, nameDisplay, caption, showKebab = true,
+  topRightSlot, overlay,
+  onSelect, onOpen, onOpenMenu, onPrimaryAction, onPrimaryDoubleClick,
+  ...rest
 }: ImageCardProps) {
   const menuBtnRef = React.useRef<HTMLButtonElement>(null)
   const groupCount = image.group_count ?? 0
-  const interactive = Boolean(onOpen || onSelect)
-  const primaryActionLabel = onOpen ? `Open image ${image.name}` : `Select image ${image.name}`
+  const interactive = Boolean(onOpen || onSelect || onPrimaryAction)
+  const display: ImageCardNameDisplay = nameDisplay ?? (showName ? 'always' : 'hover')
+  const opens = Boolean(onOpen || onPrimaryAction)
 
   const handlePrimaryAction = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (onPrimaryAction) {
+      onPrimaryAction(event)
+      return
+    }
     if (event.metaKey || event.ctrlKey || event.shiftKey) {
       onSelect?.(image.id, event)
       return
@@ -158,23 +79,22 @@ export function ImageCard({
       $selected={selected}
       data-image-id={image.id}
       data-state-chip-hover-scope="true"
+      {...rest}
     >
-      <img
-        src={image.thumb_url}
-        alt={image.name}
-        aria-hidden={interactive || undefined}
-        loading="lazy"
-        style={{ ...THUMB_STYLE, filter: image.archived ? 'grayscale(1)' : undefined }}
-      />
+      {/* The primary button carries the name; an interactive card's thumbnail is decorative. */}
+      <Thumb src={image.thumb_url} alt={interactive ? '' : image.name} loading="lazy" $archived={Boolean(image.archived)} />
+      {overlay ? <ImageOverlay aria-hidden>{overlay}</ImageOverlay> : null}
       {interactive ? (
         <PrimaryAction
           type="button"
-          aria-label={primaryActionLabel}
-          aria-pressed={!onOpen && onSelect ? selected : undefined}
+          title={image.name}
+          aria-label={primaryLabel(image.name, opens, selected, Boolean(onPrimaryAction))}
+          aria-pressed={!opens && onSelect ? selected : undefined}
           onClick={handlePrimaryAction}
+          onDoubleClick={onPrimaryDoubleClick}
         />
       ) : null}
-      <TopRightControls>
+      <TopRightControls data-ig-slot="image-card-top-right">
         {topRightSlot}
         {showKebab && onOpenMenu ? (
           <OptionButton
@@ -188,8 +108,12 @@ export function ImageCard({
           </OptionButton>
         ) : null}
       </TopRightControls>
-      {groupCount > 1 ? <div style={GROUP_SLOT_STYLE}><GroupCountBadge count={groupCount} /></div> : null}
-      {showName ? <Text as="div" size="var(--ig-font-size-xs)" title={image.name} style={FOOTER_STYLE}>{image.name}</Text> : null}
+      {groupCount > 1 ? <GroupSlot data-ig-slot="image-card-group"><GroupCountBadge count={groupCount} /></GroupSlot> : null}
+      {display !== 'none' ? (
+        <NameCaption data-ig-slot="image-card-name" $always={display === 'always'} aria-hidden={interactive || undefined}>
+          {caption ?? image.name}
+        </NameCaption>
+      ) : null}
       {image.archived ? <MediaOverlay variant="archived" /> : null}
       {image.processing ? <MediaOverlay variant="processing" /> : null}
     </Card>

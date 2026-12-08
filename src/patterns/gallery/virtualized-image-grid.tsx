@@ -16,15 +16,15 @@ const INNER_BASE_STYLE = { position: 'relative' as const, width: '100%' }
 
 const LOAD_MORE_STYLE = { textAlign: 'center' as const, padding: 'var(--ig-space-5)' }
 
-const RowWrap = styled.div<{ $top: number; $columns: number; $gap: number }>`
+const RowWrap = styled.div<{ $top: number; $columns: number; $gap: number | string }>`
   position: absolute;
   top: ${(p) => `${p.$top}px`};
   left: 0;
   width: 100%;
   display: grid;
   grid-template-columns: ${(p) => `repeat(${p.$columns}, minmax(0, 1fr))`};
-  gap: ${(p) => `var(--ig-space-${p.$gap})`};
-  padding: 0 var(--ig-space-1);
+  gap: ${(p) => (typeof p.$gap === 'string' ? p.$gap : `var(--ig-space-${p.$gap})`)};
+  padding-bottom: ${(p) => (typeof p.$gap === 'string' ? p.$gap : `var(--ig-space-${p.$gap})`)};
 `
 
 export interface VirtualizedImageGridProps<T extends { id: string }> extends ImageGridProps<T> {
@@ -42,6 +42,8 @@ export function VirtualizedImageGrid<T extends { id: string }>(props: Virtualize
   const {
     items,
     getThumbnailUrl,
+    getItemName,
+    getGroupCount,
     columns = 4,
     estimatedItemHeight = 240,
     overscan = 3,
@@ -106,6 +108,8 @@ export function VirtualizedImageGrid<T extends { id: string }>(props: Virtualize
                   index={start + idx}
                   selected={selectedIds.has(item.id)}
                   thumbnailUrl={getThumbnailUrl(item)}
+                  name={getItemName?.(item)}
+                  groupCount={getGroupCount?.(item)}
                   onItemClick={onItemClick}
                   onItemDoubleClick={onItemDoubleClick}
                   onSelectionChange={onSelectionChange}

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SyncStatusChip } from './sync-status-chip'
-import { Inline, Stack } from '@ingradient/ui/primitives'
+import { Inline, Stack } from '../../primitives'
 
 const meta: Meta<typeof SyncStatusChip> = {
   id: 'platform-pages-catalog-gallery-syncstatuschip',
-  title: 'Components/Platform/Catalog/Gallery/SyncStatusChip',
+  title: 'Components/Feedback/SyncStatusChip',
   component: SyncStatusChip,
   tags: ['autodocs'],
 }
@@ -20,6 +20,7 @@ export const AllStates: Story = {
         <SyncStatusChip state="uploading" />
         <SyncStatusChip state="upload_failed" />
         <SyncStatusChip state="local_only" />
+        <SyncStatusChip state="pending_review" />
       </Inline>
       <Inline gap="var(--ig-spacing-8)">
         <SyncStatusChip state="synced" showDot={false} />
