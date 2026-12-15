@@ -191,7 +191,7 @@ export function CommentsPanel(props: CommentsPanelProps) {
           {count === 0 ? (
             <EmptyBox tone="muted" size="var(--ig-text-caption)">{emptyTextValue}</EmptyBox>
           ) : (
-            <Box style={{ maxHeight: listMaxHeight, overflowY: 'auto' }}>
+            <Box tabIndex={0} role="region" aria-label="Comments" style={{ maxHeight: listMaxHeight, overflowY: 'auto' }}>
               <CommentThread>
                 {comments.map((c) => (
                   <CommentItem

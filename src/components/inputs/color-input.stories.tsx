@@ -13,11 +13,11 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  args: { defaultValue: '#4d88ff' },
+  args: { defaultValue: '#4d88ff', 'aria-label': 'Class color' },
 }
 
 export const Disabled: Story = {
-  args: { defaultValue: '#888888', disabled: true },
+  args: { defaultValue: '#888888', disabled: true, 'aria-label': 'Class color' },
 }
 
 export const Controlled: Story = {
@@ -25,7 +25,7 @@ export const Controlled: Story = {
     const [value, setValue] = useState('#22c55e')
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--ig-space-5)' }}>
-        <ColorInput value={value} onChange={(e) => setValue(e.target.value)} />
+        <ColorInput aria-label="Class color" value={value} onChange={(e) => setValue(e.target.value)} />
         <span style={{ fontFamily: 'monospace', color: 'var(--ig-color-text-muted)' }}>{value}</span>
       </div>
     )

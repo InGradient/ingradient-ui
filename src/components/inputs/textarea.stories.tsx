@@ -19,6 +19,7 @@ export const Default: Story = {
 export const Monospace: Story = {
   args: {
     variant: 'monospace',
+    'aria-label': 'Issued token',
     minHeight: 72,
     readOnly: true,
     value: 'TOKEN-aB3cD4eF5gH6iJ7kL8mN9oP0qR1sT2uV3wX4yZ5',

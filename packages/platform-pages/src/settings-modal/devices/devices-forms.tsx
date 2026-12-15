@@ -108,12 +108,14 @@ export const DevicesForms = forwardRef<HTMLDivElement, DevicesFormsProps>(functi
               value={registerUid}
               onChange={(e) => onChangeRegisterUid(e.target.value)}
               title="Device UID"
+              aria-label="Device UID"
             />
             <Width160Box
               placeholder="Name (optional)"
               value={registerName}
               onChange={(e) => onChangeRegisterName(e.target.value)}
               title="Device name"
+              aria-label="Device name (optional)"
             />
             <Button type="button" onClick={onRegister} disabled={!!registering || !registerUid.trim()}>
               {registering ? 'Registering…' : 'Register'}
@@ -131,6 +133,7 @@ export const DevicesForms = forwardRef<HTMLDivElement, DevicesFormsProps>(functi
           <Text size="var(--ig-text-caption)" weight="medium" tone="muted">Select a registered device to issue an offline license token.</Text>
           <Inline gap="var(--ig-spacing-8)" wrap="wrap">
             <DropdownSelect
+              aria-label="Device to issue a token for"
               value={issueDeviceId}
               options={deviceOptions}
               onChange={onChangeIssueDeviceId}
@@ -143,6 +146,7 @@ export const DevicesForms = forwardRef<HTMLDivElement, DevicesFormsProps>(functi
               value={issueValidDays}
               onChange={(e) => onChangeIssueValidDays(e.target.value)}
               title="Offline token valid days (1-365)"
+              aria-label="Offline token valid days (1-365)"
             />
             <Button type="button" onClick={onIssue} disabled={!!issuing || !issueDeviceId || activeDevices.length === 0}>
               {issuing ? 'Issuing…' : 'Issue'}
