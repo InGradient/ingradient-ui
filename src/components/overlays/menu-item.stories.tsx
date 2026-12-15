@@ -31,8 +31,10 @@ export const Default: Story = {
   args: { children: 'Rename' },
 }
 
+// aria-selected belongs to role="option" inside a listbox (axe aria-allowed-attr).
 export const Active: Story = {
-  args: { active: true, children: 'Selected option', 'aria-selected': true },
+  args: { active: true, children: 'Selected option', role: 'option', 'aria-selected': true },
+  decorators: [(Story) => <div role="listbox" aria-label="Options"><Story /></div>],
 }
 
 export const Danger: Story = {
